@@ -1,0 +1,7 @@
+{
+  "variables": 602,
+  "usadas_alguna_vez": 561,
+  "top20_gain_pct_acumulado": 46.5,
+  "spearman_gain_split": 0.981,
+  "spearman_gain_shap": 0.953
+}

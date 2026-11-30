@@ -1,0 +1,39 @@
+﻿Filas: 1,563,565  Columnas: 155  Variables: 152
+Clientes distintos: 146623
+Tiene clase_ternaria: True
+clase_ternaria  (sin clase)  BAJA+1  BAJA+2  CONTINUA   total  % BAJA+1  % BAJA+2
+foto_mes                                                                         
+201901                    0     647     697    122572  123916     0.522     0.562
+201902                    0     700     696    123624  125020     0.560     0.557
+201903                    0     700     774    124148  125622     0.557     0.616
+201904                    0     776     575    124765  126116     0.615     0.456
+201905                    0     576     658    125529  126763     0.454     0.519
+201906                    0     665     589    127116  128370     0.518     0.459
+201907                    0     595     656    128602  129853     0.458     0.505
+201908                    0     659     543    130573  131775     0.500     0.412
+201909                    0     548     615    132256  133419     0.411     0.461
+201910                    0     621     632    134380  135633     0.458     0.466
+201911               137523       0       0         0  137523     0.000     0.000
+201912               139555       0       0         0  139555     0.000     0.000
+                                                                      variables                                                                                                      ejemplos  pct_vacios_medio  pct_ceros_medio
+familia                                                                                                                                                                                                                         
+Resumen tarjeta Visa                                                         22                                   Visa_delinquency, Visa_status, Visa_mfinanciacion_limite, Visa_Fvencimiento              11.9             35.9
+Resumen tarjeta Master                                                       22                           Master_delinquency, Master_status, Master_mfinanciacion_limite, Master_Fvencimiento              35.4             32.8
+Movimientos de dinero (transferencias, cheques, forex, extracciones)         20                                                                   cforex, cforex_buy, mforex_buy, cforex_sell               0.0             81.6
+Canales (cajero, sucursal, homebanking, app, call center)                    15                              tcallcenter, ccallcenter_transacciones, thomebanking, chomebanking_transacciones               6.4             54.8
+Haberes, débitos automáticos y pagos                                         14                                                              cpayroll_trx, mpayroll, mpayroll2, cpayroll2_trx               0.0             67.4
+Cuentas y saldos                                                             11                                          cproductos, tcuentas, ccuenta_corriente, mcuenta_corriente_adicional               0.0             27.2
+Rentabilidad y comisiones                                                     9                                             mrentabilidad, mrentabilidad_annual, mcomisiones, mactivos_margen               0.0             28.7
+Tarjetas: tenencia y consumo del mes                                          9                                  ctarjeta_debito, ctarjeta_debito_transacciones, mautoservicio, ctarjeta_visa               0.0             26.9
+Inversiones (plazo fijo, fondos)                                              8                                              cplazo_fijo, mplazo_fijo_dolares, mplazo_fijo_pesos, cinversion1               0.0             95.1
+Descuentos                                                                    6  ccajeros_propios_descuentos, mcajeros_propios_descuentos, ctarjeta_visa_descuentos, mtarjeta_visa_descuentos               0.4             94.9
+Préstamos                                                                     6                    cprestamos_personales, mprestamos_personales, cprestamos_prendarios, mprestamos_prendarios               0.0             88.6
+Perfil del cliente                                                            5                                                           active_quarter, cliente_vip, internet, cliente_edad               0.0             22.1
+Seguros y caja de seguridad                                                   5                                   cseguro_vida, cseguro_auto, cseguro_vivienda, cseguro_accidentes_personales               0.0             87.7
+Variables con algún mes roto: 18
+                cliente_edad  cliente_antiguedad  cproductos  mrentabilidad  ctrx_quarter  mcuentas_saldo
+clase_ternaria                                                                                           
+BAJA+1                  45.0                73.0         6.0          511.6          18.0         -1042.8
+BAJA+2                  45.0                73.0         7.0          695.1          23.0         -1183.3
+CONTINUA                45.0               124.0         8.0         1236.1         100.0         21092.5
+Listo.

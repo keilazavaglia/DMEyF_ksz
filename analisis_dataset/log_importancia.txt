@@ -1,0 +1,57 @@
+602 variables, 506,871 filas de train
+semilla 100: 230 s
+semilla 101: 224 s
+semilla 102: 223 s
+semilla 103: 225 s
+semilla 104: 237 s
+{'variables': 602, 'usadas_alguna_vez': 561, 'top20_gain_pct_acumulado': np.float64(46.5), 'spearman_gain_split': np.float64(0.981), 'spearman_gain_shap': np.float64(0.953)}
+                                                                               familia                                tipo  gain_pct  split_pct  shap_pct                 mejor_columna
+original                                                                                                                                                                               
+mcaja_ahorro                                                          Cuentas y saldos                           Monto ($)     12.90       3.96      6.26                  mcaja_ahorro
+ctrx_quarter                 Canales (cajero, sucursal, homebanking, app, call center)                            Cantidad     10.64       2.49      5.87                  ctrx_quarter
+mtarjeta_visa_consumo                             Tarjetas: tenencia y consumo del mes                           Monto ($)      5.89       1.87      5.47         mtarjeta_visa_consumo
+mcuentas_saldo                                                        Cuentas y saldos                           Monto ($)      3.97       4.87      4.46                mcuentas_saldo
+Visa_mpagospesos                                                  Resumen tarjeta Visa                           Monto ($)      3.45       2.92      2.59              Visa_mpagospesos
+mprestamos_personales                                                        Préstamos                           Monto ($)      3.31       2.93      4.06  mprestamos_personales_delta1
+mcuenta_corriente                                                     Cuentas y saldos                           Monto ($)      3.25       3.99      1.52             mcuenta_corriente
+Visa_Finiciomora                                                  Resumen tarjeta Visa                        Fecha (días)      3.22       0.52      0.74              Visa_Finiciomora
+ctarjeta_visa_transacciones                       Tarjetas: tenencia y consumo del mes                            Cantidad      3.17       0.61      3.24   ctarjeta_visa_transacciones
+mpayroll                                          Haberes, débitos automáticos y pagos                           Monto ($)      2.83       1.49      6.80                      mpayroll
+Visa_status                                                       Resumen tarjeta Visa  Otro (estado, edad, antigüedad...)      2.40       0.25      1.03                   Visa_status
+Visa_mpagominimo                                                  Resumen tarjeta Visa                           Monto ($)      1.94       2.40      1.90              Visa_mpagominimo
+mrentabilidad_annual                                         Rentabilidad y comisiones                           Monto ($)      1.76       3.55      1.48     mrentabilidad_annual_lag2
+mactivos_margen                                              Rentabilidad y comisiones                           Monto ($)      1.66       3.28      1.35          mactivos_margen_lag2
+mpasivos_margen                                              Rentabilidad y comisiones                           Monto ($)      1.43       2.95      1.26        mpasivos_margen_delta2
+mrentabilidad                                                Rentabilidad y comisiones                           Monto ($)      1.39       2.78      1.03            mrentabilidad_lag2
+cpayroll_trx                                      Haberes, débitos automáticos y pagos                            Cantidad      1.36       0.19      2.30                  cpayroll_trx
+Visa_msaldototal                                                  Resumen tarjeta Visa                           Monto ($)      1.28       1.88      1.26              Visa_msaldototal
+Visa_msaldopesos                                                  Resumen tarjeta Visa                           Monto ($)      1.24       1.97      1.32              Visa_msaldopesos
+mcomisiones                                                  Rentabilidad y comisiones                           Monto ($)      1.21       2.48      1.08            mcomisiones_delta2
+cdescubierto_preacordado                                              Cuentas y saldos                            Cantidad      1.10       0.34      1.45      cdescubierto_preacordado
+Visa_Fvencimiento                                                 Resumen tarjeta Visa                        Fecha (días)      1.09       2.18      0.59             Visa_Fvencimiento
+Visa_mconsumospesos                                               Resumen tarjeta Visa                           Monto ($)      1.09       2.16      0.83           Visa_mconsumospesos
+mautoservicio                                     Tarjetas: tenencia y consumo del mes                           Monto ($)      1.02       1.35      1.78                 mautoservicio
+mcaja_ahorro_dolares                                                  Cuentas y saldos                           Monto ($)      1.00       1.79      1.15   mcaja_ahorro_dolares_delta2
+                                                                      gain_pct  split_pct  shap_pct
+familia                                                                                            
+Cuentas y saldos                                                          23.3       16.0      17.9
+Resumen tarjeta Visa                                                      21.1       23.9      15.7
+Canales (cajero, sucursal, homebanking, app, call center)                 12.3        5.7       9.0
+Tarjetas: tenencia y consumo del mes                                      11.9        5.1      12.8
+Rentabilidad y comisiones                                                  9.2       18.5       8.8
+Resumen tarjeta Master                                                     7.2       12.6       7.6
+Haberes, débitos automáticos y pagos                                       6.9        6.0      15.1
+Préstamos                                                                  3.6        3.5       4.8
+Perfil del cliente                                                         2.0        4.0       1.7
+Movimientos de dinero (transferencias, cheques, forex, extracciones)       1.7        3.2       3.5
+Seguros y caja de seguridad                                                0.5        0.5       1.0
+Inversiones (plazo fijo, fondos)                                           0.4        0.7       1.9
+Descuentos                                                                 0.1        0.2       0.3
+         gain_pct  split_pct  shap_pct  columnas
+parte                                           
+actual      50.82      24.73     49.66       152
+delta 1     10.79      15.29     12.42        73
+delta 2     12.08      18.73     13.38        73
+lag 1       13.83      18.86     12.39       152
+lag 2       12.48      22.38     12.14       152
+Listo.
