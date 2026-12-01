@@ -51,3 +51,14 @@ ensayo solo se arreglan errores de programa (no de modelo); cada arreglo se anot
 
 | Vuelta | Llega | Tiempo | Principal: ganancia m−2 | Sombra: ganancia m−2 | Coincide con oráculo | Notas |
 |---|---|---|---|---|---|---|
+| 1 | 202001 | 8,7 min | — | — | — | corte inicial 5.000 |
+| 2 | 202002 | 8,7 min | — | — | — | 6 variables rotas (descuentos) |
+| 3 | 202003 | 8,8 min | 253,0 M (202001) | 250,8 M | sí | |
+| 4 | 202004 | 8,8 min | 8,8 M (202002) | 6,6 M | sí | alarma: 14 % del mejor corte (mes con 213 BAJA+2) |
+| 5 | 202005 | 8,8 min | 165,7 M (202003) | 164,3 M | sí | |
+| 6 | 202006 | 9,0 min | 132,8 M (202004) | 136,5 M | sí | 47 variables rotas en 202006 |
+| 7 | 202007 | 8,8 min | 227,9 M (202005) | 228,3 M | sí | |
+| 8 | 202008 | 8,9 min | 259,3 M (202006) | 226,2 M | sí | |
+| 9 | 202009 | 8,8 min | 187,5 M (202007) | 191,3 M | sí | 6 variables rotas (descuentos) |
+
+Sin errores de programa durante el ensayo: no hubo que repetir ninguna vuelta. Resumen: `resultados/resumen.md`.

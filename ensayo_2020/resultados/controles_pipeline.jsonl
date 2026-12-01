@@ -1,0 +1,9 @@
+{"mes": 202001, "segundos": 521.1, "problemas_formato": []}
+{"mes": 202002, "segundos": 524.3, "problemas_formato": []}
+{"mes": 202003, "segundos": 527.7, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202001": 253000000, "sombra_coincide_oraculo": true, "sombra_ganancia_202001": 250800000}
+{"mes": 202004, "segundos": 526.3, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202002": 8800000, "sombra_coincide_oraculo": true, "sombra_ganancia_202002": 6600000}
+{"mes": 202005, "segundos": 528.4, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202003": 165687500, "sombra_coincide_oraculo": true, "sombra_ganancia_202003": 164285000}
+{"mes": 202006, "segundos": 540.3, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202004": 132770000, "sombra_coincide_oraculo": true, "sombra_ganancia_202004": 136510000}
+{"mes": 202007, "segundos": 527.7, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202005": 227892500, "sombra_coincide_oraculo": true, "sombra_ganancia_202005": 228277500}
+{"mes": 202008, "segundos": 535.0, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202006": 259297500, "sombra_coincide_oraculo": true, "sombra_ganancia_202006": 226160000}
+{"mes": 202009, "segundos": 527.3, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202007": 187522500, "sombra_coincide_oraculo": true, "sombra_ganancia_202007": 191317500}
