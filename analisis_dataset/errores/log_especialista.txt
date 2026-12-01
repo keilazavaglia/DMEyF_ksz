@@ -1,0 +1,25 @@
+train 201903: 125,622 clientes, en S 95,400 (76 %), BAJA+2 en S 159 de 774
+train 201904: 126,116 clientes, en S 96,220 (76 %), BAJA+2 en S 132 de 575
+train 201905: 126,763 clientes, en S 101,281 (80 %), BAJA+2 en S 154 de 658
+train 201906: 128,370 clientes, en S 103,478 (81 %), BAJA+2 en S 152 de 589
+Especialista: 396,379 filas de train, 1052 positivas
+semilla 100: 45 s
+semilla 101: 46 s
+semilla 102: 47 s
+semilla 103: 47 s
+semilla 104: 46 s
+mes                                         201908       201909       201910
+clientes en S                          103675.0000  106376.0000  108407.0000
+% de la cartera                            78.7000      79.7000      79.9000
+BAJA+2 en S                               139.0000     164.0000     159.0000
+de ellas ya enviadas por el 69             26.0000      29.0000      21.0000
+BAJA+2 en S no enviadas                   113.0000     135.0000     138.0000
+AUC 69 en S                                 0.8438       0.8468       0.8473
+AUC especialista en S                       0.8383       0.8357       0.8339
+BAJA+2 en top 1000 no enviados (69)        17.0000      19.0000      22.0000
+BAJA+2 en top 1000 no enviados (esp.)      12.0000      17.0000      13.0000
+ganancia agregada 69 (M)                    2.2800       2.6400       0.4400
+k 69                                      197.0000     384.0000      24.0000
+ganancia agregada especialista (M)          0.8200       0.0000       1.2600
+k esp.                                     10.0000       0.0000     114.0000
+Regla: AUC ok = False; ganancia ok = False (dif por mes {201908: -1.46, 201909: -2.64}); SIRVE = False; 201910 confirma = True

@@ -238,6 +238,32 @@ Lectura: frente a su gemelo, la perdida lejos **usa un poco menos la Visa** (la 
 
 **Limitaciones:** (1) se miró variable por variable; una combinación podría distinguir algo más, pero esa combinación es justamente lo que hace el modelo, y entre los no enviados ya no supera el equilibrio. (2) El umbral de *d* es sensible a valores extremos en montos muy asimétricos; por eso el criterio principal es el AUC, y ninguna llega a 0,40/0,60. (3) Los gemelos se eligen con reposición, así que algunos CONTINUA cuentan más de una vez.
 
+### 8.5 Prueba aparte: modelo especialista para los "activos estables" (`especialista.py`)
+
+**Diseño (fijado antes de correr).**
+- **Grupo S:** clientes con 30 movimientos o más en 90 días y sin caída contra m-2. Es una regla observable, que no usa la clase ni el ranking del 69.
+- **Especialista:** la misma receta del 69 (variables, hiperparámetros, 568 árboles, r = 0,1, peso 2, semillas 100–104, train 201903–06), con una sola diferencia: entrena **solo con S**.
+- **Regla:** sirve si en 201908 y 201909 el AUC en S supera al del 69 por 0,01 o más **y** la ganancia de agregar al envío del 69 los mejores de S no enviados (ordenados por el especialista) supera a la de ordenarlos por el 69, con un promedio de 2,3 M o más. 201910 confirma.
+
+**Resultado: no sirve.**
+
+| | 201908 | 201909 | 201910 |
+|---|---|---|---|
+| Clientes en S (% de la cartera) | 103.675 (79 %) | 106.376 (80 %) | 108.407 (80 %) |
+| BAJA+2 en S (ya enviadas por el 69) | 139 (26) | 164 (29) | 159 (21) |
+| AUC del 69 en S | **0,844** | **0,847** | **0,847** |
+| AUC del especialista en S | 0,838 | 0,836 | 0,834 |
+| BAJA+2 en los 1.000 primeros no enviados: 69 | **17** | **19** | **22** |
+| ídem especialista | 12 | 17 | 13 |
+| Mejor ganancia agregando de S: ordenando por el 69 | +2,3 M (k = 197) | +2,6 M (k = 384) | +0,4 M (k = 24) |
+| ídem ordenando por el especialista | +0,8 M (k = 10) | 0 (k = 0) | +1,3 M (k = 114) |
+
+- El especialista **separa peor** que el modelo general dentro de su propio grupo (−0,006 a −0,013 de AUC en los tres meses) y concentra **menos** BAJA+2 entre los no enviados.
+- Por qué: el grupo es el 80 % de la cartera pero tiene solo ~25 % de las bajas (1 cada ~700 clientes). El especialista aprende con ~1.050 positivos, contra ~4.900 del 69, y pierde lo que el modelo general aprende de las bajas "que se apagan", que también sirve para ordenar a los activos.
+- Las ganancias "agregadas" son chicas e inestables (k de 0 a 384): es ruido alrededor del corte, no un grupo recuperable.
+
+**Qué haría falta para que valga la pena.** Entre los activos estables que el 69 no manda, los 1.000 mejores tienen hoy ~1,7–2,2 % de BAJA+2, apenas debajo del 2,5 % de equilibrio. Para que agregar clientes de este grupo pague con claridad, habría que llevar esa tasa a **4–5 % o más** (más del doble). Eso no sale de reordenar las mismas variables. Haría falta **información nueva** que anticipe la decisión, por ejemplo: reclamos o contactos con el banco, consultas por la baja, logins y uso de la app (vacía en el primer semestre de 2019), transferencias del sueldo a otro banco, ofertas de la competencia u otros datos externos. Ninguno de esos datos está en el dataset.
+
 ## 9. Archivos
 
 | Archivo | Contenido |
