@@ -23,6 +23,11 @@ from evaluar import curva_ganancia, VENTANA            # noqa: E402  (misma gana
 
 RES = Path(__file__).resolve().parent / 'resultados'
 NS = [1, 5, 10, 15, 20, 25, 30]
+# Con --fino: todos los N de 10 a 30 (pedido de KSZ, 01/12/2026), mismas predicciones, sin reentrenar.
+FINO = '--fino' in sys.argv
+if FINO:
+    NS = [1, 5] + list(range(10, 31))
+SUFIJO = '_fino' if FINO else ''
 N_COMBINACIONES = 200
 rng = np.random.default_rng(12345)
 
@@ -56,12 +61,12 @@ for archivo in sorted(RES.glob('pred_*.npz')):
                               'coincidencia': len(top(s, envios30) & top30) / envios30})
 
 df = pd.DataFrame(filas)
-df.to_csv(RES / 'combinaciones.csv', index=False)
+df.to_csv(RES / f'combinaciones{SUFIJO}.csv', index=False)
 res = (df.groupby(['modelo', 'mes', 'N'])
          .agg(ganancia_media=('ganancia', 'mean'), ganancia_desvio=('ganancia', 'std'),
               coincidencia=('coincidencia', 'mean'), envios=('envios', 'mean'))
          .reset_index())
-res.to_csv(RES / 'resumen.csv', index=False)
+res.to_csv(RES / f'resumen{SUFIJO}.csv', index=False)
 
 # Regla de decisión
 print(res.assign(ganancia_media=res.ganancia_media / 1e6, ganancia_desvio=res.ganancia_desvio / 1e6)
