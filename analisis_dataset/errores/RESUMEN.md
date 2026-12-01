@@ -259,7 +259,7 @@ Lectura: frente a su gemelo, la perdida lejos **usa un poco menos la Visa** (la 
 | ídem ordenando por el especialista | +0,8 M (k = 10) | 0 (k = 0) | +1,3 M (k = 114) |
 
 - El especialista **separa peor** que el modelo general dentro de su propio grupo (−0,006 a −0,013 de AUC en los tres meses) y concentra **menos** BAJA+2 entre los no enviados.
-- Por qué: el grupo es el 80 % de la cartera pero tiene solo ~25 % de las bajas (1 cada ~700 clientes). El especialista aprende con ~1.050 positivos, contra ~4.900 del 69, y pierde lo que el modelo general aprende de las bajas "que se apagan", que también sirve para ordenar a los activos.
+- Por qué: el grupo es el 80 % de la cartera pero tiene solo ~25 % de las bajas (1 cada ~700 clientes). El especialista aprende con ~1.050 positivos, contra ~5.300 del 69, y pierde lo que el modelo general aprende de las bajas "que se apagan", que también sirve para ordenar a los activos.
 - Las ganancias "agregadas" son chicas e inestables (k de 0 a 384): es ruido alrededor del corte, no un grupo recuperable.
 
 **Qué haría falta para que valga la pena.** Entre los activos estables que el 69 no manda, los 1.000 mejores tienen hoy ~1,7–2,2 % de BAJA+2, apenas debajo del 2,5 % de equilibrio. Para que agregar clientes de este grupo pague con claridad, habría que llevar esa tasa a **4–5 % o más** (más del doble). Eso no sale de reordenar las mismas variables. Haría falta **información nueva** que anticipe la decisión, por ejemplo: reclamos o contactos con el banco, consultas por la baja, logins y uso de la app (vacía en el primer semestre de 2019), transferencias del sueldo a otro banco, ofertas de la competencia u otros datos externos. Ninguno de esos datos está en el dataset.
