@@ -164,7 +164,52 @@ Todas con la regla de siempre: **una modificación por prueba contra el 69**, 5 
 5. **Julio viene de un 69 entrenado con otros meses** (201902–05). Es el mismo modelo con la ventana corrida, pero no exactamente el mismo.
 6. **Algunas perdidas lejos pueden ser bajas imposibles de prever** (fallecimiento, mudanza al exterior, una oferta de otro banco). El exceso de mayores de 60 es compatible con eso, pero no se puede verificar con estos datos. Si es así, hay un techo para el % que cualquier modelo puede agarrar.
 
-## 8. Archivos
+## 8. Chequeos baratos posteriores (01/12, `errores_extra.py`, sin reentrenar)
+
+### 8.1 H1 "fuga de plata": **descartada antes de entrenar**
+Población: los 514.996 clientes que el 69 **no** manda (puesto > 3.921, 4 meses), con 1.089 BAJA+2 (0,21 %). Dirección fijada antes de mirar: más salida = más riesgo.
+
+| Variable | AUC en no enviados | AUC dentro de deciles de prob. del 69 (info nueva) | % BAJA+2 en los 1.000 primeros por mes |
+|---|---|---|---|
+| Transferencias emitidas / saldo m-1 | 0,42 | 0,50 | 0,15 % |
+| Extracciones / saldo m-1 | 0,38 | 0,50 | 0,08 % |
+| Compra de dólares / saldo m-1 | 0,49 | 0,51 | 0,08 % |
+| Salida total / saldo m-1 | 0,37 | 0,50 | 0,08 % |
+| Caída caja de ahorro en dólares | 0,53 | 0,50 | 0,10 % |
+| Caída plazo fijo + inversiones | 0,50 | 0,50 | 0,10 % |
+| (ref., ya en el modelo) caída del saldo total | 0,54 | 0,51 | 0,18 % |
+| (ref.) probabilidad del 69 | 0,84 | — | 2,50 % |
+
+- Ninguna variable de salida de plata llega ni cerca del 2,5 % de equilibrio (todas ≤ 0,15 %).
+- El AUC **menor a 0,5** dice que la idea iba al revés: los que sacan plata son clientes **activos** que se quedan; las perdidas lejos sacan **menos** (mediana de salida/saldo = 0, contra 0,18 de los no BAJA+2).
+- Dentro de cada decil de probabilidad del 69 el AUC es 0,50: **no hay información nueva**. Lo poco que dicen, el modelo ya lo sabe.
+- La caída del saldo de las perdidas lejos (sección 4.2) **no es una fuga hacia otro banco** que se vea en estas variables.
+
+**Conclusión:** no vale la pena gastar una corrida en H1.
+
+### 8.2 H4 clusters: **no atacan este error**
+Con el mismo corte, las 6 variantes de clusters (c01–c06) dejan prácticamente igual las perdidas lejos (julio 199–206 contra 204 del 69; septiembre 205–210 contra 204) y las perdidas lejos que cobran sueldo (51–52 contra 52; 45–47 contra 45). Octubre no se miró, porque no se había usado en esa prueba. Cuando termine la prueba de segmentación que está corriendo ahora, conviene pasarla por el mismo chequeo.
+
+### 8.3 Mayores de 60: ¿fallecimientos?
+Edad de las perdidas lejos: mediana 47 (las agarradas, 44); 60–69 años: 16,5 % (11,8 % en las agarradas); 70 o más: 9,4 % (5,3 %). Hay un exceso de mayores, pero chico: unos 60 clientes en 4 meses.
+
+¿Vuelven después? Se miró en el crudo hasta **202108**:
+
+| Grupo | <35 | 35–59 | 60–69 | 70+ |
+|---|---|---|---|---|
+| Agarrada: % que vuelve | 1,1 | 1,4 | 1,2 | 0,0 |
+| Perdida lejos: % que vuelve | 1,3 | 3,9 | **6,9** | 4,1 |
+| Perdida lejos: % sin caída previa de movimientos | 71 | 74 | 79 | 80 |
+| Perdida lejos: % con consumo Visa que pasa a 0 en m+1 | 17 | 18 | 12 | 15 |
+
+- **Casi nadie vuelve, en ningún grupo**, así que "no vuelve" no sirve para distinguir fallecimientos.
+- Los de 60–69 perdidos lejos son los que **más** vuelven (6,9 %): al menos esos no son fallecimientos.
+- Los mayores **no se cortan más de golpe** que los jóvenes en m+1 (el consumo Visa a cero es incluso menos frecuente). Una firma de fallecimiento, con todo a cero de un mes al otro, no aparece concentrada en los mayores.
+- Lo que sí tienen todas las perdidas lejos, de cualquier edad, es que **no se apagan antes** (71–80 % sin caída previa).
+
+**Conclusión:** los datos **no muestran** que el exceso de mayores sean fallecimientos, aunque tampoco lo pueden descartar para unos pocos casos: no hay ninguna variable de fallecimiento, y una cuenta de alguien que murió puede seguir abierta meses (sucesión) y cerrarse sin movimientos. Lo más probable es que sea un efecto menor dentro del patrón general: **clientes activos que se van sin aviso, a cualquier edad**.
+
+## 9. Archivos
 
 | Archivo | Contenido |
 |---|---|
