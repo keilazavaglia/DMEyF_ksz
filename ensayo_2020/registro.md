@@ -40,7 +40,12 @@ ensayo solo se arreglan errores de programa (no de modelo); cada arreglo se anot
 
 ## Commit congelado
 
-(pendiente)
+- Código: commit 9bb3554 (`correr_ensayo.py`, `verificar.py`). Principal: iteración 73 (400 árboles).
+  Sombra: baseline (iteración 0) + montos / mediana del mes (inflación (a)). Semillas: 10 (100–109) para
+  las dos, por decisión de KSZ (01/12 15:27). N inicial de envíos: 5.000; después, el N óptimo de la última
+  lista medida de cada estrategia.
+- El límite de 15 min se informa como dato: producción corre en la nube (KSZ).
+- Arranque: 01/12/2026.
 
 ## Vueltas
 
