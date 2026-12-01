@@ -209,6 +209,35 @@ Edad de las perdidas lejos: mediana 47 (las agarradas, 44); 60–69 años: 16,5 
 
 **Conclusión:** los datos **no muestran** que el exceso de mayores sean fallecimientos, aunque tampoco lo pueden descartar para unos pocos casos: no hay ninguna variable de fallecimiento, y una cuenta de alguien que murió puede seguir abierta meses (sucesión) y cerrarse sin movimientos. Lo más probable es que sea un efecto menor dentro del patrón general: **clientes activos que se van sin aviso, a cualquier edad**.
 
+### 8.4 ¿Hay algo que distinga a las perdidas lejos de un CONTINUA igual a ellas? (`gemelos.py`)
+
+**Idea.** Comparar las perdidas lejos contra todos los CONTINUA mezcla dos cosas: lo que las distingue y lo que distingue a su *perfil* (son más activas, tienen más saldo). Para aislar lo primero, a cada perdida lejos se le buscan **5 "gemelos" CONTINUA**: mismo mes, también fuera del envío (puesto > 7.842), misma condición de cobrar sueldo, y los más parecidos en movimientos, saldo, sueldo, edad y antigüedad. Si con gemelos sigue habiendo una variable distinta, es una pista nueva.
+
+**Emparejamiento logrado** (medianas): movimientos 57 contra 56, saldo $3.150 contra $3.281, edad 47 y 47, antigüedad 107 y 107, productos 7 y 7. Los grupos quedaron iguales en el perfil.
+
+**Qué se comparó:** las 152 variables en m y su cambio contra m-1 y m-2 (450 comparaciones válidas). Por cada una: AUC univariado (0,5 = no distingue) y diferencia estandarizada *d*.
+
+**Umbral fijado antes de mirar:** |AUC − 0,5| ≥ 0,05 **y** |d| ≥ 0,2 **y** el mismo signo en al menos 3 de los 4 meses.
+
+**Resultado: 0 variables superan el umbral.** Lo más fuerte (estable en los 4 meses, pero chico):
+
+| Variable | AUC | d | Mediana perdidas | Mediana gemelos |
+|---|---|---|---|---|
+| Consumo Visa del mes (`mtarjeta_visa_consumo`) | 0,41 | −0,13 | $4.424 | $8.515 |
+| Compras con Visa (`ctarjeta_visa_transacciones`) | 0,41 | −0,17 | 4 | 6 |
+| Cambio de movimientos vs m-1 / m-2 | 0,44 | −0,16 / −0,14 | −1 / −2 | 0 / 0 |
+| Saldo de la Visa | 0,44 | 0,09 | $5.756 | $9.624 |
+| Pago mínimo Visa | 0,45 | 0,17 | $428 | $798 |
+| Deuda de préstamo personal | 0,46 | −0,08 | 24 % tiene | 32 % tiene |
+
+Lectura: frente a su gemelo, la perdida lejos **usa un poco menos la Visa** (la mitad de consumo) y tiene **un leve descenso de movimientos**. Productos, débitos automáticos, seguros, plazo fijo, inversiones, canales, cambios de tarjeta: **nada se mueve**.
+
+**¿Sirve para mandar estímulo?** Tomando el 5 % más extremo de cada una de esas variables entre los no enviados, la tasa de BAJA+2 queda entre **0,12 % y 0,55 %**, contra el **2,5 %** que haría falta. Ni la mejor sirve.
+
+**Conclusión para el informe:** *con los datos del banco del mes de la foto y de los dos anteriores, las BAJA+2 "perdidas lejos" (~32 % de las BAJA+2) no se distinguen de forma útil de clientes CONTINUA con el mismo perfil.* Hay una señal débil y consistente (menos uso de la Visa), que el modelo ya aprovecha en parte (prob. mediana 0,055 contra 0,020 de sus gemelos), pero no alcanza para que estimularlas sea rentable. Su baja se decide o se ve recién en m+1: son **no predecibles con estos datos** a dos meses.
+
+**Limitaciones:** (1) se miró variable por variable; una combinación podría distinguir algo más, pero esa combinación es justamente lo que hace el modelo, y entre los no enviados ya no supera el equilibrio. (2) El umbral de *d* es sensible a valores extremos en montos muy asimétricos; por eso el criterio principal es el AUC, y ninguna llega a 0,40/0,60. (3) Los gemelos se eligen con reposición, así que algunos CONTINUA cuentan más de una vez.
+
 ## 9. Archivos
 
 | Archivo | Contenido |
