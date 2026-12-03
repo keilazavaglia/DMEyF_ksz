@@ -19,10 +19,11 @@ disjuntos del 10 %** (ningún cliente está en dos puchos). Cada corrida usa tod
   NDCG 0, 1, 3: BAJA+2 vale el triple que BAJA+1). Grupos = meses. lambdarank_truncation_level = 1.300 (≈ cuántas
   filas de la muestra caen en la zona de contacto de un mes). R2 contra R1 aísla "ranking contra binary".
 - **R3 Random Forest:** 500 árboles, BAJA+2 con peso 2, sobre la misma muestra.
-  - **Variables:** las 100 de mayor importancia (gain) de un LightGBM R1 (pucho 0) de la **misma ventana de train**.
-    No mira los meses a predecir.
-  - **Hiperparámetros:** Optuna 15 intentos con validación interna: pucho 0 de 201903–04, valida **201906 completo**
-    por ganancia meseta (max_features 0,05–0,5; min_samples_leaf 5–500; max_samples 0,3–1; max_depth sin límite,
+  - **Variables:** las **k** de mayor importancia (gain) de un LightGBM R1 (pucho 0) de la **misma ventana de train**.
+    No mira los meses a predecir. **k ∈ {20, 40, 60, 100, 200} lo elige la validación interna** (pedido de KSZ:
+    achicar el RF a las más relevantes, con la cantidad decidida por los datos y no a ojo).
+  - **Hiperparámetros:** Optuna 20 intentos con validación interna: pucho 0 de 201903–04, valida **201906 completo**
+    por ganancia meseta (k; max_features 0,05–0,5; min_samples_leaf 5–500; max_samples 0,3–1; max_depth sin límite,
     10 o 20). Se anota también el LightGBM R1 con el mismo criterio, como referencia.
   - **Nulos:** quedan como nulos; scikit-learn 1.9 los manda en cada corte al lado que más gana. No se imputa.
 

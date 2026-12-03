@@ -11,7 +11,7 @@ Variantes, sobre la MISMA muestra por semilla:
                proporción que el 73). Aísla: pucho fijo por semilla contra sorteo nuevo de CONTINUA en cada árbol.
   R2 ranking : lo mismo con objective lambdarank, relevancia CONTINUA 0, BAJA+1 1, BAJA+2 2 (ganancias 0, 1, 3),
                grupos = meses. Contra R1 aísla ranking contra binary sobre los mismos datos.
-  R3 RF      : Random Forest (500 árboles) con las 100 variables de mayor importancia de un LightGBM R1 (semilla 100)
+  R3 RF      : Random Forest (500 árboles) con las k variables (k elegido en la validación interna) de mayor importancia de un LightGBM R1 (semilla 100)
                de la misma ventana; hiperparámetros elegidos antes con validación interna (201903-04 -> 201906).
 Julio (train 201902-05), agosto y septiembre (train 201903-06). Octubre (201910) no se predice.
 
@@ -50,8 +50,8 @@ N_PUCHOS = 10
 SEMILLA_PUCHOS = 2026
 TRUNCAMIENTO = 1300          # posiciones de arriba que cuidan las parejas de lambdarank (zona de contacto, ver plan)
 TOPE_MINUTOS_MODELO = 10     # si UN modelo de ranking tarda más, se frena (ver plan)
-K_RF = 100
-N_INTENTOS_RF = 15
+K_RF_OPCIONES = [20, 40, 60, 100, 200]   # cuántas variables usa el RF: lo elige la validación interna
+N_INTENTOS_RF = 20
 MESES = (201907, 201908, 201909)
 MARGEN = 1.9e6
 CORTE = 3900
@@ -111,11 +111,11 @@ def dataset_binario(X, cl, nombres):
 
 
 def seleccionar(X, cl, nombres):
-    """Variables del RF: las K_RF de mayor importancia (gain) de un LightGBM R1 (semilla 100) entrenado con la muestra
+    """Ranking de variables para el RF: importancia (gain) de un LightGBM R1 (semilla 100) entrenado con la muestra
     de la MISMA ventana de train. No mira los meses a predecir."""
     mo = lgb.train(params('R1', 100), dataset_binario(X, cl, nombres), num_boost_round=rp.ARBOLES)
     imp = pd.Series(mo.feature_importance('gain'), index=nombres).sort_values(ascending=False)
-    return list(imp.index[:K_RF])
+    return list(imp.index)                                  # ordenadas; el RF usa las primeras k
 
 
 def entrenar_rf(X, cl, hp, semilla):
@@ -128,20 +128,22 @@ def entrenar_rf(X, cl, hp, semilla):
 
 def rf_hiperparametros(clases):
     """Validación interna (no mira julio-septiembre): pucho 0 de 201903-04, valida 201906 completo por ganancia
-    meseta. Optuna 15 intentos, TPE semilla fija. Referencia: LightGBM R1 con el mismo criterio."""
+    meseta. Optuna 20 intentos, TPE semilla fija. Referencia: LightGBM R1 con el mismo criterio."""
     X_tr, cl_tr, nombres, X_m = leer([201903, 201904], [201906], clases)
     X, cl, _ = muestra(X_tr, cl_tr, 100)
-    idx = [nombres.index(c) for c in seleccionar(X, cl, nombres)]
+    orden = [nombres.index(c) for c in seleccionar(X, cl, nombres)]
     ids, X6 = X_m[201906]
     c6 = clases[clases.foto_mes == 201906][['numero_de_cliente', 'clase_ternaria']]
     gan = lambda p: ev.evaluar(pd.DataFrame({'numero_de_cliente': ids, 'prob': p}), c6)['ganancia_meseta']  # noqa
 
     def intento(trial):
-        hp = {'max_features': trial.suggest_float('max_features', 0.05, 0.5),
+        hp = {'k': trial.suggest_categorical('k', K_RF_OPCIONES),
+              'max_features': trial.suggest_float('max_features', 0.05, 0.5),
               'min_samples_leaf': trial.suggest_int('min_samples_leaf', 5, 500, log=True),
               'max_samples': trial.suggest_float('max_samples', 0.3, 1.0),
               'max_depth': trial.suggest_categorical('max_depth', [None, 10, 20])}
         t = time.perf_counter()
+        idx = orden[:hp['k']]
         g = gan(entrenar_rf(X[:, idx], cl, hp, 100).predict_proba(X6[:, idx])[:, 1])
         print(f'RF intento {trial.number}: {hp} -> {g / 1e6:.2f} M ({time.perf_counter() - t:.0f} s)', flush=True)
         return g
@@ -164,7 +166,7 @@ def correr(variante, semillas, clases):
         carpeta.mkdir(parents=True, exist_ok=True)
         if variante == 'R3':
             hp_rf = json.loads((AQUI / 'rf_hiperparametros.json').read_text(encoding='utf-8'))
-            cols = seleccionar(*muestra(X_tr, cl_tr, 100)[:2], nombres)
+            cols = seleccionar(*muestra(X_tr, cl_tr, 100)[:2], nombres)[:hp_rf['k']]
             (carpeta / 'variables.json').write_text(json.dumps(cols), encoding='utf-8')
             idx = [nombres.index(c) for c in cols]
         for s in faltan:
