@@ -48,7 +48,8 @@ def correr(nombre, rotas, clases):
     if all(r.exists() for r in rutas.values()):
         return rutas
     t = time.perf_counter()
-    necesarios = sorted({rp.mes_mas(x, -j) for x in train + meses for j in range(3)})
+    necesarios = sorted(x for x in {rp.mes_mas(x, -j) for x in train + meses for j in range(3)}
+                        if (rp.HISTORIA / f"{x}.parquet").exists())      # 201812 no existe: lag vacío, como en el 73
     meses_df = {x: pd.read_parquet(rp.HISTORIA / f'{x}.parquet').set_index('numero_de_cliente') for x in necesarios}
     rp.reparar(meses_df, rotas, variante)
     X_tr, y_tr, w_tr = [], [], []
