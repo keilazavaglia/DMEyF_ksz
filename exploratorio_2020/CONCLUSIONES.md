@@ -90,6 +90,11 @@ comparaciones contra un mismo margen. *Contaminación declarada:* una primera pa
 2020 (`rotas_reparar/descartado_vio_2020/`); el único umbral tocado se revirtió. Cada mes tardó ~7 min
 (no 5,3), sin las 4 de la sombra.
 
+*Cambio posterior a la corrida (03/12, KSZ):* el encadenado de R1 pasa de 3 a 4 meses (`reparar.py`), por si
+una rotura dura los 3 meses de la clase. `plan.md` queda como se fijó (decía 3). No cambia nada de lo
+medido: ninguna variable estuvo rota dos meses seguidos (rotas en 202002, 202006 y 202009, sueltas), así que
+el límite nunca se usó y no hace falta re-correr.
+
 **¿Cambia el pipeline?** No todavía. Siguiente paso propuesto: R1 por la regla de 2019 (julio + agosto +
 septiembre, margen 1,9 M) y por la rotura inducida en 201908; después, Ridge contra R1 y la sombra con R1.
 

@@ -42,7 +42,9 @@ VENTANA = 4
 
 # Detector congelado (calibrado solo con 2019)
 CAIDA_PERFIL, MIN_CLIENTES, VENTANA_PERFIL = 0.02, 1000, 6
-MAX_ENCADENADOS = 3        # si está rota más de 3 meses seguidos, deja de copiarse: queda vacía
+MAX_ENCADENADOS = 4        # si está rota más de 4 meses seguidos, deja de copiarse: queda vacía
+# (era 3 en la corrida del plan; KSZ lo subió a 4 el 03/12 después de la corrida. No cambia lo medido:
+#  ninguna variable estuvo rota dos meses seguidos en 201901-202009.)
 
 VARIANTES = {   # nombre: (qué se hace con la rota, qué recibe el cliente sin mes anterior, indicador)
     'control': (None, None, False),
