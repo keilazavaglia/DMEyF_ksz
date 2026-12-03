@@ -1,0 +1,22 @@
+Rotas detectadas: {201904: 2, 201905: 7, 201910: 14, 202002: 6, 202006: 43, 202009: 6}
+control 202006: 429 s, 602 variables, reparado {}
+V0 202006: 414 s, 602 variables, reparado {202002: 6, 202006: 43}
+V0 202007: 419 s, 602 variables, reparado {202002: 6, 202006: 43}
+V0 202008: 419 s, 602 variables, reparado {202002: 6, 202006: 43}
+V0 202009: 437 s, 602 variables, reparado {202002: 6, 202006: 43, 202009: 6}
+R1 202006: 412 s, 602 variables, reparado {202002: 6, 202006: 43}
+R1 202007: 416 s, 602 variables, reparado {202002: 6, 202006: 43}
+R1 202008: 436 s, 602 variables, reparado {202002: 6, 202006: 43}
+R1 202009: 438 s, 602 variables, reparado {202002: 6, 202006: 43, 202009: 6}
+R2 202006: 447 s, 731 variables, reparado {202002: 6, 202006: 43}
+R2 202007: 453 s, 731 variables, reparado {202002: 6, 202006: 43}
+R2 202008: 479 s, 731 variables, reparado {202002: 6, 202006: 43}
+R2 202009: 494 s, 731 variables, reparado {202002: 6, 202006: 43, 202009: 6}
+R3 202006: 425 s, 602 variables, reparado {202002: 6, 202006: 43}
+R3 202007: 413 s, 602 variables, reparado {202002: 6, 202006: 43}
+R3 202008: 429 s, 602 variables, reparado {202002: 6, 202006: 43}
+R3 202009: 437 s, 602 variables, reparado {202002: 6, 202006: 43, 202009: 6}
+R4 202006: 447 s, 731 variables, reparado {202002: 6, 202006: 43}
+R4 202007: 431 s, 731 variables, reparado {202002: 6, 202006: 43}
+R4 202008: 485 s, 731 variables, reparado {202002: 6, 202006: 43}
+R4 202009: 490 s, 731 variables, reparado {202002: 6, 202006: 43, 202009: 6}

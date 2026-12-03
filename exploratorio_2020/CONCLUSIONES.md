@@ -11,6 +11,7 @@ el pipeline.
 | # | Hallazgo | ¿Cambia el pipeline? |
 |---|---|---|
 | 1 | Reglas de corte 202003–202009: gana el fijo 3.900 | No |
+| 2 | Reparar rotas con el mes anterior (R1): +3,6 M de media en 202006–09; vacío pierde −4,1 M | No todavía: falta juzgarlo con 2019 |
 
 ---
 
@@ -49,6 +50,48 @@ reacciona cada regla si las bajas se duplican: en ese caso el fijo sí fallaría
 habría disparado nunca (solo 202002 queda fuera, un mes). El diseño de la alarma está pendiente, con KSZ.
 
 **¿Cambia el pipeline?** No, por ahora.
+
+---
+
+## 2. Reparar variables rotas en 202006–09 (03/12/2026) — carpeta `rotas_reparar/`
+
+**Qué se probó.** Reemplazar las variables rotas **antes** de armar lags y deltas, sobre el 73 del ensayo
+(10 semillas, mismos hiperparámetros). V0: vacío. R1: valor del mismo cliente en m−1 (sin m−1: vacío).
+R2: R1 + indicador 0/1 por variable. R3: m−1, y sin m−1 la mediana de m−1. R4: R3 + indicador. Detector:
+perfil (< 2 % de su nivel normal de los últimos 6 meses sanos, nivel ≥ 1.000 clientes), **calibrado solo con
+2019** (`diagnostico.py`). Marcó 43 variables en 202006, 6 en 202002 y 6 en 202009.
+
+**Regla fijada antes** (`rotas_reparar/plan.md`, commit 4a6a6b6). "Prometedora" si gana en 202006 (corte
+fijo 3.900), la media de 06–09 es ≥ +1,6 M y el AUC medio no baja. Si empatan, se prefiere lo más simple.
+
+**Control.** "Sin reparar" en 202006 reprodujo el ensayo exacto (diferencia máxima de probabilidad 0,0).
+
+**Resultado** (`rotas_reparar/resultados.csv`; M contra el 73, corte fijo 3.900):
+
+| | 202006 | 202007 | 202008 | 202009 | Media | Media meseta | ΔAUC medio |
+|---|---|---|---|---|---|---|---|
+| V0 vacío | −11,0 | −4,4 | −1,1 | 0,0 | −4,1 | −1,6 | +0,002 |
+| **R1 mes anterior** | +7,7 | +7,7 | −3,3 | +2,2 | **+3,6** | +3,6 | +0,003 |
+| R2 = R1 + indicador | +4,4 | +7,7 | −3,3 | +2,2 | +2,8 | +3,5 | +0,003 |
+| R3 = m−1 + mediana | +8,8 | +5,5 | −4,4 | +1,1 | +2,8 | +3,6 | +0,004 |
+| R4 = R3 + indicador | +8,8 | +4,4 | −2,2 | +2,2 | +3,3 | +3,2 | +0,004 |
+
+- R1–R4 son prometedoras. En 202006 el AUC pasa de 0,920 a 0,930.
+- Mes anterior contra vacío (R1 − V0): +7,7 M de media. Vacío pierde contra no hacer nada.
+- Indicador (R2 − R1, R4 − R3) y mediana (R3 − R1): diferencias de −0,8 a +0,5 M, empates. Por la regla
+  queda **R1** (lo más simple).
+- 202008 negativo en todas (−2 a −4 M), dentro del ruido de un mes (~±3,3 M) y con el AUC algo mejor.
+- **Por qué importa:** las 43 rotas de 202006 suman 26 % del gain y 29 % del SHAP del 69 (importancia de
+  `analisis_dataset`, modelo de 2019), incluidas `mtarjeta_visa_consumo` (3.ª) y `mcuentas_saldo` (4.ª).
+  Las 4 de cheques rechazados que el detector no marcó pesan 0,1 %; los descuentos de 202002 y 202009, 0,1 %.
+
+**Limitaciones.** Un solo episodio de rotura, en pandemia; 202008–09 se miden fuera de secuencia; muchas
+comparaciones contra un mismo margen. *Contaminación declarada:* una primera pasada del diagnóstico miró
+2020 (`rotas_reparar/descartado_vio_2020/`); el único umbral tocado se revirtió. Cada mes tardó ~7 min
+(no 5,3), sin las 4 de la sombra.
+
+**¿Cambia el pipeline?** No todavía. Siguiente paso propuesto: R1 por la regla de 2019 (julio + agosto +
+septiembre, margen 1,9 M) y por la rotura inducida en 201908; después, Ridge contra R1 y la sombra con R1.
 
 ---
 
