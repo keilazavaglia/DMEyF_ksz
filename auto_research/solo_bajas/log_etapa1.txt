@@ -1,0 +1,357 @@
+Bajas por mes: {201903: 1474, 201904: 1351, 201905: 1234, 201906: 1254} BAJA+2 share: {201903: 0.525, 201904: 0.426, 201905: 0.533, 201906: 0.47}
+intento 0: {'num_leaves': 15, 'learning_rate': 0.05, 'min_data_in_leaf': 50, 'feature_fraction': 0.5, 'bagging_fraction': 0.8, 'lambda_l2': 0.001} -> 100 árboles, AUC 0.6801
+intento 1: {'num_leaves': 53, 'learning_rate': 0.020719322702666947, 'min_data_in_leaf': 18, 'feature_fraction': 0.24319219498712782, 'bagging_fraction': 0.7838625145408433, 'lambda_l2': 0.24108978625094418} -> 100 árboles, AUC 0.6647
+intento 2: {'num_leaves': 58, 'learning_rate': 0.04499633038007157, 'min_data_in_leaf': 126, 'feature_fraction': 0.5574989095962148, 'bagging_fraction': 0.8738574046356369, 'lambda_l2': 7.002077999840465} -> 100 árboles, AUC 0.6796
+intento 3: {'num_leaves': 4, 'learning_rate': 0.012777455487751922, 'min_data_in_leaf': 27, 'feature_fraction': 0.559487828157589, 'bagging_fraction': 0.9049062762704674, 'lambda_l2': 3.0810848243120947} -> 400 árboles, AUC 0.6988
+intento 4: {'num_leaves': 58, 'learning_rate': 0.05292798335038497, 'min_data_in_leaf': 87, 'feature_fraction': 0.6022175345686896, 'bagging_fraction': 0.7337995036096483, 'lambda_l2': 0.020060359428350053} -> 100 árboles, AUC 0.6641
+intento 5: {'num_leaves': 13, 'learning_rate': 0.05366474656838492, 'min_data_in_leaf': 294, 'feature_fraction': 0.5738115982416391, 'bagging_fraction': 0.8954112589238943, 'lambda_l2': 0.004826774738886163} -> 100 árboles, AUC 0.6812
+intento 6: {'num_leaves': 4, 'learning_rate': 0.06314954764151878, 'min_data_in_leaf': 215, 'feature_fraction': 0.11727334730048569, 'bagging_fraction': 0.7458736592229429, 'lambda_l2': 0.12735636923560892} -> 100 árboles, AUC 0.6940
+intento 7: {'num_leaves': 20, 'learning_rate': 0.011270872712308774, 'min_data_in_leaf': 209, 'feature_fraction': 0.6097863262289821, 'bagging_fraction': 0.9091750056949572, 'lambda_l2': 0.10020537354557581} -> 200 árboles, AUC 0.6887
+intento 8: {'num_leaves': 37, 'learning_rate': 0.0124729311695176, 'min_data_in_leaf': 20, 'feature_fraction': 0.2811033431221788, 'bagging_fraction': 0.7340528769764676, 'lambda_l2': 0.06878485251341615} -> 100 árboles, AUC 0.6812
+intento 9: {'num_leaves': 28, 'learning_rate': 0.015067909596406867, 'min_data_in_leaf': 60, 'feature_fraction': 0.21741956015054, 'bagging_fraction': 0.8844069592029051, 'lambda_l2': 5.160386096586147} -> 100 árboles, AUC 0.6812
+intento 10: {'num_leaves': 8, 'learning_rate': 0.014134513802942172, 'min_data_in_leaf': 14, 'feature_fraction': 0.44303011573297074, 'bagging_fraction': 0.9488786084737355, 'lambda_l2': 5.829924841940876} -> 200 árboles, AUC 0.6989
+intento 11: {'num_leaves': 4, 'learning_rate': 0.015096205753418628, 'min_data_in_leaf': 16, 'feature_fraction': 0.5062096132355616, 'bagging_fraction': 0.9519628028783635, 'lambda_l2': 2.9985964441264317} -> 400 árboles, AUC 0.6986
+intento 12: {'num_leaves': 7, 'learning_rate': 0.013316151806796486, 'min_data_in_leaf': 19, 'feature_fraction': 0.5941035647359678, 'bagging_fraction': 0.7717756477792805, 'lambda_l2': 5.2410949915757366} -> 200 árboles, AUC 0.6977
+intento 13: {'num_leaves': 8, 'learning_rate': 0.01130797963777004, 'min_data_in_leaf': 17, 'feature_fraction': 0.2018591734832737, 'bagging_fraction': 0.8636274440993875, 'lambda_l2': 2.6929461970463793} -> 300 árboles, AUC 0.6991
+intento 14: {'num_leaves': 9, 'learning_rate': 0.015720622590967816, 'min_data_in_leaf': 18, 'feature_fraction': 0.29463748862235845, 'bagging_fraction': 0.9328232261567401, 'lambda_l2': 1.2471769817246439} -> 100 árboles, AUC 0.6985
+intento 15: {'num_leaves': 10, 'learning_rate': 0.010093365929333664, 'min_data_in_leaf': 58, 'feature_fraction': 0.18019530113177357, 'bagging_fraction': 0.8684971933968025, 'lambda_l2': 0.8985615977100416} -> 200 árboles, AUC 0.6966
+intento 16: {'num_leaves': 7, 'learning_rate': 0.011844957789913249, 'min_data_in_leaf': 13, 'feature_fraction': 0.360719093389258, 'bagging_fraction': 0.8302271876018501, 'lambda_l2': 3.1864180025993365} -> 300 árboles, AUC 0.6989
+intento 17: {'num_leaves': 10, 'learning_rate': 0.01716461786689406, 'min_data_in_leaf': 16, 'feature_fraction': 0.24733751896711464, 'bagging_fraction': 0.7774834756006114, 'lambda_l2': 7.653834314828162} -> 100 árboles, AUC 0.6960
+intento 18: {'num_leaves': 4, 'learning_rate': 0.016745208168113427, 'min_data_in_leaf': 10, 'feature_fraction': 0.17209965849473782, 'bagging_fraction': 0.8518464434907925, 'lambda_l2': 4.7515313921821285} -> 300 árboles, AUC 0.6984
+intento 19: {'num_leaves': 11, 'learning_rate': 0.015610204108123367, 'min_data_in_leaf': 10, 'feature_fraction': 0.17442043877409125, 'bagging_fraction': 0.961969611574699, 'lambda_l2': 0.05415736929662724} -> 100 árboles, AUC 0.6947
+intento 20: {'num_leaves': 7, 'learning_rate': 0.017990377043947167, 'min_data_in_leaf': 20, 'feature_fraction': 0.39371311111851615, 'bagging_fraction': 0.7609061165062558, 'lambda_l2': 2.093871375464484} -> 100 árboles, AUC 0.6977
+intento 21: {'num_leaves': 12, 'learning_rate': 0.012216365020901811, 'min_data_in_leaf': 12, 'feature_fraction': 0.46968873483649864, 'bagging_fraction': 0.8201219859343946, 'lambda_l2': 2.515867662095008} -> 100 árboles, AUC 0.6972
+intento 22: {'num_leaves': 6, 'learning_rate': 0.024560049358819478, 'min_data_in_leaf': 15, 'feature_fraction': 0.30250747141868306, 'bagging_fraction': 0.9946340050661987, 'lambda_l2': 2.345589459766998} -> 100 árboles, AUC 0.6999
+intento 23: {'num_leaves': 5, 'learning_rate': 0.011691368595485979, 'min_data_in_leaf': 16, 'feature_fraction': 0.2074133835429442, 'bagging_fraction': 0.9507259916858698, 'lambda_l2': 1.6233483329192813} -> 300 árboles, AUC 0.7002
+intento 24: {'num_leaves': 6, 'learning_rate': 0.026018170659654248, 'min_data_in_leaf': 15, 'feature_fraction': 0.29919458631209367, 'bagging_fraction': 0.9204783387763357, 'lambda_l2': 1.5406970735910361} -> 100 árboles, AUC 0.6995
+intento 25: {'num_leaves': 6, 'learning_rate': 0.021346672389426315, 'min_data_in_leaf': 16, 'feature_fraction': 0.16088516774128525, 'bagging_fraction': 0.9081033220959067, 'lambda_l2': 0.7896395357952736} -> 200 árboles, AUC 0.6985
+intento 26: {'num_leaves': 5, 'learning_rate': 0.022640313101052596, 'min_data_in_leaf': 21, 'feature_fraction': 0.36591875703502874, 'bagging_fraction': 0.9632449589589273, 'lambda_l2': 5.181385024901929} -> 200 árboles, AUC 0.6995
+intento 27: {'num_leaves': 9, 'learning_rate': 0.026943907911836686, 'min_data_in_leaf': 20, 'feature_fraction': 0.3028672673284169, 'bagging_fraction': 0.9815790734882465, 'lambda_l2': 4.145561106793966} -> 100 árboles, AUC 0.6985
+intento 28: {'num_leaves': 5, 'learning_rate': 0.01893531100356006, 'min_data_in_leaf': 11, 'feature_fraction': 0.28190289905989857, 'bagging_fraction': 0.995613818016686, 'lambda_l2': 0.5396339890491015} -> 200 árboles, AUC 0.7010
+intento 29: {'num_leaves': 4, 'learning_rate': 0.015258713614726787, 'min_data_in_leaf': 10, 'feature_fraction': 0.28504782301532683, 'bagging_fraction': 0.9200136977989302, 'lambda_l2': 0.9226063242949513} -> 300 árboles, AUC 0.6989
+intento 30: {'num_leaves': 8, 'learning_rate': 0.013310207919904988, 'min_data_in_leaf': 10, 'feature_fraction': 0.2702447405874799, 'bagging_fraction': 0.9973695974424849, 'lambda_l2': 1.828971698031909} -> 200 árboles, AUC 0.7001
+intento 31: {'num_leaves': 6, 'learning_rate': 0.019327278254890553, 'min_data_in_leaf': 11, 'feature_fraction': 0.21929567757611657, 'bagging_fraction': 0.9737372244522768, 'lambda_l2': 8.283637299369035} -> 200 árboles, AUC 0.6991
+intento 32: {'num_leaves': 6, 'learning_rate': 0.017091054829266025, 'min_data_in_leaf': 16, 'feature_fraction': 0.24118900291216805, 'bagging_fraction': 0.9785491162237131, 'lambda_l2': 0.37922607706078665} -> 200 árboles, AUC 0.7003
+intento 33: {'num_leaves': 7, 'learning_rate': 0.014266753645114705, 'min_data_in_leaf': 26, 'feature_fraction': 0.18410628466199655, 'bagging_fraction': 0.954637126694567, 'lambda_l2': 0.7696398261792715} -> 200 árboles, AUC 0.6981
+intento 34: {'num_leaves': 8, 'learning_rate': 0.010146048889339438, 'min_data_in_leaf': 17, 'feature_fraction': 0.2765003476911713, 'bagging_fraction': 0.9986137107764481, 'lambda_l2': 0.3121197085847452} -> 300 árboles, AUC 0.6997
+intento 35: {'num_leaves': 5, 'learning_rate': 0.021513371017519895, 'min_data_in_leaf': 23, 'feature_fraction': 0.22686361930381713, 'bagging_fraction': 0.9946708086817649, 'lambda_l2': 0.36353658901114816} -> 200 árboles, AUC 0.7012
+intento 36: {'num_leaves': 6, 'learning_rate': 0.022085726348430635, 'min_data_in_leaf': 15, 'feature_fraction': 0.2597364481480443, 'bagging_fraction': 0.9991807539265259, 'lambda_l2': 0.18667716795900346} -> 100 árboles, AUC 0.7000
+intento 37: {'num_leaves': 5, 'learning_rate': 0.015180348263205395, 'min_data_in_leaf': 11, 'feature_fraction': 0.1515568623648091, 'bagging_fraction': 0.9377568462914037, 'lambda_l2': 0.8794009091233747} -> 300 árboles, AUC 0.7010
+intento 38: {'num_leaves': 4, 'learning_rate': 0.01643707948590373, 'min_data_in_leaf': 14, 'feature_fraction': 0.1334479985213274, 'bagging_fraction': 0.9933973907510566, 'lambda_l2': 1.6510886242946625} -> 300 árboles, AUC 0.6980
+intento 39: {'num_leaves': 6, 'learning_rate': 0.010417652874714661, 'min_data_in_leaf': 10, 'feature_fraction': 0.168162667448712, 'bagging_fraction': 0.9691985220360758, 'lambda_l2': 0.8814359919331232} -> 300 árboles, AUC 0.6997
+RF intento 0: {'n_estimators': 500, 'max_features': 0.5612888510494313, 'min_samples_leaf': 6, 'max_samples': 0.42874316817396607, 'max_depth': 15} -> AUC 0.6738
+RF intento 1: {'n_estimators': 500, 'max_features': 0.46189865064365143, 'min_samples_leaf': 23, 'max_samples': 0.8234003664898917, 'max_depth': None} -> AUC 0.6808
+RF intento 2: {'n_estimators': 500, 'max_features': 0.49539690389751406, 'min_samples_leaf': 59, 'max_samples': 0.9752533181603511, 'max_depth': None} -> AUC 0.6845
+RF intento 3: {'n_estimators': 500, 'max_features': 0.2918045332366452, 'min_samples_leaf': 32, 'max_samples': 0.9958102101299733, 'max_depth': 25} -> AUC 0.6825
+RF intento 4: {'n_estimators': 500, 'max_features': 0.54704739601935, 'min_samples_leaf': 2, 'max_samples': 0.6442231229121201, 'max_depth': 15} -> AUC 0.6568
+RF intento 5: {'n_estimators': 500, 'max_features': 0.5000925062644529, 'min_samples_leaf': 12, 'max_samples': 0.8671325861622783, 'max_depth': 15} -> AUC 0.6739
+RF intento 6: {'n_estimators': 500, 'max_features': 0.44023037911504836, 'min_samples_leaf': 3, 'max_samples': 0.6720149190517437, 'max_depth': 10} -> AUC 0.6750
+RF intento 7: {'n_estimators': 500, 'max_features': 0.31929468703169744, 'min_samples_leaf': 7, 'max_samples': 0.8940209883844452, 'max_depth': None} -> AUC 0.6658
+RF intento 8: {'n_estimators': 500, 'max_features': 0.11921284910505361, 'min_samples_leaf': 27, 'max_samples': 0.8597247025631813, 'max_depth': 6} -> AUC 0.6933
+RF intento 9: {'n_estimators': 500, 'max_features': 0.24338909143961668, 'min_samples_leaf': 30, 'max_samples': 0.6527503815135408, 'max_depth': 25} -> AUC 0.6850
+RF intento 10: {'n_estimators': 500, 'max_features': 0.1357689481727578, 'min_samples_leaf': 50, 'max_samples': 0.8219869340105309, 'max_depth': 15} -> AUC 0.6882
+RF intento 11: {'n_estimators': 500, 'max_features': 0.053106019198230034, 'min_samples_leaf': 18, 'max_samples': 0.8481897813145975, 'max_depth': 15} -> AUC 0.6819
+RF intento 12: {'n_estimators': 500, 'max_features': 0.23011870998139786, 'min_samples_leaf': 96, 'max_samples': 0.807902077776358, 'max_depth': 6} -> AUC 0.6878
+RF intento 13: {'n_estimators': 500, 'max_features': 0.10743076182354193, 'min_samples_leaf': 42, 'max_samples': 0.8879539112054655, 'max_depth': 25} -> AUC 0.6876
+RF intento 14: {'n_estimators': 500, 'max_features': 0.19556006397552933, 'min_samples_leaf': 11, 'max_samples': 0.7324917359524505, 'max_depth': 6} -> AUC 0.6934
+RF intento 15: {'n_estimators': 500, 'max_features': 0.2132163437006838, 'min_samples_leaf': 21, 'max_samples': 0.808373566736235, 'max_depth': 6} -> AUC 0.6927
+RF intento 16: {'n_estimators': 500, 'max_features': 0.2401444896356602, 'min_samples_leaf': 5, 'max_samples': 0.6457792066760958, 'max_depth': 6} -> AUC 0.6936
+RF intento 17: {'n_estimators': 500, 'max_features': 0.2332679449295961, 'min_samples_leaf': 7, 'max_samples': 0.5553167657059548, 'max_depth': 6} -> AUC 0.6939
+RF intento 18: {'n_estimators': 500, 'max_features': 0.10955453413328065, 'min_samples_leaf': 3, 'max_samples': 0.4463961455374526, 'max_depth': 6} -> AUC 0.6900
+RF intento 19: {'n_estimators': 500, 'max_features': 0.4118212977972514, 'min_samples_leaf': 9, 'max_samples': 0.4718928988475949, 'max_depth': 6} -> AUC 0.6933
+RF intento 20: {'n_estimators': 500, 'max_features': 0.25524289592962307, 'min_samples_leaf': 4, 'max_samples': 0.558333514644812, 'max_depth': 6} -> AUC 0.6929
+RF intento 21: {'n_estimators': 500, 'max_features': 0.050570779098317864, 'min_samples_leaf': 4, 'max_samples': 0.697859999348467, 'max_depth': 6} -> AUC 0.6892
+RF intento 22: {'n_estimators': 500, 'max_features': 0.18397912100331895, 'min_samples_leaf': 9, 'max_samples': 0.720436461401984, 'max_depth': 6} -> AUC 0.6934
+RF intento 23: {'n_estimators': 500, 'max_features': 0.3741031195459108, 'min_samples_leaf': 14, 'max_samples': 0.7186958993325128, 'max_depth': 6} -> AUC 0.6938
+RF intento 24: {'n_estimators': 500, 'max_features': 0.3827197201419131, 'min_samples_leaf': 18, 'max_samples': 0.7563937147828704, 'max_depth': 6} -> AUC 0.6942
+RF intento 25: {'n_estimators': 500, 'max_features': 0.35075254580357673, 'min_samples_leaf': 34, 'max_samples': 0.8437851587523744, 'max_depth': 6} -> AUC 0.6930
+RF intento 26: {'n_estimators': 500, 'max_features': 0.3717920352493047, 'min_samples_leaf': 58, 'max_samples': 0.6792761387909889, 'max_depth': 6} -> AUC 0.6905
+RF intento 27: {'n_estimators': 500, 'max_features': 0.06543618521751146, 'min_samples_leaf': 10, 'max_samples': 0.44971202691178214, 'max_depth': 6} -> AUC 0.6883
+RF intento 28: {'n_estimators': 500, 'max_features': 0.34922690027281855, 'min_samples_leaf': 19, 'max_samples': 0.7405335442614472, 'max_depth': 6} -> AUC 0.6942
+RF intento 29: {'n_estimators': 500, 'max_features': 0.42658195279510036, 'min_samples_leaf': 7, 'max_samples': 0.9445650759479363, 'max_depth': 6} -> AUC 0.6939
+{
+ "lgbm": {
+  "num_leaves": 5,
+  "learning_rate": 0.021513371017519895,
+  "min_data_in_leaf": 23,
+  "feature_fraction": 0.22686361930381713,
+  "bagging_fraction": 0.9946708086817649,
+  "lambda_l2": 0.36353658901114816,
+  "arboles": 200,
+  "auc": 0.7012197281673127,
+  "auc_por_pliegue": [
+   0.7213076781100037,
+   0.6997411474675034,
+   0.6802072779466397,
+   0.7036228091451038
+  ],
+  "auc_receta_it30": 0.6800892906715359
+ },
+ "rf": {
+  "max_features": 0.34922690027281855,
+  "min_samples_leaf": 19,
+  "max_samples": 0.7405335442614472,
+  "max_depth": 6,
+  "n_estimators": 500,
+  "auc": 0.6942151486148397,
+  "auc_por_pliegue": [
+   0.7088815060908085,
+   0.6880546839982071,
+   0.6702840045592706,
+   0.7096403998110726
+  ],
+  "variables_por_pliegue": [
+   [
+    "mcuentas_saldo_delta1",
+    "mprestamos_personales_delta1",
+    "Visa_Finiciomora",
+    "Visa_status",
+    "mactivos_margen_delta2",
+    "mcuenta_corriente_delta2",
+    "mprestamos_personales_delta2",
+    "mcaja_ahorro_delta2",
+    "mcuentas_saldo_delta2",
+    "mactivos_margen_lag2",
+    "mcuenta_corriente_delta1",
+    "mprestamos_personales",
+    "cdescubierto_preacordado",
+    "mcuentas_saldo",
+    "mrentabilidad_delta2",
+    "mrentabilidad_lag2",
+    "Visa_mfinanciacion_limite_delta1",
+    "mrentabilidad_annual",
+    "mcaja_ahorro_delta1",
+    "mactivos_margen_delta1",
+    "mtarjeta_visa_consumo_delta2",
+    "mrentabilidad_lag1",
+    "mactivos_margen",
+    "mpasivos_margen_delta2",
+    "mrentabilidad_annual_delta2",
+    "mcuenta_corriente",
+    "mtarjeta_visa_consumo_delta1",
+    "ctarjeta_visa",
+    "Visa_Finiciomora_lag1",
+    "mcomisiones_delta2",
+    "mtarjeta_visa_consumo",
+    "Visa_mfinanciacion_limite",
+    "mpasivos_margen_lag1",
+    "Visa_Fvencimiento",
+    "Visa_msaldototal",
+    "mrentabilidad_delta1",
+    "mrentabilidad_annual_delta1",
+    "mcuentas_saldo_lag1",
+    "Visa_mpagospesos_delta1",
+    "mcomisiones_lag2",
+    "mprestamos_personales_lag2",
+    "mactivos_margen_lag1",
+    "mpasivos_margen_lag2",
+    "mcaja_ahorro_dolares_delta1",
+    "mcomisiones_otras_lag2",
+    "ctrx_quarter_lag2",
+    "mcuentas_saldo_lag2",
+    "mcuenta_corriente_lag2",
+    "ctrx_quarter_lag1",
+    "mcomisiones_delta1",
+    "mpasivos_margen",
+    "Master_Fvencimiento_lag1",
+    "ccallcenter_transacciones",
+    "Master_status",
+    "mcomisiones_lag1",
+    "Visa_mfinanciacion_limite_delta2",
+    "Visa_mpagospesos_delta2",
+    "Visa_mpagominimo",
+    "Visa_mconsumospesos_lag1",
+    "Visa_msaldopesos_delta1"
+   ],
+   [
+    "Visa_mfinanciacion_limite",
+    "Visa_Finiciomora",
+    "mcuentas_saldo_delta1",
+    "mprestamos_personales_delta1",
+    "mprestamos_personales_delta2",
+    "mcuentas_saldo_delta2",
+    "Visa_status",
+    "Visa_mfinanciacion_limite_delta2",
+    "cdescubierto_preacordado",
+    "mcaja_ahorro_delta2",
+    "mactivos_margen_delta2",
+    "mcuenta_corriente_delta1",
+    "mpasivos_margen_delta2",
+    "mactivos_margen_lag2",
+    "mrentabilidad_annual",
+    "mtarjeta_visa_consumo_delta2",
+    "mcuenta_corriente_lag2",
+    "mrentabilidad_lag2",
+    "mcuentas_saldo",
+    "mcomisiones_lag2",
+    "mcuenta_corriente_delta2",
+    "mactivos_margen",
+    "ccaja_ahorro",
+    "mcuentas_saldo_lag1",
+    "mrentabilidad_lag1",
+    "Visa_mpagospesos_delta1",
+    "mrentabilidad_annual_lag1",
+    "mprestamos_personales",
+    "mcaja_ahorro_delta1",
+    "Visa_mfinanciacion_limite_delta1",
+    "mrentabilidad_delta2",
+    "mrentabilidad_annual_lag2",
+    "mcuenta_corriente_lag1",
+    "ctrx_quarter_lag2",
+    "mcomisiones_delta2",
+    "Visa_Fvencimiento_lag2",
+    "Visa_mpagominimo_delta1",
+    "mrentabilidad_annual_delta2",
+    "Visa_fechaalta",
+    "mcuenta_corriente",
+    "tcallcenter",
+    "mrentabilidad_delta1",
+    "Visa_mpagominimo_delta2",
+    "mcaja_ahorro_dolares_delta1",
+    "mcaja_ahorro_dolares_delta2",
+    "mcaja_ahorro_lag2",
+    "Master_fechaalta",
+    "mtarjeta_visa_consumo_delta1",
+    "mactivos_margen_lag1",
+    "Visa_msaldopesos_delta1",
+    "mrentabilidad",
+    "mcomisiones_lag1",
+    "cliente_antiguedad",
+    "Visa_Fvencimiento",
+    "mcuentas_saldo_lag2",
+    "Visa_mpagospesos_lag2",
+    "mtarjeta_visa_consumo",
+    "mttarjeta_visa_debitos_automaticos_lag2",
+    "mpasivos_margen_lag2",
+    "mrentabilidad_annual_delta1"
+   ],
+   [
+    "Visa_Finiciomora",
+    "mcuentas_saldo_delta1",
+    "Visa_mfinanciacion_limite",
+    "mactivos_margen_delta2",
+    "mprestamos_personales_delta1",
+    "mcaja_ahorro_delta2",
+    "Visa_mfinanciacion_limite_delta2",
+    "Visa_status",
+    "mcuenta_corriente_delta1",
+    "mcuentas_saldo_delta2",
+    "cdescubierto_preacordado",
+    "mprestamos_personales_delta2",
+    "mactivos_margen_lag2",
+    "mpasivos_margen_delta2",
+    "ctarjeta_visa",
+    "mrentabilidad_annual_delta1",
+    "mrentabilidad_delta2",
+    "mrentabilidad_delta1",
+    "mcuentas_saldo_lag2",
+    "mcomisiones_delta1",
+    "Visa_mfinanciacion_limite_delta1",
+    "mrentabilidad_lag2",
+    "mrentabilidad_annual_delta2",
+    "mactivos_margen",
+    "mcuenta_corriente_delta2",
+    "mcuentas_saldo",
+    "ctrx_quarter",
+    "mtarjeta_visa_consumo_delta2",
+    "mactivos_margen_delta1",
+    "mcaja_ahorro_dolares_delta2",
+    "mcomisiones_lag2",
+    "mpasivos_margen_delta1",
+    "mrentabilidad",
+    "Visa_msaldototal",
+    "mprestamos_personales_lag2",
+    "Visa_Finiciomora_lag1",
+    "mcuenta_corriente",
+    "mcuenta_corriente_lag2",
+    "Visa_mconsumospesos_lag2",
+    "mcomisiones_delta2",
+    "Visa_mpagospesos_delta1",
+    "mcaja_ahorro_delta1",
+    "mrentabilidad_annual",
+    "mtarjeta_visa_consumo_delta1",
+    "Visa_msaldopesos_delta1",
+    "mcuentas_saldo_lag1",
+    "mpasivos_margen_lag1",
+    "mcomisiones_otras_delta1",
+    "cliente_antiguedad",
+    "mcomisiones",
+    "Master_mfinanciacion_limite",
+    "ctrx_quarter_lag2",
+    "mrentabilidad_annual_lag2",
+    "ccallcenter_transacciones",
+    "ccaja_ahorro",
+    "mtarjeta_visa_consumo",
+    "Master_fechaalta_lag2",
+    "Master_fechaalta_lag1",
+    "Master_mpagominimo_delta1",
+    "Visa_msaldototal_delta1"
+   ],
+   [
+    "mprestamos_personales_delta2",
+    "cdescubierto_preacordado",
+    "Visa_status",
+    "Visa_mfinanciacion_limite",
+    "mcuentas_saldo_delta1",
+    "Visa_Finiciomora",
+    "mactivos_margen_delta2",
+    "mcuentas_saldo",
+    "Visa_mfinanciacion_limite_delta1",
+    "mcaja_ahorro_delta2",
+    "mcuentas_saldo_delta2",
+    "mpasivos_margen_delta1",
+    "mprestamos_personales",
+    "mactivos_margen",
+    "mactivos_margen_delta1",
+    "mcuenta_corriente_delta2",
+    "mrentabilidad_lag2",
+    "mcuenta_corriente",
+    "mrentabilidad_lag1",
+    "mcaja_ahorro_dolares_delta1",
+    "mrentabilidad_delta1",
+    "Visa_mpagospesos_lag2",
+    "mcuentas_saldo_lag2",
+    "mprestamos_personales_delta1",
+    "Visa_mpagospesos",
+    "mcuenta_corriente_delta1",
+    "mcomisiones_delta1",
+    "mpasivos_margen_delta2",
+    "mrentabilidad",
+    "mrentabilidad_delta2",
+    "ccaja_ahorro",
+    "mactivos_margen_lag2",
+    "mcaja_ahorro_delta1",
+    "mcuentas_saldo_lag1",
+    "Visa_Finiciomora_lag1",
+    "mrentabilidad_annual_lag1",
+    "mtarjeta_visa_consumo_delta2",
+    "Visa_mfinanciacion_limite_delta2",
+    "mcomisiones_lag1",
+    "Visa_msaldopesos_delta1",
+    "mrentabilidad_annual_delta2",
+    "Visa_mpagospesos_delta1",
+    "Visa_delinquency",
+    "mtarjeta_visa_consumo_delta1",
+    "ctrx_quarter_lag2",
+    "Visa_mconsumospesos_lag2",
+    "mpasivos_margen_lag1",
+    "mactivos_margen_lag1",
+    "mcomisiones_lag2",
+    "Visa_Fvencimiento_lag2",
+    "Visa_msaldototal_delta2",
+    "mcuenta_corriente_lag1",
+    "mrentabilidad_annual_lag2",
+    "mcuenta_corriente_lag2",
+    "mtarjeta_visa_consumo",
+    "mrentabilidad_annual_delta1",
+    "mcaja_ahorro",
+    "mcomisiones_delta2",
+    "mpasivos_margen_lag2",
+    "Master_Fvencimiento_lag2"
+   ]
+  ]
+ },
+ "ganador": "lgbm",
+ "auc_ganador": 0.7012197281673127,
+ "sigue": true
+}
