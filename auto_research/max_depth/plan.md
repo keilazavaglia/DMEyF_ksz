@@ -33,6 +33,13 @@ predicciones guardadas del 73. **Octubre (201910) no se predice.** Una sola dife
 - En el caso B, si 10 y 14 salen los dos mantenidos, se elige el de mayor media (con sesgo de selección: por eso
   lo confirmaría octubre, que decide KSZ).
 
+## Qué hacer después, según el resultado (agregado el 03/12/2026 a pedido de KSZ, después del paso 1 y ANTES de correr las variantes)
+Esta prueba es asimétrica: si gana, la forma del árbol importa; si pierde, no descarta que importe con otros
+hiperparámetros. Para decidir si vale una re-búsqueda con Optuna (max_depth junto con num_leaves y learning_rate):
+- **Re-buscar:** alguna variante sale mantenida, o gana en los 3 meses aunque no llegue al margen.
+- **No re-buscar por ahora:** las dos pierden en al menos 2 de los 3 meses.
+- **Lo del medio** (resultados mezclados, sin dirección clara): no se decide con esto; se anota y lo decide KSZ.
+
 ## Limitaciones
 - Se cambia una sola cosa con el resto de los hiperparámetros fijos: Optuna los eligió sin límite de profundidad.
   Si max_depth pierde o empata, no prueba que sea inútil; quizás pediría otro num_leaves o learning_rate.
