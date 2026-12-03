@@ -1,0 +1,33 @@
+{
+ "hiperparametros": {
+  "objetivo": "interno",
+  "max_depth": 16,
+  "num_leaves": 113,
+  "min_data_in_leaf": 64,
+  "arboles": 500,
+  "valor": 254092125.0,
+  "intento": 4,
+  "valor_73_mismo_criterio": 242730420.0,
+  "arboles_73_mismo_criterio": 600,
+  "ganancia_73_a_400": 239837368.0
+ },
+ "delta_201907": -1770582,
+ "delta_3900_201907": -4400000,
+ "delta_top5k_201907": -2,
+ "auc_201907": 0.911423,
+ "auc_73_201907": 0.912982,
+ "delta_201908": -999304,
+ "delta_3900_201908": 5500000,
+ "delta_top5k_201908": 3,
+ "auc_201908": 0.912462,
+ "auc_73_201908": 0.913839,
+ "delta_201909": -65870,
+ "delta_3900_201909": 1100000,
+ "delta_top5k_201909": 2,
+ "auc_201909": 0.911718,
+ "auc_73_201909": 0.911889,
+ "delta_media": -945252.0,
+ "delta_3900_media": 733333.3333333334,
+ "delta_top5k_media": 1.0,
+ "resultado": "empate"
+}

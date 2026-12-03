@@ -1,0 +1,12 @@
+{
+ "objetivo": "interno",
+ "max_depth": 16,
+ "num_leaves": 113,
+ "min_data_in_leaf": 64,
+ "arboles": 500,
+ "valor": 254092125.0,
+ "intento": 4,
+ "valor_73_mismo_criterio": 242730420.0,
+ "arboles_73_mismo_criterio": 600,
+ "ganancia_73_a_400": 239837368.0
+}

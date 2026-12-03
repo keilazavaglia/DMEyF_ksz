@@ -1,0 +1,42 @@
+intento 0: {'max_depth': -1, 'num_leaves': 122, 'min_data_in_leaf': 138} -> 600 árboles, 242.73 M (56 s)
+intento 1: {'max_depth': 11, 'num_leaves': 32, 'min_data_in_leaf': 56} -> 900 árboles, 249.91 M (32 s)
+intento 2: {'max_depth': 9, 'num_leaves': 253, 'min_data_in_leaf': 352} -> 1000 árboles, 244.09 M (31 s)
+intento 3: {'max_depth': 9, 'num_leaves': 175, 'min_data_in_leaf': 199} -> 1000 árboles, 248.44 M (34 s)
+intento 4: {'max_depth': 16, 'num_leaves': 113, 'min_data_in_leaf': 64} -> 500 árboles, 254.09 M (54 s)
+intento 5: {'max_depth': 8, 'num_leaves': 242, 'min_data_in_leaf': 307} -> 1200 árboles, 246.68 M (30 s)
+intento 6: {'max_depth': 15, 'num_leaves': 53, 'min_data_in_leaf': 406} -> 900 árboles, 244.70 M (36 s)
+intento 7: {'max_depth': 14, 'num_leaves': 64, 'min_data_in_leaf': 571} -> 1200 árboles, 242.60 M (39 s)
+intento 8: {'max_depth': -1, 'num_leaves': 140, 'min_data_in_leaf': 89} -> 500 árboles, 242.30 M (84 s)
+intento 9: {'max_depth': 8, 'num_leaves': 114, 'min_data_in_leaf': 828} -> 1200 árboles, 236.18 M (36 s)
+intento 10: {'max_depth': 16, 'num_leaves': 56, 'min_data_in_leaf': 205} -> 1200 árboles, 246.66 M (42 s)
+intento 11: {'max_depth': 11, 'num_leaves': 39, 'min_data_in_leaf': 90} -> 800 árboles, 247.46 M (36 s)
+intento 12: {'max_depth': 16, 'num_leaves': 81, 'min_data_in_leaf': 71} -> 500 árboles, 248.70 M (49 s)
+intento 13: {'max_depth': 14, 'num_leaves': 225, 'min_data_in_leaf': 42} -> 500 árboles, 247.05 M (68 s)
+intento 14: {'max_depth': 14, 'num_leaves': 84, 'min_data_in_leaf': 49} -> 800 árboles, 247.98 M (49 s)
+intento 15: {'max_depth': 12, 'num_leaves': 39, 'min_data_in_leaf': 47} -> 1000 árboles, 248.84 M (37 s)
+intento 16: {'max_depth': 12, 'num_leaves': 74, 'min_data_in_leaf': 123} -> 700 árboles, 242.56 M (43 s)
+intento 17: {'max_depth': 16, 'num_leaves': 119, 'min_data_in_leaf': 51} -> 500 árboles, 243.44 M (56 s)
+intento 18: {'max_depth': 11, 'num_leaves': 205, 'min_data_in_leaf': 81} -> 900 árboles, 246.91 M (46 s)
+intento 19: {'max_depth': 7, 'num_leaves': 33, 'min_data_in_leaf': 78} -> 1200 árboles, 248.76 M (30 s)
+intento 20: {'max_depth': 16, 'num_leaves': 199, 'min_data_in_leaf': 133} -> 600 árboles, 245.11 M (53 s)
+intento 21: {'max_depth': 12, 'num_leaves': 41, 'min_data_in_leaf': 48} -> 1000 árboles, 249.79 M (37 s)
+intento 22: {'max_depth': 16, 'num_leaves': 56, 'min_data_in_leaf': 52} -> 800 árboles, 248.54 M (42 s)
+intento 23: {'max_depth': 12, 'num_leaves': 165, 'min_data_in_leaf': 52} -> 600 árboles, 246.45 M (55 s)
+intento 24: {'max_depth': 12, 'num_leaves': 36, 'min_data_in_leaf': 103} -> 900 árboles, 250.21 M (35 s)
+intento 25: {'max_depth': 11, 'num_leaves': 57, 'min_data_in_leaf': 69} -> 600 árboles, 251.13 M (40 s)
+intento 26: {'max_depth': 12, 'num_leaves': 45, 'min_data_in_leaf': 132} -> 1100 árboles, 250.55 M (38 s)
+intento 27: {'max_depth': 12, 'num_leaves': 46, 'min_data_in_leaf': 179} -> 1100 árboles, 246.71 M (38 s)
+intento 28: {'max_depth': 15, 'num_leaves': 50, 'min_data_in_leaf': 78} -> 800 árboles, 247.40 M (40 s)
+intento 29: {'max_depth': 11, 'num_leaves': 97, 'min_data_in_leaf': 79} -> 800 árboles, 247.53 M (45 s)
+{
+ "objetivo": "interno",
+ "max_depth": 16,
+ "num_leaves": 113,
+ "min_data_in_leaf": 64,
+ "arboles": 500,
+ "valor": 254092125.0,
+ "intento": 4,
+ "valor_73_mismo_criterio": 242730420.0,
+ "arboles_73_mismo_criterio": 600,
+ "ganancia_73_a_400": 239837368.0
+}
