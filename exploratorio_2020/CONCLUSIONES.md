@@ -56,4 +56,7 @@ habría disparado nunca (solo 202002 queda fuera, un mes). El diseño de la alar
 
 - Repetir la prueba de cortes en 2021 (clase conocida hasta 202106). Requiere predicciones nuevas:
   esperando OK de KSZ por el costo.
-- Diseñar la alarma del corte (qué mide, umbrales, meses seguidos, qué hace, cuándo se apaga).
+- **Alarma del corte: en pausa por pedido de KSZ (03/12), para más adelante.** Preguntas a responder:
+  qué mide (N óptimo de m−2, cantidad de BAJA+2 o ganancia del fijo / mejor posible), umbrales (relativos
+  a 3.900 o a la historia), cuántos meses seguidos (con la clase 2 meses atrasada), qué hace al dispararse
+  y cuándo se apaga.
