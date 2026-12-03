@@ -1,3 +1,5 @@
+> **EXPLORATORIO ("medio trampa", KSZ 03/12):** usa 2020, que es el año de la prueba. No cambia la receta del pipeline ni el ensayo oficial (registro y resultados/ quedan intactos).
+
 # Reglas de corte en el ensayo 2020: resultado (03/12/2026)
 
 Reglas y juez fijados antes en `reglas.md` (commit previo). Datos: `resultados_cortes.csv` (local, ignorado por git).

@@ -1,3 +1,5 @@
+> **EXPLORATORIO ("medio trampa", KSZ 03/12):** usa 2020, que es el año de la prueba. No cambia la receta del pipeline ni el ensayo oficial (registro y resultados/ quedan intactos).
+
 # Prueba de reglas de corte sobre el ensayo 2020 (fijada el 03/12/2026, ANTES de mirar resultados)
 
 Pedido de KSZ: probar un corte alternativo al fijo de 3.900, que reaccione si las bajas cambian mucho
