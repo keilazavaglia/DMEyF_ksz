@@ -28,7 +28,19 @@ estima P(BAJA+2 | baja): entre los que se van, quién se va más tarde. Puntaje 
 - Optuna 40 intentos (TPE, semilla fija), 1 semilla: num_leaves 4–64, lr 0,01–0,1, min_data_in_leaf 10–300,
   feature_fraction 0,1–0,8, bagging 0,5–1, lambda_l2 0,001–10; árboles 100–1.000 medidos de a 100 en cada intento.
   Intento 0 = la receta de la 30.
-- **Corte:** si el mejor AUC medio es < 0,60, se frena: el modelo no separa lo suficiente para que valga combinarlo.
+- **Competidor Random Forest** (pedido de KSZ, agregado antes de correr): misma validación (dejar un mes afuera,
+  AUC BAJA+2 vs BAJA+1). Optuna 30 intentos (TPE, semilla fija): max_features 0,05–0,6, min_samples_leaf 2–100,
+  max_samples 0,3–1, max_depth {sin límite, 6, 10, 15, 25}; 500 árboles fijos.
+  - **Variables del RF (criterio fijado):** las **60 de mayor importancia (gain)** de un LightGBM de bajas con la
+    receta de la it 30, entrenado **dentro de cada pliegue solo con los meses de entrenamiento de ese pliegue**
+    (así el mes de validación no elige variables). En las etapas 1b y 2 se repite igual con los meses de train de
+    cada ventana. No se usa la importancia del 73: mide baja contra CONTINUA, no BAJA+1 contra BAJA+2.
+  - **Nulos en el RF:** quedan como nulos. El RF de scikit-learn (1.9, instalado) los maneja en cada corte mandándolos
+    al lado que más gana, como LightGBM. No se imputa (imputar con la mediana borraría la señal de "no tiene el
+    producto").
+  - **Ganador (fijado):** el de mayor AUC medio; si el RF no supera al LightGBM por al menos 0,005, gana LightGBM
+    (más simple y coherente con el 73). El ganador pasa a la etapa 1b.
+- **Corte:** si el AUC medio del ganador es < 0,60, se frena: el modelo no separa lo suficiente para que valga combinarlo.
 
 ## Etapa 1b: elegir el exponente a (no mira julio–septiembre)
 73 entrenado con 201903–04 (5 semillas) y modelo de bajas con las bajas de 201903–04, predicen 201906.
@@ -54,5 +66,5 @@ otro grupo pero bajaba julio; acá la 18 (solo BAJA+2) dio +4,4 M y se descartó
 vigente 21) +0,8 M descartada, y la 47 (BAJA+1 como negativa) +0,9 M, empate. Sería la comparación natural si esta prueba no funciona.
 
 ## Costo
-Etapa 1 ~10 min (modelos chicos). Etapa 1b ~5 min. Etapa 2 ~10 min (el 73 de 10 semillas ya está guardado; los
-modelos de bajas son chicos). Total **~25 min**, de a uno.
+Etapa 1 ~10 min LightGBM + ~10 min RF (modelos chicos). Etapa 1b ~5 min. Etapa 2 ~10 min (el 73 de 10 semillas ya
+está guardado; los modelos de bajas son chicos). Total **~35 min**, de a uno.

@@ -23,6 +23,7 @@ from pathlib import Path
 import numpy as np
 import optuna
 import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 
 AQUI = Path(__file__).resolve().parent
@@ -38,6 +39,9 @@ from evaluar_tope import top_bajas                             # noqa: E402
 lgb = rp.lgb
 MESES_CV = [201903, 201904, 201905, 201906]
 N_INTENTOS = 40
+N_INTENTOS_RF = 30
+K_RF = 60                                                      # variables para el Random Forest
+EMPATE_AUC = 0.005                                             # si el RF no supera al LightGBM por esto, gana LightGBM
 AUC_MINIMO = 0.60                                              # si la etapa 1 no llega, se frena
 EXPONENTES = [0, 0.25, 0.5, 0.75, 1]
 SEMILLAS = list(range(100, 110))
@@ -84,13 +88,66 @@ def entrenar_bajas(X, y, hp, semilla):
     return lgb.train(params_bajas(hp, semilla), d, num_boost_round=int(hp['arboles']))
 
 
+def seleccionar(X, y):
+    """Variables para el Random Forest: las K_RF de mayor importancia (gain) de un LightGBM de bajas con la receta
+    de la it 30, entrenado SOLO con las filas de entrenamiento que se le pasan (dentro de cada pliegue)."""
+    mo = entrenar_bajas(X, y, RECETA_IT30, 100)
+    imp = pd.Series(mo.feature_importance('gain'), index=X.columns).sort_values(ascending=False)
+    return list(imp.index[:K_RF])
+
+
+def entrenar_rf(X, y, hp, semilla):
+    # Los nulos quedan como nulos: el RF de scikit-learn (>= 1.4) los maneja en cada corte mandándolos al lado
+    # que más gana, como LightGBM. No se imputa.
+    rf = RandomForestClassifier(n_estimators=hp['n_estimators'], max_features=hp['max_features'],
+                                min_samples_leaf=hp['min_samples_leaf'], max_samples=hp['max_samples'],
+                                max_depth=hp['max_depth'], class_weight=None, n_jobs=-1, random_state=semilla)
+    return rf.fit(X.to_numpy(np.float32), y)
+
+
+def ajustar(Xtr, ytr, e1, semilla):
+    """Entrena el ganador de la etapa 1 con (Xtr, ytr). Devuelve una función que predice P(BAJA+2 | baja)."""
+    if e1['ganador'] == 'lgbm':
+        mo = entrenar_bajas(Xtr, ytr, e1['lgbm'], semilla)
+        cols = list(Xtr.columns)
+        return lambda X: mo.predict(X[cols].to_numpy(np.float32))
+    cols = seleccionar(Xtr, ytr)
+    rf = entrenar_rf(Xtr[cols], ytr, e1['rf'], semilla)
+    return lambda X: rf.predict_proba(X[cols].to_numpy(np.float32))[:, 1]
+
+
+def buscar_rf(pliegues_df):
+    """Optuna para el RF con la misma validación (dejar un mes afuera). La selección de variables es por pliegue."""
+    sel = [(seleccionar(Xtr, ytr), Xtr, ytr, Xva, yva) for Xtr, ytr, Xva, yva in pliegues_df]
+
+    def intento(trial):
+        hp = {'n_estimators': 500,
+              'max_features': trial.suggest_float('max_features', 0.05, 0.6),
+              'min_samples_leaf': trial.suggest_int('min_samples_leaf', 2, 100, log=True),
+              'max_samples': trial.suggest_float('max_samples', 0.3, 1.0),
+              'max_depth': trial.suggest_categorical('max_depth', [None, 6, 10, 15, 25])}
+        aucs = [roc_auc_score(yva, entrenar_rf(Xtr[c], ytr, hp, 100).predict_proba(Xva[c].to_numpy(np.float32))[:, 1])
+                for c, Xtr, ytr, Xva, yva in sel]
+        trial.set_user_attr('auc_por_pliegue', aucs)
+        print(f'RF intento {trial.number}: {hp} -> AUC {np.mean(aucs):.4f}', flush=True)
+        return float(np.mean(aucs))
+
+    est = optuna.create_study(direction='maximize', sampler=optuna.samplers.TPESampler(seed=12345))
+    est.optimize(intento, n_trials=N_INTENTOS_RF)
+    est.trials_dataframe().to_csv(AQUI / 'etapa1_intentos_rf.csv', index=False)
+    b = est.best_trial
+    return {**b.params, 'n_estimators': 500, 'auc': b.value, 'auc_por_pliegue': b.user_attrs['auc_por_pliegue'],
+            'variables_por_pliegue': [c for c, *_ in sel]}
+
+
 def etapa1():
     clases = ri.clases_2019()
     datos = leer(MESES_CV, clases)
-    pliegues = []
+    pliegues, pliegues_df = [], []
     for m in MESES_CV:
         Xtr, ytr = solo_bajas(datos, [x for x in MESES_CV if x != m])
         Xva, yva = solo_bajas(datos, [m])
+        pliegues_df.append((Xtr, ytr, Xva, yva))
         pliegues.append((lgb.Dataset(Xtr.to_numpy(np.float32), label=ytr, params=DSP).construct(),
                          Xva.to_numpy(np.float32), yva))
     print('Bajas por mes:', {m: int(solo_bajas(datos, [m])[0].shape[0]) for m in MESES_CV},
@@ -122,8 +179,13 @@ def etapa1():
     est.optimize(intento, n_trials=N_INTENTOS)
     est.trials_dataframe().to_csv(AQUI / 'etapa1_intentos.csv', index=False)
     b = est.best_trial
-    res = {**b.params, 'arboles': b.user_attrs['arboles'], 'auc': b.value, 'auc_por_pliegue': b.user_attrs['auc_por_pliegue'],
-           'auc_receta_it30': est.trials[0].value, 'sigue': b.value >= AUC_MINIMO}
+    lgbm = {**b.params, 'arboles': b.user_attrs['arboles'], 'auc': b.value,
+            'auc_por_pliegue': b.user_attrs['auc_por_pliegue'], 'auc_receta_it30': est.trials[0].value}
+    rf = buscar_rf(pliegues_df)
+    # Ganador fijado de antemano: mayor AUC medio; si la diferencia es < EMPATE_AUC, LightGBM (es el del 73).
+    ganador = 'rf' if rf['auc'] - lgbm['auc'] >= EMPATE_AUC else 'lgbm'
+    mejor_auc = rf['auc'] if ganador == 'rf' else lgbm['auc']
+    res = {'lgbm': lgbm, 'rf': rf, 'ganador': ganador, 'auc_ganador': mejor_auc, 'sigue': mejor_auc >= AUC_MINIMO}
     (AQUI / 'etapa1.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
     print(json.dumps(res, indent=1), flush=True)
 
@@ -149,8 +211,7 @@ def etapa1b():
     p = np.mean([lgb.train(rp.mod.parametros_lgb(rp.HP, s), d73, num_boost_round=rp.ARBOLES)
                  .predict(X6[list(X73.columns)].to_numpy(np.float32)) for s in range(100, 105)], axis=0)
     Xb, yb = solo_bajas(datos, [201903, 201904])
-    q = np.mean([entrenar_bajas(Xb, yb, e1, s).predict(X6[list(Xb.columns)].to_numpy(np.float32))
-                 for s in range(100, 105)], axis=0)
+    q = np.mean([ajustar(Xb, yb, e1, s)(X6) for s in range(100, 105)], axis=0)
     c = cl6.rename('clase_ternaria').reset_index()
     res = {}
     for a in EXPONENTES:
@@ -183,9 +244,9 @@ def etapa2():
         Xb, yb = solo_bajas(datos, train)
         q = {m: 0 for m in meses}
         for s in SEMILLAS:
-            mo = entrenar_bajas(Xb, yb, e1, s)
+            f = ajustar(Xb, yb, e1, s)
             for m in meses:
-                q[m] = q[m] + mo.predict(datos[m][0][list(Xb.columns)].to_numpy(np.float32)) / len(SEMILLAS)
+                q[m] = q[m] + f(datos[m][0]) / len(SEMILLAS)
         for m in meses:
             ids = pd.read_csv(REF_73 / f'clientes_{m}.csv').iloc[:, 0].to_numpy()
             p = np.load(REF_73 / f'semillas_{m}.npy').mean(axis=0)
