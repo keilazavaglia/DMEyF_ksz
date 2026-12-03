@@ -1,7 +1,7 @@
 """Compara reglas de corte sobre las probabilidades guardadas del ensayo 2020 (ver cortes/reglas.md).
 No entrena nada: solo lee las listas y la clase del oráculo. Tarda segundos.
 
-Uso (desde py/ensayo_2020):  ../.venv/Scripts/python.exe cortes/comparar_cortes.py
+Uso (desde py/exploratorio_2020):  ../.venv/Scripts/python.exe cortes/comparar_cortes.py
 """
 from pathlib import Path
 
