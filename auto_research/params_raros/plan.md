@@ -11,6 +11,9 @@ fijado de antemano (sin Optuna: hoy la búsqueda interna con 1 semilla no distin
 - **extra: extra_trees = true** (hoy false). En cada corte se sortea un umbral por variable en vez de buscar el mejor.
   Árboles más distintos entre sí y menos atados a umbrales exactos (que se corren con la inflación). En contra: suele
   pedir más árboles y acá quedan 400.
+- **extra800: extra_trees = true con 800 árboles** (agregado antes de correr, pedido de KSZ): como extra_trees sortea
+  los umbrales, cada árbol aprende menos y suele necesitar más árboles; con 400 se lo juzgaría en desventaja.
+  extra contra extra800 muestra cuánto pesa la cantidad de árboles. Cinco variantes en total.
 - **bynode: feature_fraction_bynode = 0,5** (hoy 1). El 73 sortea el 46 % de las variables por árbol; esto además sortea
   la mitad de esas en cada nodo (~23 % por corte). Con 602 variables muy redundantes (original, lags, deltas), puede
   repartir mejor el uso de variables.
@@ -32,10 +35,10 @@ Antes de las variantes (1 semilla, ventana agosto–septiembre): sin parámetros
 - Un solo valor por parámetro, elegido a ojo con el mecanismo: si empata, no descarta otro valor (por ejemplo
   path_smooth 10 o 200).
 - 400 árboles y el resto se eligieron sin estos parámetros (extra_trees en particular suele querer más árboles).
-- Cuatro variantes: cuatro chances de ganar por azar; el margen de 1,9 M es por comparación.
+- Cinco variantes: cinco chances de ganar por azar; el margen de 1,9 M es por comparación.
 - Expectativa honesta: empates. El 73 parece estar en una meseta de hiperparámetros (max_depth, bagging, Optuna de
   forma). path_smooth es la excepción con un mecanismo que conecta con lo medido.
 
 ## Costo
-Control ~2 min + 4 variantes x 10 semillas x 2 ventanas (~12 min cada una; extra_trees y max_bin 63 algo más
-rápidos) ≈ **45–50 min**, de a uno.
+Control ~2 min + 5 variantes x 10 semillas x 2 ventanas (~12 min cada una; extra800 ~20 min; extra_trees y
+max_bin 63 algo más rápidos) ≈ **~1 h**, de a uno.

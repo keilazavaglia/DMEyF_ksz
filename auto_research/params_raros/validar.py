@@ -3,6 +3,7 @@
   ps50   : path_smooth = 50
   extra  : extra_trees = true
   bynode : feature_fraction_bynode = 0,5
+  extra800: extra_trees = true con 800 árboles
   bin63  : max_bin = 63 (el dataset se arma de nuevo con 63 cortes posibles por variable)
 Todo lo demás igual al 73. 10 semillas (100-109) contra el 73 con las mismas semillas (guardado en
 C:/Users/keila/datos/bagging_bajas/73). Julio (train 201902-05), agosto y septiembre (train 201903-06).
@@ -33,11 +34,12 @@ REF_73 = Path('C:/Users/keila/datos/bagging_bajas/73')
 SALIDA = Path('C:/Users/keila/datos/params_raros')
 VENTANAS = {'ago_sep': ([201903, 201904, 201905, 201906], [201908, 201909]),
             'julio': ([201902, 201903, 201904, 201905], [201907])}
-VARIANTES = {   # nombre: (parámetros de entrenamiento extra, max_bin del dataset)
-    'ps50': ({'path_smooth': 50.0}, 255),
-    'extra': ({'extra_trees': True}, 255),
-    'bynode': ({'feature_fraction_bynode': 0.5}, 255),
-    'bin63': ({}, 63),
+VARIANTES = {   # nombre: (parámetros de entrenamiento extra, max_bin del dataset, árboles)
+    'ps50': ({'path_smooth': 50.0}, 255, 400),
+    'extra': ({'extra_trees': True}, 255, 400),
+    'extra800': ({'extra_trees': True}, 255, 800),          # extra_trees suele pedir más árboles (pedido de KSZ)
+    'bynode': ({'feature_fraction_bynode': 0.5}, 255, 400),
+    'bin63': ({}, 63, 400),
 }
 MESES = (201907, 201908, 201909)
 MARGEN = 1.9e6
@@ -81,7 +83,7 @@ def correr_ventana(nombre, clases):
         print('Control contra el 73 guardado (semilla 100): diferencia máxima', dif, flush=True)
         if dif > 1e-6:
             raise SystemExit('El control no reproduce el 73: se frena.')
-    for v, (extra, max_bin) in VARIANTES.items():
+    for v, (extra, max_bin, arboles) in VARIANTES.items():
         if all((SALIDA / v / f'semillas_{m}.npy').exists() for m in X_m):
             continue
         t = time.perf_counter()
@@ -92,7 +94,7 @@ def correr_ventana(nombre, clases):
         por_semilla = {m: [] for m in X_m}
         for s in SEMILLAS:
             p = {**rp.mod.parametros_lgb(rp.HP, s), **extra}  # LA ÚNICA diferencia con el 73
-            mo = rp.lgb.train(p, datasets[max_bin], num_boost_round=rp.ARBOLES)
+            mo = rp.lgb.train(p, datasets[max_bin], num_boost_round=arboles)
             for m, (ids, Xp) in X_m.items():
                 por_semilla[m].append(mo.predict(Xp))
         for m, (ids, Xp) in X_m.items():
@@ -115,7 +117,7 @@ def gan_corte(p, clase):
 
 
 def juzgar(v, clases):
-    fila = {'variante': v, 'parametro': VARIANTES[v][0] or {'max_bin': VARIANTES[v][1]}}
+    fila = {'variante': v, 'parametro': VARIANTES[v][0] or {'max_bin': VARIANTES[v][1]}, 'arboles': VARIANTES[v][2]}
     for m in MESES:
         c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
         pn, pv = pred(SALIDA / v, m), pred(REF_73, m)
