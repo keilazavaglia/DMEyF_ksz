@@ -12,6 +12,7 @@ el pipeline.
 |---|---|---|
 | 1 | Reglas de corte 202003–202009: gana el fijo 3.900 | No |
 | 2 | Reparar rotas con el mes anterior (R1): +3,6 M de media en 202006–09; vacío pierde −4,1 M | No todavía: falta juzgarlo con 2019 |
+| 3 | Rotura inducida de 2 variables en 2019 (k = 1 a 4 meses): pierde menos que el ruido, no alcanza para medir el encadenado | No |
 
 ---
 
@@ -97,6 +98,41 @@ el límite nunca se usó y no hace falta re-correr.
 
 **¿Cambia el pipeline?** No todavía. Siguiente paso propuesto: R1 por la regla de 2019 (julio + agosto +
 septiembre, margen 1,9 M) y por la rotura inducida en 201908; después, Ridge contra R1 y la sombra con R1.
+
+---
+
+## 3. Rotura inducida en 2019, 1 a 4 meses seguidos (03/12/2026) — `rotas_reparar/plan_rotura.md`
+
+*(Usa datos de 2019; va acá porque continúa la entrada 2.)*
+
+**Qué se probó.** `mtarjeta_visa_consumo` y `mcuentas_saldo` (~10 % del gain, elegidas por KSZ) en 0 durante
+k = 1 a 4 meses seguidos terminando en 201909; roto, V0 y R1 contra un modelo limpio. 73, 5 semillas.
+Solo se repara lo inducido. Regla fijada antes (commit 60d88d0): R1 sirve encadenado si en k = 4 recupera
+≥ 50 % de lo perdido y no queda peor que V0; si la pérdida es < 2,4 M (margen de un mes), no se interpreta.
+
+**Resultado** (`rotas_reparar/resultados_rotura.csv`; M):
+
+| k | Pérdida (limpio − roto), corte 3.900 / meseta | V0 − roto | R1 − roto | AUC roto / V0 / R1 (limpio 0,9131) |
+|---|---|---|---|---|
+| 1 | −1,1 / +4,5 | +1,1 / +4,6 | −4,4 / +0,6 | 0,9078 / 0,9101 / 0,9116 |
+| 2 | +1,1 / +1,6 | +3,3 / +0,4 | −6,6 / −7,3 | 0,9088 / 0,9101 / 0,9117 |
+| 3 | −2,2 / +0,4 | 0,0 / −0,2 | 0,0 / −1,3 | 0,9139 / 0,9139 / 0,9133 |
+| 4 | +2,2 / +1,4 | +2,2 / −0,3 | +3,3 / +1,4 | 0,9139 / 0,9140 / 0,9134 |
+
+- **La rotura casi no hace perder plata**: salvo k = 1 en meseta, la pérdida queda debajo del margen de
+  2,4 M. Por la regla, **el encadenado no se puede juzgar con esta prueba** (no es "R1 falla").
+- **Mecanismo:** el modelo tiene sustitutos (`mcaja_ahorro`, los otros consumos y saldos de Visa). Con k ≥ 3
+  la rotura entra al train y el modelo aprende a no usar esas dos: el AUC vuelve al del limpio.
+- **En el AUC sí se ve algo** con k = 1 y 2 (rotura solo en el mes a predecir y en el lag): R1 recupera ~70 %
+  de la caída y V0 ~40 %. Con k = 2, R1 pierde 6,6–7,3 M de ganancia contra roto, más que el margen; con un
+  solo mes medido no se distingue de ruido, pero no es a favor.
+- Comparado con 202006 (43 variables, 26 % del gain, 11 M de pérdida con vacío): ahí la rotura es lo bastante
+  grande para medir; acá no.
+
+**Datos intactos.** Hash de `historia/201909.parquet` y `202006.parquet` igual antes y después; toda la
+historia sigue con fecha 01/12. Solo se escriben predicciones en `C:/Users/keila/datos/rotas_reparar/`.
+
+**¿Cambia el pipeline?** No.
 
 ---
 
