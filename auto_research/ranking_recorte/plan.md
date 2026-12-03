@@ -63,3 +63,11 @@ sí es necesario: sin recorte serían listas de 130.000 clientes.
 ## Costo estimado (de a uno)
 - RF hiperparámetros: ~10–15 min. R1: ~5 min. R3: ~10–15 min. R2: incierto (~3–8 min por modelo → 30–80 min;
   con el tope de 10 min por modelo). **Filtro total: ~1 a 2 h.** Confirmación: lo mismo por variante que pase.
+
+## Opción A, atajos (agregado antes de correr, a pedido de KSZ de recortar)
+- Optuna del RF con **10 intentos** (en vez de 20).
+- **Frenado temprano:** cada variante corre primero agosto–septiembre; si pierde en los dos meses y la media de los
+  dos es ≤ −1,9 M, se descarta sin correr julio.
+- Orden: R1, R3, R2 (el ranking, el de costo incierto, al final). Si un modelo de ranking supera los 10 min, se frena
+  R2 y se informa lo demás.
+- Si KSZ elige B (sin RF) o C (solo R1): `--solo R1 R2` o `--solo R1`.

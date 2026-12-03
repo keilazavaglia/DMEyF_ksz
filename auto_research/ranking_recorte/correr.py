@@ -156,8 +156,13 @@ def rf_hiperparametros(clases):
     print(json.dumps(res, indent=1), flush=True)
 
 
-def correr(variante, semillas, clases):
-    for nombre, (train, meses) in VENTANAS.items():
+class Lento(Exception):
+    pass
+
+
+def correr(variante, semillas, clases, ventanas=('ago_sep', 'julio')):
+    for nombre in ventanas:
+        train, meses = VENTANAS[nombre]
         carpeta = SALIDA / variante / nombre
         faltan = [s for s in semillas if not (carpeta / f'semilla_{s}.npz').exists()]
         if not faltan:
@@ -188,7 +193,7 @@ def correr(variante, semillas, clases):
             seg = time.perf_counter() - t
             print(f'{variante} {nombre} semilla {s}: {seg:.0f} s', flush=True)
             if variante == 'R2' and seg > TOPE_MINUTOS_MODELO * 60:
-                raise SystemExit(f'Un modelo de ranking tardó {seg / 60:.1f} min (> {TOPE_MINUTOS_MODELO}): se frena.')
+                raise Lento(f'Un modelo de ranking tardó {seg / 60:.1f} min (> {TOPE_MINUTOS_MODELO}): se frena R2.')
 
 
 def pred(variante, m, semillas):
@@ -212,9 +217,19 @@ def gan_corte(p, clase):
     return int(np.where(top == 'BAJA+2', 1_072_500, -27_500).sum())
 
 
-def juzgar(v, ref, semillas, clases, modo):
+def pierde_claro_ago_sep(v, semillas, clases):
+    """Frenado temprano (plan, opción A): pierde en agosto y en septiembre y la media de los dos es <= -1,9 M."""
+    d = []
+    for m in (201908, 201909):
+        c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
+        d.append(ev.evaluar(pred(v, m, semillas), c)['ganancia_meseta'] - ev.evaluar(pred('73', m, semillas), c)['ganancia_meseta'])
+    print(f'{v} agosto/septiembre contra el 73: {[round(x / 1e6, 2) for x in d]} M', flush=True)
+    return all(x < 0 for x in d) and np.mean(d) <= -MARGEN, d
+
+
+def juzgar(v, ref, semillas, clases, modo, meses=MESES):
     fila = {'variante': v, 'contra': ref, 'semillas': semillas}
-    for m in MESES:
+    for m in meses:
         c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
         pn, pv = pred(v, m, semillas), pred(ref, m, semillas)
         en, evv = ev.evaluar(pn, c), ev.evaluar(pv, c)
@@ -223,10 +238,10 @@ def juzgar(v, ref, semillas, clases, modo):
         fila[f'delta_top5k_{m}'] = top_bajas(pn, c) - top_bajas(pv, c)
         fila[f'auc_{m}'] = en['auc']
         fila[f'auc_ref_{m}'] = evv['auc']
-    d = [fila[f'delta_{m}'] for m in MESES]
+    d = [fila[f'delta_{m}'] for m in meses]
     fila['delta_media'] = float(np.mean(d))
-    fila['delta_3900_media'] = float(np.mean([fila[f'delta_3900_{m}'] for m in MESES]))
-    fila['delta_top5k_media'] = float(np.mean([fila[f'delta_top5k_{m}'] for m in MESES]))
+    fila['delta_3900_media'] = float(np.mean([fila[f'delta_3900_{m}'] for m in meses]))
+    fila['delta_top5k_media'] = float(np.mean([fila[f'delta_top5k_{m}'] for m in meses]))
     if modo == 'filtro':
         # Filtro (fijado en el plan): se descarta lo que pierde claro; lo demás pasa a confirmar con los otros puchos.
         claro = fila['delta_media'] <= -MARGEN or all(x < 0 for x in d)
@@ -243,20 +258,39 @@ def juzgar(v, ref, semillas, clases, modo):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('modo', choices=['filtro', 'confirmar'])
-    a.add_argument('--solo', nargs='+', default=['R1', 'R2', 'R3'])
+    a.add_argument('--solo', nargs='+', default=['R1', 'R3', 'R2'])          # orden: R2 (incierto) al final
+    a.add_argument('--sin-frenado', action='store_true', help='no frenar en agosto-septiembre')
+    a.add_argument('--intentos-rf', type=int, default=10)
     a = a.parse_args()
+    global N_INTENTOS_RF
+    N_INTENTOS_RF = a.intentos_rf
     semillas = SEMILLAS[a.modo]
     clases = ri.clases_2019()
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     if 'R3' in a.solo and not (AQUI / 'rf_hiperparametros.json').exists():
         rf_hiperparametros(clases)
+    res, completas = {}, []
     for v in a.solo:                                           # de a una
-        correr(v, semillas, clases)
-    res = {f'{v}_vs_73': juzgar(v, '73', semillas, clases, a.modo) for v in a.solo}
-    if {'R1', 'R2'} <= set(a.solo):
+        try:
+            correr(v, semillas, clases, ('ago_sep',))
+            if a.modo == 'filtro' and not a.sin_frenado:
+                claro, d = pierde_claro_ago_sep(v, semillas, clases)
+                if claro:
+                    res[f'{v}_vs_73'] = {**juzgar(v, '73', semillas, clases, a.modo, (201908, 201909)),
+                                         'resultado': 'descartado en agosto-septiembre (frenado temprano)'}
+                    continue
+            correr(v, semillas, clases, ('julio',))
+        except Lento as e:
+            print(e, flush=True)
+            res[f'{v}_vs_73'] = {'resultado': str(e)}
+            continue
+        completas.append(v)
+        res[f'{v}_vs_73'] = juzgar(v, '73', semillas, clases, a.modo)
+        (AQUI / f'resultado_{a.modo}.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
+    if {'R1', 'R2'} <= set(completas):
         res['R2_vs_R1'] = {**juzgar('R2', 'R1', semillas, clases, a.modo), 'resultado': 'informativo'}
     if a.modo == 'confirmar':                                  # informativo: los 10 puchos juntos
-        for v in a.solo:
+        for v in completas:
             res[f'{v}_vs_73_10puchos'] = {**juzgar(v, '73', list(range(100, 110)), clases, 'confirmar'),
                                           'resultado': 'informativo'}
     (AQUI / f'resultado_{a.modo}.json').write_text(json.dumps(res, indent=1), encoding='utf-8')
