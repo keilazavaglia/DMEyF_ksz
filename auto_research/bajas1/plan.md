@@ -1,5 +1,21 @@
 # BAJA+1 con menos importancia: tres variantes contra el 73 (plan fijado el 03/12/2026, ANTES de correr)
 
+## Versión 2 (03/12/2026, después del control y ANTES de correr ninguna variante)
+El control de la versión 1 falló (`log_control_cross_entropy.txt`): cross_entropy con etiquetas duras contra el 73
+dio Spearman 0,94 y diferencias de hasta 0,70 en la probabilidad. Causa (código de LightGBM, `bagging.hpp`): el
+undersampling por clase (pos/neg_bagging_fraction) solo se activa si el objective informa cuántas positivas hay,
+y eso solo lo hace binary. Con cross_entropy se apaga **sin aviso** y como bagging_fraction es 1, cada árbol ve
+todos los datos: era otro modelo.
+**Cambio de implementación (no de la idea):** la etiqueta blanda e se arma con binary duplicando cada BAJA+1:
+una copia con etiqueta 1 y peso e, otra con etiqueta 0 y peso 1 − e. La pérdida y sus derivadas son exactamente
+las de cross_entropy con etiqueta e (gradiente p − e, hessiano p(1 − p)), y el undersampling sigue andando: la copia
+1 se sortea con las bajas y la copia 0 con las CONTINUA, como cualquier negativa (así la etiqueta 0,3 está en la
+misma escala que el resto del modelo con undersampling).
+Diferencias menores: min_data_in_leaf cuenta las dos copias; los cortes posibles (bins) se calculan con las filas
+duplicadas. peso03 no cambia (nunca usó cross_entropy). Control nuevo: el dataset sin duplicar con los pesos del 73
+reproduce el 73 guardado (semilla 100, diferencia ≤ 1e-6). Regla, variantes y juez: sin cambios.
+Script: `validar.py` versión 2. Lo de abajo es la versión 1.
+
 Pedido de KSZ. Antecedentes: iteración 29 (BAJA+1 peso 0,5 sobre el vigente 21, sin peso de BAJA+2): empate,
 +0,1 M. Otro grupo (PDF "resumen experimentos"): Ema, BAJA+1 peso 0,3, +8,06 M en agosto (el salto más grande de
 su experimento); Caro, etiqueta blanda para BAJA+1, +0,42 M (no llegó a su margen).
