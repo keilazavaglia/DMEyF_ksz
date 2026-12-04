@@ -138,6 +138,9 @@ historia sigue con fecha 01/12. Solo se escriben predicciones en `C:/Users/keila
 
 ## Pendientes
 
+- **Inflación (a)(b)(c) sobre el 73 + R1 en 202004–09** (pedido de KSZ, 04/12). Plan fijado en
+  `inflacion/plan.md` (commit 9757c20) y script `inflacion/correr.py`. ~2 h 40 en la PC: esperando el
+  "dale" de KSZ.
 - Repetir la prueba de cortes en 2021 (clase conocida hasta 202106). Requiere predicciones nuevas:
   esperando OK de KSZ por el costo.
 - **Alarma del corte: en pausa por pedido de KSZ (03/12), para más adelante.** Preguntas a responder:
