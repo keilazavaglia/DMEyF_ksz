@@ -122,36 +122,110 @@ def remedir(trials, dtrain, ids_va, X_va, clase_va):
     return df
 
 
-def juez(hp, arboles, clases, rotas):
-    """El elegido en las dos ventanas del juez, 10 semillas; guarda como tanda_seis (semillas_<m>.npy)."""
+def entrenar_juez(hp, arboles, clases, rotas, salida, semillas=None):
+    """Un modelo por ventana del juez (julio: 201902-05; agosto y septiembre: 201903-06), receta 73 + R1,
+    con los hiperparámetros dados. Guarda una predicción por semilla (semillas_<m>.npy), como tanda_seis."""
+    semillas = ts.SEMILLAS if semillas is None else semillas
     for ventana, (train, meses) in ts.VENTANAS.items():
-        if all((SALIDA / f'semillas_{m}.npy').exists() for m in meses):
+        if all((salida / f'semillas_{m}.npy').exists() for m in meses):
             continue
         t = time.perf_counter()
         X, y, w, nombres, X_m = ts.leer_ventana('vigente', train, meses, clases, rotas)
         ds = lgb.Dataset(X, label=y, weight=w, feature_name=nombres, params=DSP, free_raw_data=True).construct()
         del X
         por = {m: [] for m in X_m}
-        for s in ts.SEMILLAS:
-            mo = lgb.train(rp.mod.parametros_lgb(hp, s), ds, num_boost_round=arboles)
+        for s in semillas:
+            p = rp.mod.parametros_lgb(hp, s)
+            assert p['objective'] == 'binary'        # cross_entropy/lambdarank apagarían pos/neg_bagging
+            mo = lgb.train(p, ds, num_boost_round=arboles)
             for m, (ids, Xp) in X_m.items():
                 por[m].append(mo.predict(Xp))
-        SALIDA.mkdir(parents=True, exist_ok=True)
+        salida.mkdir(parents=True, exist_ok=True)
         for m, (ids, Xp) in X_m.items():
-            np.save(SALIDA / f'semillas_{m}.npy', np.array(por[m]))
-            pd.Series(ids).to_csv(SALIDA / f'clientes_{m}.csv', index=False)
-        print(f'juez {ventana}: {time.perf_counter() - t:.0f} s', flush=True)
+            np.save(salida / f'semillas_{m}.npy', np.array(por[m]))
+            pd.Series(ids).to_csv(salida / f'clientes_{m}.csv', index=False)
+        print(f'juez {ventana} ({salida.name}): {time.perf_counter() - t:.0f} s', flush=True)
 
 
-def pred_nuevo(m):
-    arr = np.load(SALIDA / f'semillas_{m}.npy')
-    ids = pd.read_csv(SALIDA / f'clientes_{m}.csv').iloc[:, 0].to_numpy()
-    return pd.DataFrame({'numero_de_cliente': ids, 'prob': arr.mean(axis=0)})
+def leer_semillas(carpeta, m):
+    arr = np.load(carpeta / f'semillas_{m}.npy')
+    ids = pd.read_csv(carpeta / f'clientes_{m}.csv').iloc[:, 0].to_numpy()
+    return ids, arr
+
+
+def pred_de(carpeta):
+    def f(m):
+        ids, arr = leer_semillas(carpeta, m)
+        return pd.DataFrame({'numero_de_cliente': ids, 'prob': arr.mean(axis=0)})
+    return f
+
+
+def control_vigente(clases, rotas):
+    """Control de reproducción: el 73 + R1 corrido con ESTE script (semilla 100) tiene que dar lo mismo que la
+    semilla 100 guardada del vigente de tanda_seis. Si no, se frena (la comparación no sería pareada)."""
+    carpeta = SALIDA / 'control_vigente_s100'
+    entrenar_juez(rp.HP, rp.ARBOLES, clases, rotas, carpeta, semillas=[100])
+    dif = 0.0
+    for m in ts.MESES:
+        ids_c, c = leer_semillas(carpeta, m)
+        ids_g, g = leer_semillas(ts.SALIDA / 'vigente', m)
+        assert (ids_c == ids_g).all(), f'{m}: clientes distintos'
+        dif = max(dif, float(np.abs(c[0] - g[0]).max()))
+    print(f'CONTROL vigente semilla 100: diferencia máxima {dif:.2e}', flush=True)
+    if dif > 1e-9:
+        raise SystemExit('El control no reproduce el vigente guardado: se frena.')
+    return dif
+
+
+def auc_de(clase, ids, prob):
+    return ev.evaluar(pd.DataFrame({'numero_de_cliente': ids, 'prob': prob}), clase)['auc']
+
+
+def informe(nombre, carpeta_n, carpeta_r, clases):
+    """Decisión con la regla vigente (ts.juzgar, por ganancia meseta) + métricas que no deciden:
+    Δ a 3.900, Δ ganancia máxima de la curva, % de la máxima, recall/precisión a 3.900, BAJA+2 del mes,
+    AUC de cada lado y Δ AUC pareado por semilla (media y desvío entre semillas).
+    DUDOSO (pedido de KSZ, fijado antes de ver números): no es 'mantenido' pero en los 3 meses
+    Δ AUC (promedio de semillas) > 2 × desvío entre semillas del Δ AUC pareado."""
+    pn, pr = pred_de(carpeta_n), pred_de(carpeta_r)
+    fila = ts.juzgar(nombre, pn, clases)
+    juez_ref = {}
+    sube = []
+    for m in ts.MESES:
+        c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
+        total = int((c['clase_ternaria'] == 'BAJA+2').sum())
+        lado = {}
+        for etiqueta, p in (('nuevo', pn(m)), ('ref', pr(m))):
+            d = c.merge(p, on='numero_de_cliente').sort_values('prob', ascending=False, kind='stable')
+            top = d['clase_ternaria'].to_numpy()[:ts.CORTE] == 'BAJA+2'
+            r = ev.evaluar(p, c)
+            g = ts.gan_corte(p, c)
+            lado[etiqueta] = {'ganancia_3900': g, 'meseta': r['ganancia_meseta'], 'ganancia_max': r['ganancia_max'],
+                              'pct_de_la_maxima_3900': round(g / (total * 1_072_500), 3), 'auc': r['auc'],
+                              'recall_3900': round(top.sum() / total, 3), 'precision_3900': round(top.mean(), 3)}
+        ids_n, a_n = leer_semillas(carpeta_n, m)
+        ids_r, a_r = leer_semillas(carpeta_r, m)
+        assert (ids_n == ids_r).all()
+        d_auc = np.array([auc_de(c, ids_n, a_n[i]) - auc_de(c, ids_r, a_r[i]) for i in range(len(a_n))])
+        delta_auc = lado['nuevo']['auc'] - lado['ref']['auc']
+        de = float(d_auc.std(ddof=1))
+        sube.append(delta_auc > 2 * de)
+        juez_ref[m] = {'baja2_mes': total, **{f'{k}_{e}': v for e in lado for k, v in lado[e].items()},
+                       'delta_ganancia_max': lado['nuevo']['ganancia_max'] - lado['ref']['ganancia_max'],
+                       'delta_auc': round(delta_auc, 5), 'delta_auc_por_semilla_media': round(float(d_auc.mean()), 5),
+                       'delta_auc_desvio_semillas': round(de, 5)}
+    fila['metricas'] = juez_ref
+    fila['delta_auc_media'] = round(float(np.mean([juez_ref[m]['delta_auc'] for m in ts.MESES])), 5)
+    fila['delta_ganancia_max_media'] = float(np.mean([juez_ref[m]['delta_ganancia_max'] for m in ts.MESES]))
+    if fila['resultado'] != 'mantenido' and all(sube):
+        fila['resultado'] += ' — DUDOSO, revisar con KSZ (AUC sube > 2 desvíos en los 3 meses)'
+    return fila
 
 
 def main():
     rotas = {m: v for m, v in rp.detectar_rotas(201909).items() if v}
     clases = ri.clases_2019()
+    control_vigente(clases, rotas)
     dtrain, dvalid, ids_va, X_va, clase_va = datos_busqueda(clases, rotas)
     trials = buscar(dtrain, dvalid, ids_va, X_va, clase_va)
     rem = remedir(trials, dtrain, ids_va, X_va, clase_va)
@@ -162,27 +236,13 @@ def main():
     elegido = {**hp, 'arboles': arboles, 'intento': int(el['intento']),
                'lr_x_arboles': round(hp['learning_rate'] * arboles, 2)}
     (AQUI / 'hiperparametros.json').write_text(json.dumps(elegido, indent=2))
-    print('Elegido:', elegido, flush=True)
-    juez(hp, arboles, clases, rotas)
-    fila = ts.juzgar('optuna 4 meses (201901-04 -> 201906)', pred_nuevo, clases)
+    print('Elegido (modelo 4m):', elegido, flush=True)
+    entrenar_juez(hp, arboles, clases, rotas, SALIDA / 'modelo_4m')
+    fila = informe('modelo 4m: Optuna 4 meses (201901-04 -> 201906)', SALIDA / 'modelo_4m',
+                   ts.SALIDA / 'vigente', clases)
     hp73 = {k: rp.HP[k] for k in ESPACIO}
-    auc_sube = all(fila[f'auc_{m}'] > fila[f'auc_vigente_{m}'] for m in ts.MESES)
-    fila['auc_sube_3_meses'] = auc_sube
-    if fila['resultado'] in ('empate', 'descartado') and auc_sube:      # señal secundaria (plan.md)
-        fila['resultado'] += ' (revisar: AUC sube en los 3 meses)'
-    fila['hp_nuevo'] = elegido
+    fila['hp_modelo_4m'] = elegido
     fila['hp_73'] = {**hp73, 'arboles': rp.ARBOLES, 'lr_x_arboles': round(hp73['learning_rate'] * rp.ARBOLES, 2)}
-    for m in ts.MESES:                       # métricas estándar del nuevo y del vigente (descriptivas)
-        c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
-        for nombre, p in (('nuevo', pred_nuevo(m)), ('vigente', ts.pred('vigente', m))):
-            d = c.merge(p, on='numero_de_cliente').sort_values('prob', ascending=False, kind='stable')
-            top = d['clase_ternaria'].to_numpy()[:ts.CORTE] == 'BAJA+2'
-            total = int((d['clase_ternaria'] == 'BAJA+2').sum())
-            r = ev.evaluar(p, c)
-            fila[f'{nombre}_{m}'] = {'ganancia_3900': ts.gan_corte(p, c), 'meseta': r['ganancia_meseta'],
-                                     'pct_de_la_maxima_3900': round(ts.gan_corte(p, c) / (total * 1_072_500), 3),
-                                     'auc': r['auc'], 'recall_3900': round(top.sum() / total, 3),
-                                     'precision_3900': round(top.mean(), 3), 'baja2_mes': total}
     (AQUI / 'resultado.json').write_text(json.dumps(fila, indent=1, ensure_ascii=False, default=float),
                                          encoding='utf-8')
     print(json.dumps(fila, indent=1, ensure_ascii=False, default=float), flush=True)

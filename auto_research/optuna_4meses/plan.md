@@ -53,10 +53,21 @@ Además se informan, sin que decidan: Δ a 3.900 envíos, AUC, BAJA+2 en los pri
 hiperparámetros encontrados contra los del 73 (hojas, min_data_in_leaf, learning_rate, árboles,
 learning_rate × árboles).
 
-**Señal secundaria de AUC** (agregada 04/12 23:50 a pedido de KSZ, antes de cualquier resultado): el AUC de
-BAJA+2 se informa siempre, por mes, al lado de la ganancia. No decide. Si el resultado es "empate" o
-"descartado" pero el AUC sube en los 3 meses, se marca **"revisar"** y se muestra aparte. Vale también para
-los re-chequeos que vengan después con los hiperparámetros nuevos.
+**Métricas que informan pero no deciden** (pedido de KSZ, 04/12 23:50, fijado antes de cualquier resultado):
+por mes y en promedio, Δ ganancia meseta y a 3.900, Δ ganancia máxima de la curva (no depende del corte),
+% de la máxima a 3.900, recall y precisión a 3.900, BAJA+2 del mes, AUC de cada lado y **Δ AUC pareado por
+semilla** (media y desvío entre las 10 semillas, como medida del ruido).
+**DUDOSO, revisar con KSZ:** la variante no queda "mantenida" (empata o pierde en ganancia) pero en los 3
+meses el Δ AUC (predicción promedio de las 10 semillas) es mayor que 2 × el desvío entre semillas del Δ AUC
+pareado. No se adopta sola; se mira con KSZ. La regla de ganancia sigue decidiendo.
+Vale igual para los re-chequeos posteriores.
+
+**Control de reproducción (antes de comparar):** el 73 + R1 corrido con este script con la semilla 100 tiene que
+dar lo mismo que la semilla 100 guardada del vigente (`datos/tanda_seis/vigente`), diferencia ≤ 1e-9 en los 3
+meses. Si no, se frena todo. También se verifica que el objective sea binary (cross_entropy o lambdarank
+apagarían el undersampling por árbol).
+
+**Nombre:** el elegido se llama **modelo 4m**.
 
 **Si gana (mantenido):** re-chequeo con el modelo nuevo, una prueba por vez y con el plan escrito antes:
 peso 2 contra peso 1, ventana 4 contra 6, lag 3, deltas de todas contra relativos. Si empata, el 73 queda y
