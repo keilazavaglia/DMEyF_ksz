@@ -1,0 +1,241 @@
+# Historial del proyecto (bajas de clientes del banco)
+
+Registro único de todo lo hecho en `py`, en orden cronológico: qué se probó, qué dio, qué se decidió y dónde
+está (archivo y commit). **Cualquier sesión de Claude que empiece a trabajar acá lee primero este archivo**,
+para no tener que preguntarle a KSZ ni buscar en las carpetas.
+
+- Fechas y horas en hora de Buenos Aires (UTC−3). Ganancias en millones de pesos (M).
+- Δ = diferencia de ganancia contra el modelo vigente de ese momento.
+- Commits: del repo de `py` (`main`, remoto `keilazavaglia/DMEyF_ksz`, **público**: nunca subir datos ni
+  tokens). Lo que no tiene commit vive solo en la carpeta indicada.
+- Detalle fino: cada entrada apunta a su archivo. Resumen técnico del pipeline:
+  `PIPELINE_modelos_resultados_pendientes.md` (sección 8 = tabla de todo lo probado).
+
+**Regla de mantenimiento:** cada sesión que termina una prueba o toma una decisión agrega una entrada al
+final de la sección 4 (plantilla en la sección 5) y, si cambia, actualiza la sección 1 (estado actual) y la
+sección 2 (pendientes). Se agrega; no se borra lo anterior (si algo cambió, se escribe una entrada nueva que
+lo diga).
+
+---
+
+## 1. Estado actual (al 04/12/2026, 9:30)
+
+**Modelo vigente: 73 + R1.**
+- 73 = iteración 69 del auto-research con 400 árboles: LightGBM binary, 602 variables (152 originales +
+  lag 1 y 2 + delta 1 y 2 relativos de los 73 montos), hiperparámetros elegidos por ganancia (num_leaves 122,
+  lr 0,0101, min_data_in_leaf 138, feature_fraction 0,463, bagging 0,732), peso 2 a BAJA+2, positivas =
+  BAJA+1 y BAJA+2, undersampling de CONTINUA r = 0,1 por árbol, ventana móvil de 4 meses hasta m−2,
+  10 semillas (100–109).
+- R1 = detector de variables rotas por perfil + reparación con el valor del mes anterior del mismo cliente
+  (encadenado hasta 4 meses), antes de lags y deltas. En el pipeline desde el commit `07ad2a0`.
+- **Sombra** (segundo modelo, siempre corre): baseline (iteración 0) + montos ÷ mediana del mes, mismas
+  10 semillas, también con R1.
+- Receta exacta: `auto_research/receta_pipeline.md` y sección 2 de `PIPELINE_modelos_resultados_pendientes.md`.
+- Pipeline: `ensayo_2020/correr_ensayo.py` (+ `ensayo_2020/rotas.py`). ~9 min por mes en la PC de KSZ
+  (límite de la cátedra: 15 min).
+- **El 73 + R1 está en una meseta:** 12+ pruebas seguidas de hiperparámetros, etiquetas, ensambles,
+  imputación y selección de variables sin mejora. Si queda ganancia, está en variables nuevas.
+
+## 2. Pendientes abiertos
+
+| Pendiente | Estado | Dónde mirar |
+|---|---|---|
+| **Corte de envíos: N fijo 3.900 o N óptimo de la última lista medida** | Decide KSZ. Hoy el pipeline usa 5.000 el primer mes y después el N óptimo. La evidencia favorece el fijo (sept. 2019: 256 M contra 251–252 M; 2020 exploratorio: el fijo gana por 5,5 %). Decidir antes de la clase. | `exploratorio_2020/CONCLUSIONES.md` §1; PIPELINE §9 |
+| **Ensamble rodante** (0,5 × rango del modelo del mes + 0,5 × rango del modelo del mes anterior) | Decide KSZ si entra al pipeline. Empate +0,2 M, costo ~0 min, deja guardado el respaldo. | `auto_research/tanda_seis/decisiones.md` |
+| **Combinaciones del mapa de relaciones** | Espera que KSZ elija (sugeridas: tickets promedio monto ÷ cantidad, consumo ÷ plata disponible, uso del descubierto, deuda de tarjeta ÷ sueldo). Después: probar contra 73 + R1 con la regla de 3 meses, una idea por prueba. | `exploratorio_variables/relaciones.md` |
+| **Alarma del corte** | En pausa por pedido de KSZ (03/12). Sin diseñar. Propuesta inicial: si el N óptimo de m−2 sale de [1.950; 7.800] dos meses seguidos, pasar al suavizado. | `exploratorio_2020/CONCLUSIONES.md`, "Pendientes" |
+| **Cortes en 2021** | Espera OK de KSZ (necesita predicciones nuevas). | ídem |
+| **Mover `competencia_02_crudo.csv`** (2,3 GB) de OneDrive a `C:\Users\keila\datos\` | KSZ pidió que se le avise. Sin hacer. | — |
+| Pipeline para producción | Falta: controlar columnas y tipos del CSV que llega, revisar la regla de montos por prefijo contra el archivo real, sacar rutas fijas (`C:/Users/keila/datos/ensayo_2020`) para correr en VM, medir la sombra con R1. | PIPELINE §2.b |
+| Pipeline de punta a punta 202001–06 + dashboard (reporte acumulativo) | Plan de KSZ (04/12) "por las dudas", después de decidir corte y rodante. | — |
+| "Clasesita" de árboles / LightGBM e hiperparámetros jugosos | Pedido de KSZ (02/12). | hilo "Repasar cómo funciona LightGBM" |
+| Ideas de otros grupos sin probar | Conteo de subidas y coeficiente de variación; percentil agregado sin sacar el nominal; nulos antes de cambios de definición. Prioridad baja. | PIPELINE §10 |
+| Experimento undersampling | Pedirle a la compañera sus `trials_*.csv`. | `Experimentos/CLAUDE.md` |
+
+## 3. Cómo trabajar con KSZ (preferencias vigentes)
+
+- Español; nivel profesional, como en un proyecto laboral. KSZ sabe poco del tema: explicar y corregir
+  completo. Que escriba corto no significa que quiera respuestas cortas.
+- Diseños experimentales: hipótesis, mecanismo, criterio de confirmar/refutar fijado **antes** de correr
+  (y commiteado), alternativas, autocrítica y limitaciones. Una sola modificación por prueba contra el
+  vigente, semillas pareadas.
+- Guiar a KSZ a razonar y proponer, no solo darle lo resuelto (24/11). Excepción: en el auto-research
+  decide Claude (29/11).
+- **No correr nada en paralelo:** un hilo trabajando a la vez (01/12).
+- **Octubre 2019 reservado** para medir el modelo final una sola vez; KSZ no quiere mirar ideas en octubre.
+- **La orden de correr (Remote Control) la escribe KSZ en el hilo.** Avisar antes de correr o modificar
+  algo (qué y cuánto tarda) y esperar el OK.
+- Regla de decisión vigente: julio + agosto + septiembre 2019, 10 semillas pareadas, margen ~1,9 M
+  (descartado si pierde más de 1,9 M, mantenido si gana más, empate en el medio).
+- Lo de 2020/2021 es **exploratorio** ("medio trampa"): va en `exploratorio_2020/`, separado de lo oficial;
+  KSZ decide qué pasa al pipeline.
+- El profesor: está mal decir que el dataset está "desbalanceado"; no usar esa palabra.
+- Datos pesados fuera de OneDrive, en `C:\Users\keila\datos\`. Estudios de Optuna en `C:/Users/keila/optuna/`.
+
+---
+
+## 4. Cronología
+
+### Octubre 2026 — Primera competencia (cerrada el 11/10)
+
+Predecir quién recibe estímulo en 202108 (`competencia_01.parquet`). Detalle completo, fuera del repo, en
+`HISTORIAL_COMPETENCIA_01.md`.
+
+- **05/10–08/10** — Modelo base, lags, receta del profesor, Optuna, Montecarlo, drift, ensambles (z002–z020).
+  Hallazgos: juntar BAJA+1 y BAJA+2 como positivas sirve; z012 estaba sobreajustado a 202106.
+  Commits `18aa7cd` … `506106c`.
+- **10/10** — z021–z027: curva de N, importancia, nuevas variables por grupos: ninguna se adopta.
+  Commits `0b3f7d8` … `1a6aadc`.
+- **11/10** — z028 (Optuna juntando bajas, 5 semillas por trial). **Entrega final: submit 45** = ensamble de
+  70 LightGBM, BAJA+1 + BAJA+2, corte 11.500 envíos, público 104,61. Commits `043331f` … `a2479a4`.
+  CLAUDE.md queda fuera del repo (local).
+
+### Noviembre 2026 — Experimento colaborativo de undersampling (con una compañera)
+
+Tema de KSZ: undersampling de CONTINUA. Consigna: train 201903–06, valid 201908, test 201910, AUC,
+lag + delta 2. Entrega: video grupal. Carpeta `Experimentos/` (la rama propia `undersampling_ksz/` y el repo
+de la compañera tienen git aparte).
+
+- **10/11** — Armado de carpetas, fork y rama. Propuesta en `Experimentos/EXPERIMENTO_UNDERSAMPLING.md`
+  (sección 5): Exp 1 = r fijos con un Optuna por r; Exp 2 = Optuna elige r; H1 tiempo (ahorro ≥ 30 %),
+  H2 no inferioridad en AUC y ganancia; 20 semillas pareadas en 201910. Commits `c9e90ac`, `5dbdef6`.
+- **10/11** — Pruebas propias (`Experimentos/pruebas_ksz/prueba_control.py`): lr 0,01 hace ~4× más árboles
+  que 0,05; r no cambia la cantidad de árboles; min_data_in_leaf 20 empeora. δ provisorio AUC 0,002,
+  ganancia ≈ 4,4 M.
+- **13/11** — Indicación del tutor: el r se aplica **antes** de LightGBM (recorte previo), r ganador = el más
+  chico sin pérdida significativa; se espera ~2 %. Prueba recorte previo vs sorteo por árbol (jul/ago/sep,
+  10 semillas): r = 0,1 previo −66 % de tiempo sin perder; r = 0,02 −78 % pero −10/−6 M en jul/ago.
+- **Nota del profesor:** el % de sampling es un hiperparámetro, el sorteo es por árbol
+  (`neg_bagging_fraction`) y el objetivo es bajar el tiempo, no ganar más.
+- **~20–21/11** — Slides, guion y animación para el video (`Experimentos/slides_*.html`, `guion_vf.md`,
+  `animacion_undersampling.html`).
+- **Resultado final de la compañera** (15 valores de r, un Optuna por r): el más rápido que conserva la
+  ganancia es r = 2,5 % (−71 % de tiempo); **se usa r = 10 %** (−69 % de tiempo, cumple con margen en
+  agosto y octubre). Recorte previo r = 0,1 falla en octubre. → **Decisión: undersampling por árbol con
+  r = 10 % en todos los modelos.**
+- **30/11** — Prueba de escalado (r = 0,1 con min_data_in_leaf × 9,1, octubre): −0,8 % de ganancia, no
+  concluyente, tarda 2,4× más. → Se queda el undersampling simple. `Experimentos/prueba_escalado/`.
+
+### 29/11–30/11 — Auto-research (datos 2019, `competencia_02`)
+
+Claude decide solo (delegado por KSZ), una hipótesis por iteración, juez 201908, regla en
+`auto_research/regla.md`. Prompt: `PROMPT_abierto.md` y `auto_research/PROMPT_ksz.md`.
+Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.md`, `resultados.tsv`,
+`resumen_bloque_1/2/3.md`. (El auto-research no tiene commits propios en el log de `main`.)
+
+- **Bloque 1 (29/11, 14:53–20:25)** — Baseline (it. 0): 203,9 M en 201908. Ruido medido: δ = 2,44 M.
+  **It. 7: hiperparámetros elegidos por ganancia en vez de AUC, +5,3 M (mantenido).**
+  **It. 21: deltas relativos de los montos, +6,0 M (mantenido).** Empates/descartes: rotas → vacío,
+  percentil, 6 meses de train, ratios de negocio, canaritos.
+- **Bloque 2 (29/11 20:50 – 30/11 02:10)** — Cambio de regla (control de los primeros 5.000).
+  **It. 49: solo deltas relativos de montos, 602 variables, +3,1 M (mantenido).** Variables sugeridas por KSZ
+  (eventos, rachas, ventanas, aceleración, clusters): ninguna se mantiene.
+- **Bloque 3 (30/11, 02:12–07:05)** — **It. 69: peso 2 a BAJA+2, +3,7 M (mantenido; vigente final 222,0 M).**
+  It. 72 = 69 + rotas → vacío (empate). **It. 73 = 69 con 400 árboles** (igual, 30 % más rápido).
+  Calibraciones: ruido de especificación 2σ = 3,3 M (mayor que el margen).
+- **30/11 — Test final (201909 + 201910, una sola vez, `plan_test_final.md`)**: media test 0 = 268,3,
+  7 = 271,6, 69 = 270,6, 73 = 270,5. Lo único que se sostiene claro: **0 → 7** (+3,3 M meseta, +9,8 M corte
+  ciego). Con corte fijo, 69 le gana al baseline +6,3 M. Lección: decidir con un mes engaña (maldición del
+  ganador, ruido de especificación). → Recomendado 69, rápido 73.
+- **30/11 — Re-juicio** (julio + septiembre) de 18 cambios empatados o descartados y **clusters** (6 variantes):
+  nada nuevo se mantiene. `auto_research/rejuicio/`, `auto_research/clusters/`.
+- **30/11 — Análisis del dataset 2019** (descripción, clase, faltantes, familias, importancia del 69).
+  `analisis_dataset/`. Commit `3a97aad`.
+
+### 01/12 — Semillas, ensayo 2020 y análisis de errores
+
+- **Decisiones de KSZ:** principal = **73** (empata con 69 y es más rápido). Sombra = baseline + montos ÷
+  mediana del mes (rechazó la iteración 7 como sombra). Ventana móvil de 4 meses (3 y 6 peores).
+  **No correr en paralelo.**
+- **Inflación 2019** (sobre el 69): ÷ mediana −1,8 M (empate), percentil −6,6 M, IPC −2,6 M (descartados).
+  La mediana queda solo para la sombra. `auto_research/inflacion/resumen.md`.
+- **Semillas** (30 semillas × 3 meses, 69 y 73): la regla daba N = 20, pero la ganancia se estabiliza desde
+  10. **Decisión de KSZ: 10 semillas.** `auto_research/semillas/resultados/`. Commits `57a454e`, `0f7cc1d`,
+  `438ab56`.
+- **BAJA+3 como positiva:** +0,9 / +1,8 M, empate (no se adopta). `auto_research/baja3/`.
+- **Ensayo estricto 2020** (202001–202009, configuración congelada): 8,7–9,0 min por mes; ganancia del
+  pipeline = oráculo al peso; 202002 con 213 BAJA+2 (corte heredado 5.000, 14 % del mejor); **202006 llega
+  con 47 variables rotas** (la principal le gana a la sombra por 33 M); el AUC baja de 0,94 a 0,90–0,91.
+  Bug: `numero_de_cliente` en notación científica (`4.8e+07`) → leer como decimal y pasar a int64.
+  `ensayo_2020/registro.md`, `ensayo_2020/resultados/resumen.md`. Commits `2f94867`, `9bb3554`, `620f046`
+  (congelado), `f950073` (corrida).
+- **Análisis de errores del 69** (201907–10): ~1/3 de las bajas no son predecibles con los datos del mes (se
+  apagan recién en m+1). Segmentar por sueldo (−3,0 M), fuga de plata, gemelos, corte adaptativo (−3,0 M),
+  desvío contra su historia (−1,6 M) y especialista para activos estables (AUC 0,836 vs 0,847): ninguno
+  mejora. Corte por probabilidad: empate. Commits `fdd435a`, `d081add`, `08eabc8`, `2bfbd5f`, `bfa2d13`.
+
+### 02/12 — Cierre del auto-research y doc del pipeline
+
+- **Pesos por Optuna (grupo Targets) e ideas del grupo Histórico:** empate contra el 69.
+  `auto_research/pesos_optuna/`, `auto_research/historico_grupo/`.
+- **Cambio de regla:** se juzga con julio + agosto + septiembre (margen ~1,9 M). Lag 3: +3,0 M sobre la it. 7,
+  pero sobre el 69 empate (+0,3 M). Combinado de todos los empates re-optimizado: −0,1 M (empate).
+  `auto_research/lag3_69/`, `auto_research/combinado/`.
+- **Doc "Pipeline de bajas: modelos, resultados y pendientes"** (artifact
+  https://claude.ai/artifact/TbRu2wC7RrU9BzMUG5jtUw, copia `PIPELINE_modelos_resultados_pendientes.md`) y
+  `auto_research/receta_pipeline.md`. KSZ: la sombra siempre corre, mínimo 10 semillas; si falta tiempo,
+  usar el modelo guardado del mes anterior.
+- Revisión de la imputación Ridge de otro grupo (+5,17 M poco robusto).
+
+### 03/12 — Exploratorio 2020, variables rotas (R1) e hiperparámetros del 73
+
+- **Se abre `exploratorio_2020/`** ("medio trampa", separado de lo oficial; KSZ decide qué pasa).
+  `exploratorio_2020/CONCLUSIONES.md`. Commits `648b3cd`, `de0dbc0`, `efee496`, `f76d20f`.
+- **Reglas de corte en 2020** (202003–09, probabilidades del ensayo): **gana el fijo 3.900**; último óptimo
+  −5,5 %, suavizado −2,8 %, probabilidad −14,7 % (principal). → Pendiente decisión de KSZ. Alarma del corte:
+  en pausa. Commits `3314343` (regla), `51320b0` (resultado).
+- **Rotas en 202006–09:** R1 (mes anterior) **+3,6 M** de media; vacío −4,1 M; indicador y mediana empatan.
+  Encadenado de 3 a 4 meses (pedido de KSZ, posterior). Commits `4a6a6b6`, `1473fef`, `1276e88`.
+- **Rotura inducida en 2019** (2 variables, k = 1 a 4): pierde menos que el ruido; no sirve para juzgar el
+  encadenado. Commits `60d88d0`, `e2e6e7a`.
+- **R1 contra el 73 con la regla de 2019:** **mantenido, +2,1 M, gana los tres meses.** Commits `b3a20e3`,
+  `e717286`. → **Decisión de KSZ: R1 entra al pipeline** (reemplaza "rotas → vacío"), sin mirar octubre.
+- **Hiperparámetros del 73** (hilo "Probar hiperparámetros del modelo 73"), todo contra el 73:
+  - max_depth 10 / 14: −1,6 / −1,0 M, empate; no se re-busca. Commits `4f37899` … `107ad79`.
+  - Bagging de las bajas: +0,2 / −0,6 M, empate. Commits `a6524d4`, `4e7b9c5`.
+  - Optuna chico de forma: −0,95 M, empate. Commits `77a11ca`, `d0cf0aa`.
+  - BAJA+1 blanda 0,5 / 0,3 y peso 0,3: −2,3 / −3,5 / −1,8 M. **Ojo:** `cross_entropy` y `lambdarank` apagan
+    `pos/neg_bagging_fraction` sin aviso. Commits `bed4c3c`, `1ae9e98`, `0b6d700`.
+  - Modelo solo con bajas (idea de KSZ): AUC 0,70, en junio gana a = 0; frenado por regla. Commits
+    `4174682`, `50b43d0`, `9c23952`.
+  - path_smooth 50 −0,6, bynode 0,5 −1,6, max_bin 63 −1,1 (empates); extra_trees −10,2 / −7,0 con 800
+    árboles (descartado). Commits `c467603`, `461d44a`, `6c35d83`.
+  - **Nada le gana al 73.**
+- **Descartado sin correr por KSZ:** recorte 10 % de CONTINUA con ranking / RF (antecedentes de otros grupos:
+  lambdarank −10,5 M, it. 60 −4,3 M, recorte fijo −8,1 M), XGBoost / CatBoost y la segunda etapa del
+  "estilo ganador" ("es de otra persona"). Commits `f21627c` … `52c2076`.
+
+### 03/12 noche – 04/12 — Tanda de seis, inflación 2020 y mapa de relaciones
+
+- **Tanda de seis contra 73 + R1** (auto-research delegado; plan `b5bdb8e`, resultado `223185b`,
+  `auto_research/tanda_seis/decisiones.md`): ensamble con la sombra −6,2 M (la sombra sola −14 M);
+  indicador de reparada −1,7 (empate); Ridge en vez de R1 −2,0; variables del 95 % −2,3 (pero entrena en la
+  mitad de tiempo: palanca si falta tiempo); meses recientes × 0,8 −2,3; **ensamble rodante +0,2 (empate)**.
+  Ninguna se mantiene → el 73 está en meseta. KSZ pidió guardar el rodante como candidato (`e43c93c`).
+- **Inflación 2020 sobre 73 + R1** (exploratorio, 202004–09; plan `9757c20`, resultado `84f4dc2`):
+  mediana −4,0 M, percentil −9,7 M, IPC −2,4 M por mes. Todas pierden → montos nominales, pipeline sin
+  cambios. `exploratorio_2020/inflacion/`.
+- **Mapa de relaciones entre variables** (hilo "Buscar relaciones entre variables"; plan `e2e6206`,
+  resultado `3494a9d`, `exploratorio_variables/relaciones.md`): 98 % de pares casi independientes; cantidad
+  y monto se parecen solo porque los dos son 0 → pista principal **monto ÷ cantidad (ticket promedio)**; no
+  hay relaciones no lineales escondidas; pares que el 73 usa juntos (descubierto × cuenta corriente lift 4,3,
+  mora Visa × transacciones lift 2,5). **Espera que KSZ elija combinaciones.**
+- **04/12, 9:25 — R1 commiteado en el pipeline** (`07ad2a0`): detector de perfil + mes anterior en los dos
+  modelos (`ensayo_2020/rotas.py`, `correr_ensayo.py`, `--rotas ninguna` reproduce el ensayo congelado).
+  Doc del pipeline actualizado con la sección 8 "Todo lo probado o descartado".
+- **04/12 — Este historial** (`HISTORIAL.md`) y regla en `CLAUDE.md` de agregar una entrada por cada prueba
+  terminada o decisión tomada (pedido de KSZ).
+
+---
+
+## 5. Plantilla para nuevas entradas
+
+Agregar al final de la sección 4, bajo el día que corresponda:
+
+```
+- **DD/MM — Título corto** (hilo "…" si aplica): qué se probó, contra qué y con qué regla (plan en commit
+  `xxxxxxx`). Resultado: números clave (Δ M, meses). → Decisión: qué se hace y quién decidió.
+  Archivos: `carpeta/archivo.md`. Commit del resultado: `yyyyyyy`.
+```
+
+Si cambia el modelo vigente, un pendiente o una preferencia de KSZ, actualizar también las secciones 1, 2 o 3.
