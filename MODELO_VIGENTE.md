@@ -32,6 +32,8 @@ Plantilla de prueba de variables nuevas: `auto_research/tendencia/correr.py`. **
 Δ meseta y Δ corte 3.900 por mes, ganancia como % de la máxima posible, peor mes, AUC, precisión y recall en la
 lista de 3.900, BAJA+2 del mes. Si el resultado queda dudoso, se analiza con KSZ antes de decidir.
 Última prueba: tendencia de 9 variables (04/12) → descartada (−2,3 M).
+Corte proporcional a las bajas esperadas (04/12) → empate en 2019 (−1,1 M), −20 M en 2020: queda el fijo;
+la suma de probabilidades del mes va al reporte como alarma (saltó ×2,6 en 202006 con variables rotas).
 
 Detalle e historia: `HISTORIAL.md` (abrir solo si hace falta algo puntual), `auto_research/receta_pipeline.md`,
 `PIPELINE_modelos_resultados_pendientes.md`.

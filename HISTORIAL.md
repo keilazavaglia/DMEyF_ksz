@@ -300,6 +300,17 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   quedaron listos sin correr (`exploratorio_2020/tendencia6/`, commit `5455787`). → **KSZ: no correr nada.**
   Recomendado: contar la tendencia como exploración en el reporte o la clase.
 
+- **04/12, 19:59–20:15 — Corte proporcional a las bajas esperadas** (mismo hilo; pedido de KSZ; plan
+  `9c53642`): corte = 3.900 × suma de probabilidades del mes ÷ suma promedio en los meses de train, contra el fijo
+  3.900 con las mismas predicciones del 73 + R1 (control de reproducción: diferencia 4e-16). 2019 (juez): ratios
+  0,945 / 1,006 / 1,049 → cortes 3.687 / 3.923 / 4.091; Δ −0,7 / +0,5 / −3,1 M, **media −1,1 M → empate**. El
+  ratio no sigue a las bajas reales: julio tiene más BAJA+2 (656) y el ratio más bajo; agosto, menos (543) y ratio
+  ~1. 2020 (exploratorio, referencia = 3 meses anteriores, principal del ensayo sin R1): media −20,2 M, gana 1 de
+  6; **202006 (47 rotas) da ratio 2,58 → 10.069 envíos y −88 M.** Lectura: la suma de probabilidades no anticipa
+  cuántas bajas hay, pero salta fuerte cuando los datos se rompen. → **Corte fijo 3.900 se queda; la suma de
+  probabilidades va al reporte como alarma** (no como regla de corte). KSZ: "vemos qué da y fin".
+  Archivos: `auto_research/corte_proporcional/` (`resultados_2019.csv`, `resultados_2020_exploratorio.csv`).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
