@@ -44,3 +44,17 @@ Tiempos de entrenamiento (10 semillas, las dos ventanas): vigente 873 s; sombra 
 - Pruebas 2 y 3 no pueden mostrar el caso 202006 (mes a predecir roto); para eso queda el exploratorio de 2020.
 - Con esta tanda son 12 pruebas seguidas sobre el 73 sin mejora (hiperparámetros, forma de entrenar, ensambles,
   imputación, selección de variables, pesos por mes): el 73 + R1 está en una meseta.
+
+## Candidato guardado para el pipeline (pedido de KSZ, 04/12/2026)
+KSZ pidió dejar el **ensamble rodante** anotado para decidir si entra al pipeline. Datos para esa decisión:
+- Resultado: empate, +0,16 M de media (julio +2,0, agosto −1,5, septiembre 0,0); corte 3.900 +1,8 M; top5k +0,7;
+  AUC igual o apenas mejor en los tres meses. Es la única de la tanda con media positiva.
+- Costo en el pipeline: ~0 min (el modelo del mes anterior ya está entrenado; hay que guardarlo en disco cada mes
+  y predecir el mes nuevo con él: unos segundos por semilla).
+- Cómo sería: predicción final = 0,5 × rango del modelo de este mes + 0,5 × rango del modelo del mes anterior.
+  El primer mes de la secuencia no tiene modelo anterior: va el modelo solo.
+- A favor: no cuesta tiempo, promedia dos ventanas y amortigua un mes de train raro; deja guardado el respaldo
+  que el pipeline ya prevé si un mes no llega a tiempo.
+- En contra: por la regla es un empate (no suma en 2019); agrega una pieza más que puede fallar (leer el modelo
+  viejo); con los meses de 2020 cambiando rápido, el modelo viejo puede pesar en contra.
+- Sin confirmar en octubre. Nada se cambió en el pipeline: lo decide KSZ.
