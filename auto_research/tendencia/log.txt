@@ -1,0 +1,25 @@
+Rotas detectadas: {201904: 2, 201905: 7}
+tendencia julio: {"segundos_total": 389, "segundos_datos": 6, "segundos_columnas_tendencia": 1.8, "variables": 629, "parte_importancia_tendencia_%": 4.91, "puesto_mejor_tendencia": 18, "top_tendencia": {"ctrx_quarter_pend4": 0.96, "ctrx_quarter_cv4": 0.46, "ctarjeta_visa_transacciones_pend4": 0.4, "mcuentas_saldo_pend4": 0.32, "mcaja_ahorro_cv4": 0.25, "mcaja_ahorro_pend4": 0.24, "mcuenta_corriente_pend4": 0.23, "mcuentas_saldo_cv4": 0.23, "Visa_mpagospesos_pend4": 0.21, "mcuenta_corriente_cv4": 0.2}}
+tendencia ago_sep: {"segundos_total": 395, "segundos_datos": 6, "segundos_columnas_tendencia": 2.3, "variables": 629, "parte_importancia_tendencia_%": 7.99, "puesto_mejor_tendencia": 5, "top_tendencia": {"ctrx_quarter_pend4": 2.37, "ctrx_quarter_cv4": 0.65, "ctarjeta_visa_transacciones_pend4": 0.64, "mcuentas_saldo_pend4": 0.45, "mcuenta_corriente_pend4": 0.4, "mcaja_ahorro_cv4": 0.34, "mcaja_ahorro_pend4": 0.34, "mcuentas_saldo_cv4": 0.32, "Visa_mpagospesos_pend4": 0.31, "ctarjeta_visa_transacciones_cv4": 0.29}}
+{
+ "prueba": "tendencia de 9 variables (pendiente, CV, meses en baja; 4 meses)",
+ "delta_201907": -5067105,
+ "delta_3900_201907": 1100000,
+ "delta_top5k_201907": -7,
+ "auc_201907": 0.913147,
+ "auc_vigente_201907": 0.912938,
+ "delta_201908": -884962,
+ "delta_3900_201908": -2200000,
+ "delta_top5k_201908": 1,
+ "auc_201908": 0.915013,
+ "auc_vigente_201908": 0.913951,
+ "delta_201909": -1029236,
+ "delta_3900_201909": 1100000,
+ "delta_top5k_201909": -2,
+ "auc_201909": 0.91439,
+ "auc_vigente_201909": 0.911784,
+ "delta_media": -2327101.0,
+ "delta_3900_media": 0.0,
+ "delta_top5k_media": -2.6666666666666665,
+ "resultado": "descartado"
+}

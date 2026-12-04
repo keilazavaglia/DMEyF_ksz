@@ -1,0 +1,22 @@
+{
+ "prueba": "tendencia de 9 variables (pendiente, CV, meses en baja; 4 meses)",
+ "delta_201907": -5067105,
+ "delta_3900_201907": 1100000,
+ "delta_top5k_201907": -7,
+ "auc_201907": 0.913147,
+ "auc_vigente_201907": 0.912938,
+ "delta_201908": -884962,
+ "delta_3900_201908": -2200000,
+ "delta_top5k_201908": 1,
+ "auc_201908": 0.915013,
+ "auc_vigente_201908": 0.913951,
+ "delta_201909": -1029236,
+ "delta_3900_201909": 1100000,
+ "delta_top5k_201909": -2,
+ "auc_201909": 0.91439,
+ "auc_vigente_201909": 0.911784,
+ "delta_media": -2327101.0,
+ "delta_3900_media": 0.0,
+ "delta_top5k_media": -2.6666666666666665,
+ "resultado": "descartado"
+}

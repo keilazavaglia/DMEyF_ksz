@@ -1,0 +1,20 @@
+{
+ "segundos_total": 395,
+ "segundos_datos": 6,
+ "segundos_columnas_tendencia": 2.3,
+ "variables": 629,
+ "parte_importancia_tendencia_%": 7.99,
+ "puesto_mejor_tendencia": 5,
+ "top_tendencia": {
+  "ctrx_quarter_pend4": 2.37,
+  "ctrx_quarter_cv4": 0.65,
+  "ctarjeta_visa_transacciones_pend4": 0.64,
+  "mcuentas_saldo_pend4": 0.45,
+  "mcuenta_corriente_pend4": 0.4,
+  "mcaja_ahorro_cv4": 0.34,
+  "mcaja_ahorro_pend4": 0.34,
+  "mcuentas_saldo_cv4": 0.32,
+  "Visa_mpagospesos_pend4": 0.31,
+  "ctarjeta_visa_transacciones_cv4": 0.29
+ }
+}

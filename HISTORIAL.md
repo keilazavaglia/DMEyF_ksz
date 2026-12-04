@@ -80,7 +80,7 @@ lo diga).
 | Pipeline para producción | Falta: controlar columnas y tipos del CSV que llega, revisar la regla de montos por prefijo contra el archivo real, sacar rutas fijas (`C:/Users/keila/datos/ensayo_2020`) para correr en VM, medir la sombra con R1. | PIPELINE §2.b |
 | Pipeline de punta a punta 202001–06 + dashboard (reporte acumulativo) | Plan de KSZ (04/12) "por las dudas", después de decidir corte y rodante. | — |
 | "Clasesita" de árboles / LightGBM e hiperparámetros jugosos | Pedido de KSZ (02/12). | hilo "Repasar cómo funciona LightGBM" |
-| Ideas de otros grupos sin probar | Conteo de subidas y coeficiente de variación; percentil agregado sin sacar el nominal; nulos antes de cambios de definición. Prioridad baja. | PIPELINE §10 |
+| Ideas de otros grupos sin probar | Conteo de subidas (el CV ya se probó el 04/12 dentro de tendencia: descartado); percentil agregado sin sacar el nominal; nulos antes de cambios de definición. Prioridad baja. | PIPELINE §10 |
 | Experimento undersampling | Pedirle a la compañera sus `trials_*.csv`. | `Experimentos/CLAUDE.md` |
 
 ## 2.b Puntos a revisar (recomendaciones, 04/12/2026)
@@ -272,6 +272,24 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   terminada o decisión tomada (pedido de KSZ). Commit `19cb61b`. Después, título del proyecto, introducción
   del prompt del auto-research y dos aclaraciones de KSZ: los 15 min por mes deciden (PC y VM) y se mantiene
   una hipótesis por vez (una familia de variables de una sola idea cuenta como una).
+
+- **04/12, 19:25–19:40 — Tendencia de 9 variables sobre 73 + R1** (hilo "Probar tendencia de variables
+  principales"; pedido de KSZ, sin baseline; plan `7d12790`): 27 columnas (pendiente ÷ nivel, coeficiente de
+  variación y meses seguidos en baja, ventana de 4 meses m−3 … m; 6 no se puede porque 2019 empieza en 201901)
+  para mcaja_ahorro, ctrx_quarter, mtarjeta_visa_consumo, ctarjeta_visa_transacciones, Visa_mpagospesos,
+  mcuentas_saldo, mcuenta_corriente, mpayroll y cpayroll_trx. Regla de la tanda de seis. Resultado: meseta
+  −5,1 / −0,9 / −1,0 M (jul / ago / sep), **media −2,3 M → descartado**. Informativo: corte fijo 3.900 +1,1 /
+  −2,2 / +1,1 (media 0); AUC sube los tres meses (+0,0002 / +0,0011 / +0,0026); el modelo las usa
+  (ctrx_quarter_pend4 puesto 5 en ago-sep; 5–8 % de la importancia); recall y precisión en 3.900 iguales
+  (±1 BAJA+2); peor mes agosto en los dos (38,2 % vs 38,0 % de la máxima). Tiempo extra ~2 s por mes.
+  Lectura: la tendencia ordena un poco mejor el total (AUC) pero no mejora la punta de la lista, que es donde
+  está la plata. → No entra al pipeline. Pendiente posible: ventana de 6 meses en el exploratorio 2020.
+  Archivos: `auto_research/tendencia/` (`resultado.json`, `metricas.json`, `log.txt`).
+- **04/12 — Ficha corta `MODELO_VIGENTE.md`** (pedido de KSZ para gastar menos uso): receta del 73 + R1,
+  sombra, script, corte, juez y métricas estándar del reporte. CLAUDE.md (local) ahora la manda a leer primero
+  y abrir este historial solo para algo puntual. **Desde ahora cada prueba informa además** (sin cambiar la
+  regla): % de la ganancia máxima, peor mes, AUC, precisión y recall en la lista y BAJA+2 del mes; si queda
+  dudosa, se analiza con KSZ antes de decidir.
 
 ---
 
