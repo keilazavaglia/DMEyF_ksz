@@ -1,0 +1,23 @@
+Rotas detectadas: {201904: 2, 201905: 7, 201910: 14, 202002: 6, 202006: 43, 202009: 6}
+control 202006: 531 s (transformación 0.0 s), reparado {202002: 6, 202006: 43}
+CONTROL: diferencia máxima contra R1 guardado = 1.11e-16
+nominal 202004: 549 s (transformación 0.0 s), reparado {201910: 14, 202002: 6}
+nominal 202005: 559 s (transformación 0.0 s), reparado {201910: 14, 202002: 6}
+a 202004: 561 s (transformación 3.9 s), reparado {201910: 14, 202002: 6}
+a 202005: 577 s (transformación 4.0 s), reparado {201910: 14, 202002: 6}
+a 202006: 557 s (transformación 4.1 s), reparado {202002: 6, 202006: 43}
+a 202007: 553 s (transformación 3.9 s), reparado {202002: 6, 202006: 43}
+a 202008: 551 s (transformación 3.9 s), reparado {202002: 6, 202006: 43}
+a 202009: 565 s (transformación 3.9 s), reparado {202002: 6, 202006: 43, 202009: 6}
+c 202004: 536 s (transformación 0.8 s), reparado {201910: 14, 202002: 6}
+c 202005: 555 s (transformación 0.9 s), reparado {201910: 14, 202002: 6}
+c 202006: 544 s (transformación 0.7 s), reparado {202002: 6, 202006: 43}
+c 202007: 541 s (transformación 0.8 s), reparado {202002: 6, 202006: 43}
+c 202008: 532 s (transformación 0.7 s), reparado {202002: 6, 202006: 43}
+c 202009: 561 s (transformación 0.7 s), reparado {202002: 6, 202006: 43, 202009: 6}
+b 202004: 561 s (transformación 13.2 s), reparado {201910: 14, 202002: 6}
+b 202005: 569 s (transformación 13.8 s), reparado {201910: 14, 202002: 6}
+b 202006: 581 s (transformación 14.5 s), reparado {202002: 6, 202006: 43}
+b 202007: 568 s (transformación 14.2 s), reparado {202002: 6, 202006: 43}
+b 202008: 579 s (transformación 15.1 s), reparado {202002: 6, 202006: 43}
+b 202009: 592 s (transformación 15.6 s), reparado {202002: 6, 202006: 43, 202009: 6}

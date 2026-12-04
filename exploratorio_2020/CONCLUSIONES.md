@@ -13,6 +13,7 @@ el pipeline.
 | 1 | Reglas de corte 202003–202009: gana el fijo 3.900 | No |
 | 2 | Reparar rotas con el mes anterior (R1): +3,6 M de media en 202006–09; vacío pierde −4,1 M | No todavía: falta juzgarlo con 2019 |
 | 3 | Rotura inducida de 2 variables en 2019 (k = 1 a 4 meses): pierde menos que el ruido, no alcanza para medir el encadenado | No |
+| 4 | Ajustar montos por inflación (mediana, percentil, IPC) sobre el 73 + R1 en 202004–09: las tres pierden | No |
 
 ---
 
@@ -136,11 +137,50 @@ historia sigue con fecha 01/12. Solo se escriben predicciones en `C:/Users/keila
 
 ---
 
+## 4. Montos ajustados por inflación sobre el 73 + R1, 202004–09 (04/12/2026) — carpeta `inflacion/`
+
+**Qué se probó.** Las tres correcciones de 2019 (`auto_research/inflacion/`), ahora sobre el 73 + R1 y en
+2020: (a) monto ÷ mediana del mes, (b) percentil dentro del mes, (c) monto ÷ IPC de m−1. Una sola
+modificación contra el 73 + R1 nominal; 10 semillas pareadas (100–109), ventana m−5..m−2, meses 202004 a
+202009. Orden: R1 → ajuste → lags y deltas. Script `inflacion/correr.py`, medición `inflacion/evaluar.py`.
+
+**Regla fijada antes** (`inflacion/plan.md`, commit 9757c20). Corte fijo 3.900. Mejora: media de 6 meses
+≥ +1,6 M, gana en ≥ 4 de 6 y el AUC no baja. Empate: |media| < 1,6 M. Pierde: lo demás. Además, lectura
+descriptiva: si el efecto viniera de la inflación debería achicarse de abril (17 % acumulado en la ventana)
+a septiembre (10 %); si viniera del shock de la cuarentena, (a)/(b) deberían ganar en abril–mayo y (c) no.
+
+**Control.** "Nominal" en 202006 con el script nuevo reprodujo el R1 guardado (diferencia máxima 1e−16).
+
+**Resultado** (`inflacion/resultados.csv`; M contra el 73 + R1 nominal, corte fijo 3.900):
+
+| | 202004 | 202005 | 202006 | 202007 | 202008 | 202009 | Media | Gana | Δ meseta | Δ top5k | Veredicto |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| (a) mediana | −7,7 | 0,0 | −1,1 | −6,6 | −3,3 | −5,5 | **−4,0** | 0/6 | −2,5 | −2,0 | pierde |
+| (b) percentil | −19,8 | −3,3 | −16,5 | −11,0 | −8,8 | +1,1 | **−9,7** | 1/6 | −7,7 | −6,0 | pierde |
+| (c) IPC | −3,3 | +1,1 | −8,8 | −7,7 | −1,1 | +5,5 | **−2,4** | 2/6 | −1,7 | −3,3 | pierde |
+
+- **Las tres pierden**, en el mismo orden que en 2019: (b) es la peor, (a) y (c) pierden menos. En 2019, con
+  el 69, (a) había empatado; con el 73 + R1 en 2020 pierde.
+- **El shock no ayuda, lo contrario:** abril, el mes de la cuarentena, es donde (a) y (b) más pierden
+  (−7,7 y −19,8). Probablemente, normalizar el mes borra la caída de consumo, que es información para predecir
+  la baja (un cliente que dejó de usar la tarjeta se parece a uno que se va).
+- **No hay rastro de "más inflación, más efecto":** la diferencia no acompaña a la inflación de la
+  ventana (abril 17 % → septiembre 10 %). Con 6 meses tampoco se podría afirmar una tendencia.
+- **Mecanismo probable** (el mismo de 2019): el modelo ya maneja la inflación con los deltas en % y con
+  ventanas cortas (4 meses); lo que queda en pesos sirve más como está. (b) borra la magnitud y (c) aplica
+  un solo deflactor a montos que siguen dinámicas distintas.
+
+**Limitaciones.** Un año, 6 meses (202008–09 fuera de secuencia); los hiperparámetros del 73 se buscaron
+con montos nominales (las variantes parten en desventaja); la inflación de 2020 fue menor que la de 2019,
+así que no prueba qué pasaría con inflación mucho más alta. IPC de 201910–202008 tomado de notas de prensa
+con el dato del INDEC, controlado con los acumulados.
+
+**¿Cambia el pipeline?** No. Confirma lo de 2019: montos nominales.
+
+---
+
 ## Pendientes
 
-- **Inflación (a)(b)(c) sobre el 73 + R1 en 202004–09** (pedido de KSZ, 04/12). Plan fijado en
-  `inflacion/plan.md` (commit 9757c20) y script `inflacion/correr.py`. ~2 h 40 en la PC: esperando el
-  "dale" de KSZ.
 - Repetir la prueba de cortes en 2021 (clase conocida hasta 202106). Requiere predicciones nuevas:
   esperando OK de KSZ por el costo.
 - **Alarma del corte: en pausa por pedido de KSZ (03/12), para más adelante.** Preguntas a responder:
