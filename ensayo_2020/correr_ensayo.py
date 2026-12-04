@@ -40,6 +40,7 @@ AUTO = AQUI.parent / 'auto_research'
 DATOS = Path('C:/Users/keila/datos/ensayo_2020')
 sys.path.insert(0, str(AQUI))
 import verificar                                              # noqa: E402
+import rotas as rotas_mod                                     # noqa: E402  detector de perfil + R1 (03/12)
 
 N_INICIAL = 5000            # envíos hasta tener una lista medida (corte de 201910 en el auto-research)
 VENTANA = 4                 # meses de entrenamiento
@@ -87,8 +88,13 @@ def mes_mas(m, k):
 # El "pipeline": todo lo que pasa entre que llega el archivo y que están la salida y el reporte
 # ------------------------------------------------------------------------------------------------
 class Pipeline:
-    def __init__(self, carpeta, semillas, principal):
+    def __init__(self, carpeta, semillas, principal, modo_rotas='r1'):
         self.c = carpeta
+        # 'r1' (decidido por KSZ el 03/12/2026): detector de perfil + reparar con el mes anterior.
+        # 'ninguna': como el ensayo congelado de 2020 (solo se avisa, con el detector viejo).
+        self.modo_rotas = modo_rotas
+        self.rotas_todas = {}
+        self.reparadas = {}
         self.semillas = [100 + i for i in range(semillas)]
         self.estr = estrategias(principal)
         for sub in ('input', 'output', 'historia', 'listas'):
@@ -132,7 +138,12 @@ class Pipeline:
         return pres.dropna(subset=['clase_ternaria'])
 
     def variables_rotas(self, m):
-        """Variables que en m están todas en 0 o vacías y en m-1 no (aviso para el reporte)."""
+        """Variables rotas de m para el reporte. Con modo 'r1' usa el detector de perfil (y guarda las rotas
+        de todos los meses de la historia en self.rotas_todas, para repararlas al entrenar). Con 'ninguna',
+        el detector viejo: todas en 0 o vacías en m y en m-1 no."""
+        if self.modo_rotas == 'r1':
+            self.rotas_todas = rotas_mod.detectar(self.c / 'historia', self.meses_historia(), self.c / 'fracciones')
+            return self.rotas_todas.get(m, [])
         ant = mes_mas(m, -1)
         if ant not in self.meses_historia():
             return []
@@ -149,8 +160,13 @@ class Pipeline:
         historia = set(self.meses_historia())
         necesarios = sorted({mes_mas(x, -k) for x in train + [m]
                              for k in range(max(mod.LAGS + mod.DELTAS) + 1)} & historia)
+        if self.modo_rotas == 'r1':     # meses previos que hagan falta para copiar una rota encadenada
+            necesarios = sorted(set(necesarios) | set(rotas_mod.meses_extra_para_encadenar(
+                necesarios, self.rotas_todas, historia)))
         meses_df = {x: pd.read_parquet(self.c / 'historia' / f'{x}.parquet').set_index('numero_de_cliente')
                     for x in necesarios}
+        if self.modo_rotas == 'r1':     # R1 antes de lags, deltas y de dividir por la mediana (en memoria)
+            self.reparadas[nombre] = rotas_mod.reparar_r1(meses_df, self.rotas_todas)
         if e['inflacion']:
             for x, df in meses_df.items():
                 inflacion.transformar_montos(df, x)
@@ -230,6 +246,9 @@ class Pipeline:
         tiempos['total'] = time.perf_counter() - t0
         for fila in filas:
             fila['variables_rotas'] = ';'.join(rotas)
+            # Qué se reparó al entrenar y predecir (mes:variable), incluidas las de meses de train y lags.
+            hecho = self.reparadas.get(fila['estrategia'], {})
+            fila['variables_reparadas'] = ';'.join(f'{x}:{v}' for x in sorted(hecho) for v in hecho[x])
             fila.update({f'seg_{k}': round(v, 1) for k, v in tiempos.items()})
             fila['dentro_de_15_min'] = tiempos['total'] <= 900
         # Se reescribe entero (las primeras vueltas no tienen columnas de medición).
@@ -262,11 +281,13 @@ def main():
     p.add_argument('--principal', choices=['073', '069'], default='073')
     p.add_argument('--estado', default='pipeline', help='subcarpeta de estado en DATOS (prueba: otra)')
     p.add_argument('--reiniciar', action='store_true')
+    p.add_argument('--rotas', choices=['r1', 'ninguna'], default='r1',
+                   help="r1: reparar rotas con el mes anterior (03/12/2026); ninguna: como el ensayo congelado")
     a = p.parse_args()
     carpeta = DATOS / a.estado
     if a.reiniciar:
         reiniciar(carpeta)
-    pipe = Pipeline(carpeta, a.semillas, a.principal)
+    pipe = Pipeline(carpeta, a.semillas, a.principal, a.rotas)
     for m in a.meses:
         print(f'=== Llega {m} ===', flush=True)
         t0 = time.perf_counter()
