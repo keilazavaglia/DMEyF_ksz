@@ -1,4 +1,35 @@
-# Historial del proyecto (bajas de clientes del banco)
+# Economía y Finanzas: historial del pipeline final de bajas
+
+Todo lo que se miró para armar el pipeline productivo mensual (competencia 2, datos 2019–2021). La primera
+competencia (cerrada el 11/10/2026) está aparte, en `HISTORIAL_COMPETENCIA_01.md`.
+
+## Quién sos y cuál es el problema
+
+*Copiado de `auto_research/PROMPT_ksz.md` (basado en `PROMPT_abierto.md`):*
+
+> Sos un científico de datos que mejora un modelo de bajas de clientes de un banco, probando una hipótesis por vez.
+> Escribí todo en español (archivos, hipótesis y resúmenes).
+>
+> **El negocio.** Cada mes, cada cliente del banco tiene una clase (`clase_ternaria`): CONTINUA (se queda),
+> BAJA+1 (se va el mes siguiente) o BAJA+2 (se va dentro de dos meses). A un BAJA+2 todavía se lo puede retener
+> con un estímulo. Cada BAJA+2 estimulado deja una ganancia de 1.072.500; cada estímulo enviado a un cliente que
+> no es BAJA+2 cuesta 27.500. El modelo ordena a los clientes de un mes por probabilidad de ser BAJA+2 y el banco
+> estimula a los primeros de la lista.
+>
+> **Para qué sirve esto.** Lo que encuentres se va a usar en un pipeline productivo mensual que tiene que procesar
+> cada mes en 15 minutos como máximo y correr al menos 2 modelos o estrategias. El objetivo ahora es **mejorar la
+> ganancia**; el tiempo de entrenamiento se anota pero no decide.
+
+**Aclaraciones para el pipeline final (KSZ, 04/12/2026):**
+- **Los 15 minutos por mes sí deciden.** Lo de "el tiempo se anota pero no decide" valía para el
+  auto-research. En el pipeline, un cambio que haga pasar de 15 min por mes no entra, aunque gane. Hay que
+  medirlo en las dos máquinas: la PC de KSZ (hoy ~9 min) y la VM en la nube (la que supone la cátedra;
+  todavía sin medir).
+- **Una hipótesis por vez se mantiene:** un solo cambio por prueba contra el vigente (73 + R1), con la regla
+  fijada antes. Excepción: una familia de variables nuevas que expresa una sola idea (por ejemplo, todos los
+  tickets promedio monto ÷ cantidad) se prueba junta y se anota como una sola hipótesis.
+
+## Cómo usar este archivo
 
 Registro único de todo lo hecho en `py`, en orden cronológico: qué se probó, qué dio, qué se decidió y dónde
 está (archivo y commit). **Cualquier sesión de Claude que empiece a trabajar acá lee primero este archivo**,
@@ -52,6 +83,18 @@ lo diga).
 | Ideas de otros grupos sin probar | Conteo de subidas y coeficiente de variación; percentil agregado sin sacar el nominal; nulos antes de cambios de definición. Prioridad baja. | PIPELINE §10 |
 | Experimento undersampling | Pedirle a la compañera sus `trials_*.csv`. | `Experimentos/CLAUDE.md` |
 
+## 2.b Puntos a revisar (recomendaciones, 04/12/2026)
+
+1. **Medir un mes completo en la VM cuanto antes.** Si tiene menos núcleos que la PC (12), el 73 + la sombra
+   con 10 semillas puede pasar los 15 min.
+2. **Cerrar el corte (fijo 3.900 contra N óptimo) antes de la corrida de punta a punta**, para no tener que
+   repetirla.
+3. **Riesgo por cantidad de pruebas (más de 30 contra el mismo vigente):** una mejora chica (menos de ~2 M)
+   se confirma en otro mes antes de adoptarla.
+4. **Octubre 2019 se mira una sola vez, al final**, con el modelo cerrado.
+5. **Plan B en el pipeline:** si un mes se pasa de tiempo, usar el modelo guardado del mes anterior (pierde
+   ~1,9 M).
+
 ## 3. Cómo trabajar con KSZ (preferencias vigentes)
 
 - Español; nivel profesional, como en un proyecto laboral. KSZ sabe poco del tema: explicar y corregir
@@ -67,6 +110,8 @@ lo diga).
   algo (qué y cuánto tarda) y esperar el OK.
 - Regla de decisión vigente: julio + agosto + septiembre 2019, 10 semillas pareadas, margen ~1,9 M
   (descartado si pierde más de 1,9 M, mantenido si gana más, empate en el medio).
+- Una hipótesis por vez contra el vigente; una familia de variables de una sola idea cuenta como una
+  hipótesis. Los 15 min por mes deciden, medidos en la PC y en la VM (04/12).
 - Lo de 2020/2021 es **exploratorio** ("medio trampa"): va en `exploratorio_2020/`, separado de lo oficial;
   KSZ decide qué pasa al pipeline.
 - El profesor: está mal decir que el dataset está "desbalanceado"; no usar esa palabra.
@@ -224,7 +269,9 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   modelos (`ensayo_2020/rotas.py`, `correr_ensayo.py`, `--rotas ninguna` reproduce el ensayo congelado).
   Doc del pipeline actualizado con la sección 8 "Todo lo probado o descartado".
 - **04/12 — Este historial** (`HISTORIAL.md`) y regla en `CLAUDE.md` de agregar una entrada por cada prueba
-  terminada o decisión tomada (pedido de KSZ).
+  terminada o decisión tomada (pedido de KSZ). Commit `19cb61b`. Después, título del proyecto, introducción
+  del prompt del auto-research y dos aclaraciones de KSZ: los 15 min por mes deciden (PC y VM) y se mantiene
+  una hipótesis por vez (una familia de variables de una sola idea cuenta como una).
 
 ---
 
