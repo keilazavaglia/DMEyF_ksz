@@ -22,6 +22,7 @@ Uso (desde py/):  .venv/Scripts/python.exe exploratorio_variables/relaciones.py
 import importlib.util
 import json
 import re
+import sys
 import time
 from itertools import combinations
 from pathlib import Path
@@ -273,7 +274,11 @@ def parte_modelo(meses_df):
 # ----------------------------------------------------------------------------------------------
 def auc_sin_direccion(y, x):
     """AUC de una variable sola; vacío = valor más bajo. Se reporta max(AUC, 1 - AUC)."""
-    x = np.where(np.isnan(x), -np.inf, x)
+    # sklearn no acepta -inf: el vacío va un escalón por debajo del mínimo observado
+    ok = ~np.isnan(x)
+    if ok.sum() == 0:
+        return np.nan
+    x = np.where(ok, x, np.nanmin(x) - 1)
     if np.unique(x).size < 2:
         return np.nan
     a = roc_auc_score(y, x)
@@ -333,6 +338,13 @@ def main():
     train = pd.concat([meses_df[m] for m in MESES_TRAIN])
     assert set(train['foto_mes'].unique()) == set(MESES_TRAIN)   # control: ningún mes de validación
     muestra = train.sample(n=N_MUESTRA, random_state=SEMILLA_MUESTRA)
+
+    if '--solo-target' in sys.argv:   # partes 1 a 3 ya guardadas: rehace solo la 4
+        uni, comb = parte_target(train, columnas)
+        uni.to_csv(SALIDA / 'auc_univariado.csv', index=False)
+        comb.to_csv(SALIDA / 'combinaciones_ejemplo.csv', index=False)
+        print(comb.to_string(index=False))
+        return
 
     pares, spearman = parte_correlaciones(muestra, columnas)
     pares.to_csv(SALIDA / 'pares_correlacion.csv', index=False)

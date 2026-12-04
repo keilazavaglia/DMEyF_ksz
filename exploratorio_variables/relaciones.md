@@ -1,6 +1,6 @@
 # Mapa de relaciones entre variables (exploratorio)
 
-4 dic 2026 · pedido de KSZ · estado: **plan y script listos; se corre cuando termine la prueba de inflación 2020**
+4 dic 2026 · pedido de KSZ · estado: **corrido el 04/12 (3,7 min). Resultados al final.** Falta que KSZ elija las combinaciones.
 
 ## Para qué es
 
@@ -91,4 +91,123 @@ Con eso escribo abajo las tablas cortas por familia, con ejemplos de negocio, y 
 
 ## Resultados
 
-*(se completa después de correr)*
+Corrida del 04/12/2026: 506.871 filas de 201903–201906 y una muestra de 100.000 para las partes 1 y 2. Tardó 3,7 minutos. Una primera corrida, a la madrugada, falló en la parte 4: un vacío se pasaba como "−infinito" y sklearn no lo acepta. Ahora el vacío va un escalón por debajo del mínimo, y se volvió a correr todo de punta a punta.
+
+### En una frase
+
+**Casi todas las variables son independientes entre sí. Las relaciones fuertes están adentro de cada producto, y la más útil para combinar es "cantidad contra monto".** De los 11.476 pares, 101 son fuertes (|Spearman| ≥ 0,7) y 156 relacionados (0,4 a 0,7). El resto, el 98 %, son débiles.
+
+### Mapa por familias
+
+![mapa](resultados/mapa_spearman.png)
+
+Cómo leerlo: cada cuadradito es un par de variables; cuanto más oscuro, más ordenan a los clientes igual. Las líneas grises separan las familias.
+
+- **Los bloques oscuros sobre la diagonal** son familias que se mueven juntas: Visa, Master, Rentabilidad y Sueldo.
+- **La franja entre Visa (detalle) y Tarjetas (resumen)** es lo mismo medido dos veces: `mtarjeta_visa_consumo` y `Visa_mconsumospesos` (0,89).
+- **Fuera de la diagonal casi todo es blanco.** Los productos son bastante independientes: el sueldo casi no ordena igual que la tarjeta, ni los préstamos igual que los canales.
+
+| Familias | Pares | \|Spearman\| promedio | Pares fuertes | Qué quiere decir |
+| --- | --- | --- | --- | --- |
+| Rentabilidad con Rentabilidad | 10 | 0,60 | 5 | `mrentabilidad`, la anual, `mpasivos_margen` y `mcomisiones` dicen casi lo mismo |
+| Tarjetas (resumen) | 15 | 0,37 | 2 | Transacciones y consumo de la misma tarjeta |
+| Sueldo | 6 | 0,34 | 2 | `mpayroll` con `cpayroll_trx` (ver "cantidad contra monto") |
+| Visa (detalle) | 231 | 0,20 | 13 | Saldo, consumo y pago mínimo crecen juntos |
+| Master (detalle) | 231 | 0,16 | 9 | Igual que Visa |
+| Visa con Master | 484 | 0,11 | 6 | Solo los **límites** se parecen mucho (0,90): el banco le da a cada cliente un límite parecido en las dos tarjetas |
+| Entre familias distintas | casi todo | 0,10 a 0,18 | pocos | Casi independientes |
+
+Tablas completas: `resultados/resumen_familias.csv` y `resultados/pares_correlacion.csv`.
+
+### Hallazgo 1: "cantidad contra monto" se parecen solo porque los dos son 0
+
+Muchos pares dan |Spearman| ≈ 1, pero la razón es obvia: el que no tiene el producto tiene 0 transacciones y 0 pesos. Por eso corrí un complemento (`relaciones_condicional.py`, 1 minuto) que mide lo mismo **solo con los clientes que usan las dos cosas**. Cambia mucho:
+
+| Par (cantidad / monto) | Spearman con todos | Spearman solo entre los que usan | Clientes que usan los dos (de 100.000) |
+| --- | --- | --- | --- |
+| `ccomisiones_mantenimiento` / `mcomisiones_mantenimiento` | 0,90 | **0,09** | 34.420 |
+| `cpayroll_trx` / `mpayroll` (sueldo) | 0,90 | **0,13** | 48.334 |
+| `cplazo_fijo` / `mplazo_fijo_dolares` | 0,98 | **0,23** | 11.382 |
+| `cprestamos_personales` / `mprestamos_personales` | 0,97 | **0,30** | 32.931 |
+| `ctransferencias_recibidas` / `mtransferencias_recibidas` | 1,00 | 0,52 | 16.056 |
+| `ctransferencias_emitidas` / `mtransferencias_emitidas` | 0,96 | 0,62 | 41.393 |
+| `cpagomiscuentas` / `mpagomiscuentas` | 0,97 | 0,60 | 39.994 |
+
+**Qué quiere decir para combinar:** entre los que usan el producto, la cantidad y el monto dicen cosas distintas. El cociente **monto ÷ cantidad** ("de cuánto es cada operación", el ticket promedio) es información que el modelo no tiene armada. Es la analogía de superficie ÷ ambientes: dos variables que parecen iguales, pero cuyo cociente mide algo nuevo. Ejemplo: dos clientes cobran 2 sueldos al mes, uno de 100.000 y otro de 1.000.000.
+
+### Hallazgo 2: no hay relaciones "raras" escondidas
+
+La información mutua marcó 140 pares "no lineales", es decir con mucha información compartida pero sin ordenar igual. **Casi todos son de la Master y la Visa**, y por un motivo obvio: el que no tiene la tarjeta tiene **todas** las variables `Master_*` vacías a la vez. Medido solo entre los que usan las dos cosas, quedan **0 pares no lineales** (información mutua mediana 0,005). Conclusión: **no hay curvas ni formas de U escondidas que una combinación tenga que destapar.** Lo que sí conviene tener presente es "tiene o no tiene el producto".
+
+### Hallazgo 3: qué usa junto el modelo 73
+
+Las 3 semillas coinciden bastante (estabilidad 0,73, por encima del 0,5 fijado), así que estos pares son confiables. Importancia del 73 agrupando lags y deltas:
+
+| Variable | % de la ganancia del modelo |
+| --- | --- |
+| `mcaja_ahorro` | 14,3 % |
+| `ctrx_quarter` (transacciones del trimestre) | 12,1 % |
+| `mtarjeta_visa_consumo` | 5,4 % |
+| `mcuentas_saldo` | 3,9 % |
+| `ctarjeta_visa_transacciones` | 3,7 % |
+| `Visa_mpagospesos` | 3,5 % |
+| `Visa_Finiciomora` (fecha de inicio de mora) | 3,4 % |
+| `mprestamos_personales` | 3,3 % |
+| `mcuenta_corriente` | 3,2 % |
+| `mpayroll` | 2,7 % |
+
+Pares que el 73 usa juntos en una misma rama. Lift > 1,5 quiere decir que los busca juntos más de lo que daría el azar.
+
+| Par | Veces (3 semillas) | Lift | Lectura de negocio |
+| --- | --- | --- | --- |
+| `mcaja_ahorro` y `mtarjeta_visa_consumo` | 298 | 1,4 | El par que más ganancia da: "cuánta plata tiene" con "cuánto gasta" |
+| `Visa_Finiciomora` y `ctrx_quarter` | 108 | **2,5** | Estar en mora con la Visa, combinado con qué tan activo es |
+| `ctarjeta_visa_transacciones` y `mcaja_ahorro` | 143 | 1,7 | Usa la tarjeta, ¿y tiene plata? |
+| `cdescubierto_preacordado` y `mcuenta_corriente` | 220 | **4,3** | Tener descubierto y el saldo de la cuenta corriente (que es negativo en el 47 % de los clientes) |
+| `cdescubierto_preacordado` y `mcaja_ahorro` | 200 | **3,8** | Igual, con la caja de ahorro |
+| `Visa_status` y `mprestamos_personales` (delta 2) | 146 | **4,9** | Estado de la tarjeta con cómo cambió el préstamo |
+| `mcuenta_corriente` y `mprestamos_personales` (delta 2) | 556 | 1,8 | Saldo con préstamo que baja: ¿está cancelando el préstamo para irse? |
+| `cproductos` y `mpayroll` | 128 | 2,7 | Cuántos productos tiene, con cuánto cobra |
+| `Visa_mpagominimo` y `mpayroll` | 259 | 1,8 | Lo que debe pagar de tarjeta, contra el sueldo |
+| `Visa_Finiciomora` y `mpayroll` | 103 | 2,9 | Mora con sueldo |
+
+Tablas completas: `resultados/pares_modelo73.csv` (1.193 pares) e `importancia_por_variable73.csv`.
+
+**Cómo leerlo para combinar:** si el modelo ya pregunta "¿saldo bajo?" y enseguida "¿consumo alto?", un cociente **consumo ÷ saldo** le da esa pregunta en un solo paso. Eso puede hacerlo más estable, aunque no necesariamente más ganador: el modelo **ya** encontró esa interacción por su cuenta.
+
+### Hallazgo 4: los cocientes de ejemplo no separan mejor que sus partes (solo contexto)
+
+| Combinación (ejemplo mío) | AUC del cociente | AUC de su mejor parte |
+| --- | --- | --- |
+| Ticket promedio Visa (consumo ÷ transacciones) | 0,796 | 0,827 |
+| Visa: consumo ÷ límite | 0,776 | 0,786 |
+| Saldo en cuentas ÷ sueldo | 0,713 | 0,794 |
+| Visa: saldo ÷ límite | 0,689 | 0,712 |
+| Visa: pagado ÷ saldo | 0,692 | 0,712 |
+| Rentabilidad ÷ productos | 0,601 | 0,738 |
+| Transferencias emitidas ÷ recibidas | 0,547 | 0,651 |
+
+**Esto no descarta nada**, por tres razones. (1) Cuando el divisor es 0, el cociente queda vacío y se pierde "no tiene el producto", que es justo lo que más separa. En el modelo eso no pasa, porque las partes siguen estando. (2) Una variable nueva suma si trae información que el modelo **no** tiene, no si separa bien sola. (3) Lo único que vale es la regla de jul + ago + sep contra el 73.
+
+### Cuidados para armar combinaciones (vistos en los datos)
+
+- **Signos:** `Visa_mpagospesos` es **negativo** en el 85 % de los clientes (el banco guarda los pagos con signo menos). `mcuenta_corriente` es negativa en el 47 % y `mcuentas_saldo` en el 23 % (están en descubierto). Al dividir por estas variables conviene usar el valor absoluto, o pensar qué quiere decir el signo.
+- **Divisor en 0:** decidir qué hacer cuando el divisor es 0. Dejarlo vacío es lo que hace hoy el delta relativo del 73, y LightGBM lo manda a su propia rama.
+- **Variables rotas o con picos:** `Visa_mpagado` es 0 en el 87 % de los clientes. Es la de los saltos de cierre de trimestre: mejor no usarla de divisor.
+- **Casi vacías:** `Visa_Finiciomora` está vacía en el 99 % de los clientes. Lo que informa es "está en mora sí/no", no su valor.
+- **Redundantes:** `mtarjeta_visa_consumo` y `Visa_mconsumospesos` (o `Visa_mconsumototal`) son casi la misma variable. Combinar una con la otra no aporta.
+- **Inflación:** un cociente entre dos montos del mismo mes no depende de la inflación (se cancela). Es una ventaja frente a los montos sueltos, que en 2020 se inflan.
+
+### Sugerencias (mías, para que elijas; ninguna probada)
+
+Ordenadas por lo que más respaldo tiene en el mapa:
+
+1. **Tickets promedio (monto ÷ cantidad)** de sueldo, transferencias, débitos automáticos, pago de servicios, Visa y Master. Respaldo: hallazgo 1, porque entre los que usan el producto la cantidad y el monto dicen cosas distintas. Es una sola idea con 6 a 8 columnas.
+2. **Consumo de tarjeta ÷ plata disponible** (`mtarjeta_visa_consumo` ÷ `mcaja_ahorro`, o ÷ `mcuentas_saldo` en absoluto). Respaldo: es el par que más ganancia da en el 73.
+3. **Uso del descubierto**: `mcuenta_corriente` ÷ algún tope (o un indicador de "tiene descubierto y lo está usando"). Respaldo: lift 4,3 con `cdescubierto_preacordado`.
+4. **Deuda de tarjeta ÷ sueldo** (`Visa_mpagominimo` o `Visa_msaldototal` ÷ `mpayroll`). Respaldo: lift 1,8 en el 73 y lectura de negocio clara ("se le complica pagar").
+5. **Visa + Master sumadas por concepto** (límite total, consumo total, saldo total). Ojo: "Visa + Master" ya se probó en el auto-research y **empató**. Lo dejo solo para que no se repita sin querer.
+
+Y una que **no** recomiendo: combinar las variables de Rentabilidad entre sí (`mrentabilidad`, la anual, `mpasivos_margen`, `mcomisiones`). Son casi la misma información (0,60 en promedio, `mcomisiones` = `mcomisiones_otras` con 1,00), así que su cociente o diferencia es casi ruido.
+
+**Cómo seguiría:** elegís vos las combinaciones (estas u otras), armo el plan con la regla de siempre: contra el 73 + R1, julio + agosto + septiembre, semillas pareadas, criterio fijado antes y una idea por prueba (por ejemplo, la familia de tickets entera como una sola prueba).

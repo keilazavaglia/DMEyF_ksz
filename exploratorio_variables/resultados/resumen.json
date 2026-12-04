@@ -1,0 +1,11 @@
+{
+  "filas_train": 506871,
+  "filas_muestra": 100000,
+  "variables": 152,
+  "pares": 11476,
+  "fuertes": 101,
+  "medios": 156,
+  "no_lineales": 140,
+  "estabilidad_pares_modelo_entre_semillas_spearman": 0.733,
+  "minutos": 3.7
+}

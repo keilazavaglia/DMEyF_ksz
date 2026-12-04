@@ -1,0 +1,18 @@
+Parte 1: Pearson y Spearman ...
+Parte 2: información mutua normalizada ...
+Parte 3: pares en las ramas del 73 (3 semillas) ...
+  semilla 100: 54 s
+  semilla 101: 56 s
+  semilla 102: 49 s
+Parte 4: contexto con el target ...
+{
+  "filas_train": 506871,
+  "filas_muestra": 100000,
+  "variables": 152,
+  "pares": 11476,
+  "fuertes": 101,
+  "medios": 156,
+  "no_lineales": 140,
+  "estabilidad_pares_modelo_entre_semillas_spearman": 0.733,
+  "minutos": 3.7
+}
