@@ -53,6 +53,15 @@ Además se informan, sin que decidan: Δ a 3.900 envíos, AUC, BAJA+2 en los pri
 hiperparámetros encontrados contra los del 73 (hojas, min_data_in_leaf, learning_rate, árboles,
 learning_rate × árboles).
 
+**Señal secundaria de AUC** (agregada 04/12 23:50 a pedido de KSZ, antes de cualquier resultado): el AUC de
+BAJA+2 se informa siempre, por mes, al lado de la ganancia. No decide. Si el resultado es "empate" o
+"descartado" pero el AUC sube en los 3 meses, se marca **"revisar"** y se muestra aparte. Vale también para
+los re-chequeos que vengan después con los hiperparámetros nuevos.
+
+**Si gana (mantenido):** re-chequeo con el modelo nuevo, una prueba por vez y con el plan escrito antes:
+peso 2 contra peso 1, ventana 4 contra 6, lag 3, deltas de todas contra relativos. Si empata, el 73 queda y
+las pruebas anteriores siguen valiendo.
+
 ## Alternativas consideradas
 
 1. **Train 201902–05 → valida 201907, juez solo agosto y septiembre.** Usa meses con lags completos, pero el

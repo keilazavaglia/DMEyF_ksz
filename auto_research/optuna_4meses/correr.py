@@ -166,6 +166,10 @@ def main():
     juez(hp, arboles, clases, rotas)
     fila = ts.juzgar('optuna 4 meses (201901-04 -> 201906)', pred_nuevo, clases)
     hp73 = {k: rp.HP[k] for k in ESPACIO}
+    auc_sube = all(fila[f'auc_{m}'] > fila[f'auc_vigente_{m}'] for m in ts.MESES)
+    fila['auc_sube_3_meses'] = auc_sube
+    if fila['resultado'] in ('empate', 'descartado') and auc_sube:      # señal secundaria (plan.md)
+        fila['resultado'] += ' (revisar: AUC sube en los 3 meses)'
     fila['hp_nuevo'] = elegido
     fila['hp_73'] = {**hp73, 'arboles': rp.ARBOLES, 'lr_x_arboles': round(hp73['learning_rate'] * rp.ARBOLES, 2)}
     for m in ts.MESES:                       # métricas estándar del nuevo y del vigente (descriptivas)
