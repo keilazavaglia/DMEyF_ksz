@@ -291,6 +291,15 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   regla): % de la ganancia máxima, peor mes, AUC, precisión y recall en la lista y BAJA+2 del mes; si queda
   dudosa, se analiza con KSZ antes de decidir.
 
+- **04/12, 19:45–19:50 — Tendencia: análisis del AUC y 6 meses sin correr** (mismo hilo). La suba del AUC de
+  la tendencia de 4 meses es real en septiembre (+0,0026 contra un desvío entre semillas de ~0,0007), pero viene
+  de BAJA+2 de abajo de la lista: entre 3.000 y 5.000 envíos la diferencia es de ±1–2 BAJA+2 y cambia de signo
+  (con 2.000 envíos gana los tres meses, pero es un corte elegido mirando los datos: solo pista). La de 6 meses
+  no se puede probar limpia en 2019 (la historia empieza en 201901: el train tendría la tendencia incompleta) y
+  en 2020 no sirve para decidir (la consigna define los modelos solo con 2019). Plan y script de 6 meses en 2020
+  quedaron listos sin correr (`exploratorio_2020/tendencia6/`, commit `5455787`). → **KSZ: no correr nada.**
+  Recomendado: contar la tendencia como exploración en el reporte o la clase.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
