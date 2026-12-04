@@ -311,6 +311,19 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   probabilidades va al reporte como alarma** (no como regla de corte). KSZ: "vemos qué da y fin".
   Archivos: `auto_research/corte_proporcional/` (`resultados_2019.csv`, `resultados_2020_exploratorio.csv`).
 
+- **04/12, 20:15–20:45 — Comparación con el pipeline de Jaqui** (hilo "Comparar el pipeline de Jaqui con el
+  nuestro"; solo lectura, nada corrido): repo `JaquelineGirabel/dmeyf2026_original`, rama `feature/pipeline`,
+  `pipeline_c2`. Su receta: 760 variables (lag/delta de todas), rotas = valor único → mes anterior, montos a
+  percentil, BAJA+1+2 sin peso, US 10 % por árbol, Optuna por AUC (201901–08 → 201909, intento 99: 219 hojas,
+  482 árboles), un mes de validación (S3 con 4 meses sin entrenar aún), ventana 10 meses, corte 3,1 % (≈ 4.050),
+  2–5 semillas; S1 reentrena, S2 = modelo 2019 fijo (respaldo y control), dashboard de 6 pestañas, chequeos del
+  archivo, reloj por semilla, reanudación. Lo que la separa del 73 + R1 en modelo ya perdió en nuestras pruebas
+  (percentil −6,6 / −9,7 M; elegir por ganancia +5,3 M; peso BAJA+2 +3,7 M) o no se probó (10 meses). En
+  ingeniería ella está mucho mejor. Números no comparables (su test es 201910, que no miramos; máquinas y
+  semillas distintas). → **Recomendado:** su arquitectura + nuestra receta como elegida + su S2 como respaldo;
+  antes, comparar las dos en 202001–04 cruzando listas con la clase (sin entrenar). Decide KSZ.
+  Archivo: `COMPARACION_PIPELINE_JAQUI.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
