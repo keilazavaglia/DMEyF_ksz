@@ -84,8 +84,8 @@ def tendencia(meses_df, mes):
             baja = V[:, k] < V[:, k - 1]                             # vacío -> False -> se corta
             sigue &= baja
             nbaja += sigue
-        partes[f'{v}_pend4'] = pend.astype('float32')
-        partes[f'{v}_cv4'] = cv.astype('float32')
+        partes[f'{v}_pend{VENTANA}'] = pend.astype('float32')
+        partes[f'{v}_cv{VENTANA}'] = cv.astype('float32')
         partes[f'{v}_nbaja'] = nbaja.astype('float32')
     return pd.DataFrame(partes, index=indice)
 
