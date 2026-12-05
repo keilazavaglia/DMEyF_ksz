@@ -61,3 +61,15 @@ semillas del Δ AUC pareado.
 
 Control ~5–10 min; cada variante 30–90 min según el tamaño del modelo 4m. Total, 3–7 h. Corre de noche, en
 serie, en la cola `auto_research/optuna_4meses/cola.sh`.
+
+## Corrección de código (05/12, antes de mirar resultados de las variantes)
+
+La primera corrida (log `log_corrida1.txt`) tenía dos errores, ninguno en la regla ni en las predicciones:
+1. `informe` juzgaba la decisión contra el **73** guardado (`tanda_seis.juzgar` está fijo al vigente) y no
+   contra el **modelo 4m**. Ahora usa `juzgar_contra` (misma lógica, con la referencia que corresponde).
+   Verificado: con referencia = 73 reproduce exacto el resultado de `optuna_4meses`.
+   El resultado mal calculado quedó en `resultado_contra_73_invalido.json`, que no se usa.
+2. El print con "Δ" rompía en Windows al escribir el log. Se cortó después de guardar las predicciones de peso1.
+
+Las predicciones ya guardadas (control y peso1) son válidas y se reusan. La cola sigue: el re-chequeo se
+retoma después de 3a/3b.

@@ -181,17 +181,44 @@ def auc_de(clase, ids, prob):
     return ev.evaluar(pd.DataFrame({'numero_de_cliente': ids, 'prob': prob}), clase)['auc']
 
 
-def informe(nombre, carpeta_n, carpeta_r, clases):
+def juzgar_contra(nombre, pn, pr, clases, meses):
+    """Misma lógica que tanda_seis.juzgar (regla vigente), pero contra la referencia pr (no siempre el 73) y
+    con los meses dados. Con la referencia = vigente y los 3 meses, da exactamente lo mismo que ts.juzgar."""
+    fila = {'prueba': nombre, 'meses_juez': list(meses)}
+    for m in meses:
+        c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
+        a, b = pn(m), pr(m)
+        en, er = ev.evaluar(a, c), ev.evaluar(b, c)
+        fila[f'delta_{m}'] = en['ganancia_meseta'] - er['ganancia_meseta']
+        fila[f'delta_3900_{m}'] = ts.gan_corte(a, c) - ts.gan_corte(b, c)
+        fila[f'delta_top5k_{m}'] = ts.top_bajas(a, c) - ts.top_bajas(b, c)
+        fila[f'auc_{m}'] = en['auc']
+        fila[f'auc_ref_{m}'] = er['auc']
+    d = [fila[f'delta_{m}'] for m in meses]
+    fila['delta_media'] = float(np.mean(d))
+    fila['delta_3900_media'] = float(np.mean([fila[f'delta_3900_{m}'] for m in meses]))
+    fila['delta_top5k_media'] = float(np.mean([fila[f'delta_top5k_{m}'] for m in meses]))
+    if all(x > 0 for x in d) and fila['delta_media'] >= ts.MARGEN and fila['delta_top5k_media'] >= -5:
+        fila['resultado'] = 'mantenido'
+    elif abs(fila['delta_media']) < ts.MARGEN and fila['delta_top5k_media'] >= -5:
+        fila['resultado'] = 'empate'
+    else:
+        fila['resultado'] = 'descartado'
+    return fila
+
+
+def informe(nombre, carpeta_n, carpeta_r, clases, meses=None):
     """Decisión con la regla vigente (ts.juzgar, por ganancia meseta) + métricas que no deciden:
     Δ a 3.900, Δ ganancia máxima de la curva, % de la máxima, recall/precisión a 3.900, BAJA+2 del mes,
     AUC de cada lado y Δ AUC pareado por semilla (media y desvío entre semillas).
-    DUDOSO (pedido de KSZ, fijado antes de ver números): no es 'mantenido' pero en los 3 meses
+    DUDOSO (pedido de KSZ, fijado antes de ver números): no es 'mantenido' pero en todos los meses del juez
     Δ AUC (promedio de semillas) > 2 × desvío entre semillas del Δ AUC pareado."""
+    meses = tuple(ts.MESES if meses is None else meses)
     pn, pr = pred_de(carpeta_n), pred_de(carpeta_r)
-    fila = ts.juzgar(nombre, pn, clases)
+    fila = juzgar_contra(nombre, pn, pr, clases, meses)
     juez_ref = {}
     sube = []
-    for m in ts.MESES:
+    for m in meses:
         c = clases[clases.foto_mes == m][['numero_de_cliente', 'clase_ternaria']]
         total = int((c['clase_ternaria'] == 'BAJA+2').sum())
         lado = {}
@@ -215,10 +242,10 @@ def informe(nombre, carpeta_n, carpeta_r, clases):
                        'delta_auc': round(delta_auc, 5), 'delta_auc_por_semilla_media': round(float(d_auc.mean()), 5),
                        'delta_auc_desvio_semillas': round(de, 5)}
     fila['metricas'] = juez_ref
-    fila['delta_auc_media'] = round(float(np.mean([juez_ref[m]['delta_auc'] for m in ts.MESES])), 5)
-    fila['delta_ganancia_max_media'] = float(np.mean([juez_ref[m]['delta_ganancia_max'] for m in ts.MESES]))
+    fila['delta_auc_media'] = round(float(np.mean([juez_ref[m]['delta_auc'] for m in meses])), 5)
+    fila['delta_ganancia_max_media'] = float(np.mean([juez_ref[m]['delta_ganancia_max'] for m in meses]))
     if fila['resultado'] != 'mantenido' and all(sube):
-        fila['resultado'] += ' — DUDOSO, revisar con KSZ (AUC sube > 2 desvíos en los 3 meses)'
+        fila['resultado'] += ' — DUDOSO, revisar con KSZ (AUC sube > 2 desvíos en todos los meses del juez)'
     return fila
 
 

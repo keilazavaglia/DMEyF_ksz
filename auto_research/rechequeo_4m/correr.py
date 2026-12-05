@@ -17,6 +17,7 @@ Uso (desde py):  .venv/Scripts/python.exe -u auto_research/rechequeo_4m/correr.p
 """
 import importlib.util
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -155,6 +156,7 @@ def control(clases, rotas):
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')     # el log va a archivo: sin esto, la Δ rompe en Windows
     rotas = {m: v for m, v in rp.detectar_rotas(201909).items() if v}
     clases = ri.clases_2019()
     print('Hiperparámetros del modelo 4m:', HP, 'árboles', ARBOLES, flush=True)

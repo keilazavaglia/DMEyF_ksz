@@ -1,0 +1,21 @@
+Hiperparámetros del modelo 4m: {'num_leaves': 163, 'learning_rate': 0.022734971736982447, 'min_data_in_leaf': 183, 'feature_fraction': 0.4866749523949905, 'bagging_fraction': 0.9073875504575317} árboles 275
+referencia julio (201902-201905): 39 s, 602 variables
+referencia ago_sep (201903-201906): 46 s, 602 variables
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+peso1 julio (201902-201905): 312 s, 602 variables
+peso1 ago_sep (201903-201906): 284 s, 602 variables
+Traceback (most recent call last):
+  File "C:\Users\keila\OneDrive\Desktop\py\auto_research\rechequeo_4m\correr.py", line 180, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\keila\OneDrive\Desktop\py\auto_research\rechequeo_4m\correr.py", line 174, in main
+    print(f'{v}: {f["resultado"]} | \u0394 meseta media {f["delta_media"] / 1e6:+.2f} M ({por_mes}) | '
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          f'\u0394 3.900 media {f["delta_3900_media"] / 1e6:+.2f} M | \u0394 AUC media {f["delta_auc_media"]:+.4f}',
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          flush=True)
+          ^^^^^^^^^^^
+  File "C:\Users\keila\AppData\Local\Python\pythoncore-3.14-64\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0394' in position 16: character maps to <undefined>
