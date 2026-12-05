@@ -1,0 +1,52 @@
+# Comparación con Jaqui: 73 + R1 en 202001–04 y tiempo de ventana de 10 meses (04/12/2026, exploratorio 2020)
+
+Script: `correr_r1.py`. Log: `log.txt`. Las tablas CSV (`resultados_r1.csv`, `tiempos_10_meses.csv`) quedan
+ignoradas por git, así que los números van acá. Predicciones en `C:/Users/keila/datos/comparacion_jaqui/`.
+
+## Receta y controles
+
+- 73 + R1 "nominal", sin cambios (`exploratorio_2020/inflacion/correr.py`): ventana m−5..m−2, 10 semillas
+  100–109, R1 antes de lags y deltas, 400 árboles.
+- **Control:** 202004 reproduce la predicción nominal guardada (diferencia máxima 1,1e-16).
+- El oráculo empieza en 201911. Para entrenar 202001–03 (y la ventana de 10 meses) hace falta la clase de
+  201905–201910, que se calcula por presencia en la historia, como en el pipeline del ensayo. Se verificó
+  antes que la presencia coincide exacto con el oráculo en todos los meses comunes (201911–202007).
+
+## Tarea 1: ganancia real (millones; +1.072.500 por BAJA+2, −27.500 por envío)
+
+| Mes | BAJA+2 | 73 + R1 a 3.900 | Máx. grilla 0,1 % (% clientes / envíos) | AUC | Entrenamiento (10 semillas) |
+|---|---|---|---|---|---|
+| 202001 | 521 | 263,5 | 264,7 (2,5 % / 3.573) | 0,9400 | 380 s |
+| 202002 | 213 | 28,1 | 60,3 (1,1 % / 1.608) | 0,9504 | 396 s |
+| 202003 | 398 | 161,2 | 165,8 (2,3 % / 3.411) | 0,9432 | 415 s |
+| 202004 | 524 | 182,1 | 183,3 (3,8 % / 5.656) | 0,9319 | 370 s |
+| **Total** | | **634,7** | **674,0** | | |
+
+Contra lo que ya teníamos (sección 6 de `COMPARACION_PIPELINE_JAQUI.md`), a 3.900 envíos:
+
+| Mes | 73 sin R1 (ensayo) | 73 + R1 | Jaqui S1 | 73 + R1 − Jaqui |
+|---|---|---|---|---|
+| 202001 | 261,3 | 263,5 | 270,4 | −7,0 |
+| 202002 | 28,1 | 28,1 | 36,1 | −8,1 |
+| 202003 | 162,3 | 161,2 | 167,5 | −6,4 |
+| 202004 | 184,3 | 182,1 | 182,9 | −0,9 |
+| **Total** | 635,8 | **634,7** | 657,0 | **−22,3 (−5,6 por mes)** |
+
+**Lectura:** R1 no cambia nada en estos meses (−1,1 M en total, ruido). Jaqui sigue arriba en los 4 meses.
+En el máximo de la curva también: 674,0 contra 703,7. La ventaja de Jaqui **no** era la reparación de las
+rotas. Quedan como sospechosas la ventana de 10 meses y el tamaño del modelo (tareas 3a/3b, 2 × 2).
+
+Ojo: "73 sin R1 (ensayo)" son las listas del ensayo, entrenadas con su propia corrida. No son las mismas
+semillas ni el mismo proceso que el 73 + R1 de acá, así que la columna del medio no es un pareo exacto.
+
+## Tarea 2: tiempo de la ventana de 10 meses (202004, 1 semilla, misma PC: 12 núcleos, 15,2 GB)
+
+| Ventana | Train | Filas | Armado de datos | Entrenamiento 1 semilla | RAM máxima |
+|---|---|---|---|---|---|
+| 4 meses | 201911–202002 | 566.191 | 11 s | 39 s | 5,2 GB |
+| 10 meses | 201905–202002 | 1.352.004 | 25 s | 74 s | 7,4 GB |
+
+Con 10 meses, el entrenamiento tarda ×1,9 por semilla (con 2,4 veces más filas: el undersampling deja pasar
+solo el 7 % de los CONTINUA) y la RAM sube 2,2 GB. **Estimación con el modelo 73 y 10 semillas: ~13 min por
+mes** (hoy ~7). Entra en la PC. Con un modelo más grande (los hiperparámetros de Jaqui) va a ser bastante más:
+se mide en 3a/3b.

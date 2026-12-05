@@ -1,0 +1,13 @@
+Clase por presencia = oráculo en los meses comunes
+202004: {'train': '201911-202002', 'filas_train': 566191, 'variables': 602, 'seg_armado': 11.1, 'seg_entrenamiento': 370.3, 'seg_prediccion': 18.1}, reparado {201910: 14, 202002: 6}
+CONTROL 202004: diferencia máxima contra el nominal guardado = 1.11e-16
+202001: {'train': '201908-201911', 'filas_train': 538350, 'variables': 602, 'seg_armado': 9.4, 'seg_entrenamiento': 380.0, 'seg_prediccion': 17.9}, reparado {201910: 14}
+202002: {'train': '201909-201912', 'filas_train': 546130, 'variables': 602, 'seg_armado': 10.2, 'seg_entrenamiento': 395.5, 'seg_prediccion': 19.9}, reparado {201910: 14, 202002: 6}
+202003: {'train': '201910-202001', 'filas_train': 555640, 'variables': 602, 'seg_armado': 10.2, 'seg_entrenamiento': 415.2, 'seg_prediccion': 19.6}, reparado {201910: 14, 202002: 6}
+{'mes': 202004, 'ventana_meses': 4, 'semillas': 1, 'train': '201911-202002', 'filas_train': 566191, 'variables': 602, 'seg_armado': 11.2, 'seg_entrenamiento': 38.9, 'seg_prediccion': 1.8, 'ram_max_gb': 5.22, 'nucleos': 12, 'ram_total_gb': 15.2}
+{'mes': 202004, 'ventana_meses': 10, 'semillas': 1, 'train': '201905-202002', 'filas_train': 1352004, 'variables': 602, 'seg_armado': 25.4, 'seg_entrenamiento': 73.5, 'seg_prediccion': 2.1, 'ram_max_gb': 7.38, 'nucleos': 12, 'ram_total_gb': 15.2}
+   mes  clientes  baja2  ganancia_3900  ganancia_max_grilla  pct_max  envios_max     auc  seg_entrenamiento  seg_armado
+202001    142929    521      263450000            264742500      2.5        3573 0.94003              380.0         9.4
+202002    146184    213       28050000             60280000      1.1        1608 0.95038              395.5        10.2
+202003    148313    398      161150000            165797500      2.3        3411 0.94317              415.2        10.2
+202004    148831    524      182050000            183260000      3.8        5656 0.93187              370.3        11.1
