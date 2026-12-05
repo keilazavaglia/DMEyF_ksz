@@ -76,7 +76,7 @@ lo diga).
 | **Combinaciones del mapa de relaciones** | Espera que KSZ elija (sugeridas: tickets promedio monto ÷ cantidad, consumo ÷ plata disponible, uso del descubierto, deuda de tarjeta ÷ sueldo). Después: probar contra 73 + R1 con la regla de 3 meses, una idea por prueba. | `exploratorio_variables/relaciones.md` |
 | **Alarma del corte** | En pausa por pedido de KSZ (03/12). Sin diseñar. Propuesta inicial: si el N óptimo de m−2 sale de [1.950; 7.800] dos meses seguidos, pasar al suavizado. | `exploratorio_2020/CONCLUSIONES.md`, "Pendientes" |
 | **Cortes en 2021** | Espera OK de KSZ (necesita predicciones nuevas). | ídem |
-| **Mover `competencia_02_crudo.csv`** (2,3 GB) de OneDrive a `C:\Users\keila\datos\` | KSZ pidió que se le avise. Sin hacer. | — |
+| ~~Mover `competencia_02_crudo.csv`~~ | **Hecho el 05/12** (ver cronología, 05/12). | — |
 | Pipeline para producción | Falta: controlar columnas y tipos del CSV que llega, revisar la regla de montos por prefijo contra el archivo real, sacar rutas fijas (`C:/Users/keila/datos/ensayo_2020`) para correr en VM, medir la sombra con R1. | PIPELINE §2.b |
 | Pipeline de punta a punta 202001–06 + dashboard (reporte acumulativo) | Plan de KSZ (04/12) "por las dudas", después de decidir corte y rodante. | — |
 | "Clasesita" de árboles / LightGBM e hiperparámetros jugosos | Pedido de KSZ (02/12). | hilo "Repasar cómo funciona LightGBM" |
@@ -368,6 +368,14 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   73 + R1: +1,1 / +6,6 / −2,2 / −1,1 → **media +1,1 M, gana 2 de 4: no gana.** Tarda ~21 min por mes (×3,2).
   3b (10 meses) falló la primera vez (faltaba 201812 para los lags de 202001); se arregló y se volvió a lanzar
   el 05/12. Archivos: `exploratorio_2020/comparacion_jaqui/resultados.md`.
+
+- **05/12, 01:30 — `competencia_02_crudo.csv` fuera de OneDrive** (pedido de KSZ: "cambia de lugar entonces el
+  crudo"). Ya había una copia en `C:/Users/keila/datos/competencia_02_crudo.csv`: mismo tamaño (2.318.990.633
+  bytes) y mismo SHA-256 (`60761a69b6f256b852675532293c4da3d9f10728054a64ea3501b4996f34b4b1`). Se borró solo la
+  de `py/` (no estaba en git). Rutas actualizadas a la de `datos/`: `analisis_dataset/errores/errores_extra.py`
+  (único código que leía la de `py/`), el uso de `auto_research/preparar_datos.py` y
+  `preparar_datos_arreglo.py`, y `auto_research/receta_pipeline.md` (estos tres no están versionados).
+  `ensayo_2020/preparar_ensayo.py` y los experimentos ya usaban la de `datos/`.
 
 ---
 

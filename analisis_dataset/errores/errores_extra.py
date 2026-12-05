@@ -1,7 +1,7 @@
 """Chequeos baratos que siguen al análisis de errores (no entrena nada).
 
 A) Mayores de 60 entre las BAJA+2 perdidas: ¿pueden ser fallecimientos?
-   - ¿Vuelven a aparecer después de irse? (se mira competencia_02_crudo.csv, solo cliente y mes)
+   - ¿Vuelven a aparecer después de irse? (se mira C:/Users/keila/datos/competencia_02_crudo.csv, solo cliente y mes)
    - ¿Se cortan de golpe en m+1 (todo a cero) sin caída previa?
 B) H1 "fuga de plata": ¿las salidas de dinero relativas al saldo separan BAJA+2 entre los clientes que el
    69 NO manda (puesto > 3.921)? Se mide:
@@ -56,7 +56,7 @@ def parte_a():
     b2 = grupos[grupos['grupo'].isin(['agarrada', 'perdida cerca', 'perdida lejos'])].copy()
 
     # ¿Vuelven? Presencia en todos los meses del crudo (solo dos columnas).
-    tabla = pacsv.read_csv(PY / 'competencia_02_crudo.csv', convert_options=pacsv.ConvertOptions(
+    tabla = pacsv.read_csv('C:/Users/keila/datos/competencia_02_crudo.csv', convert_options=pacsv.ConvertOptions(
         include_columns=['numero_de_cliente', 'foto_mes'],
         column_types={'numero_de_cliente': pa.float64(), 'foto_mes': pa.float64()}))
     pres = tabla.to_pandas().astype('int64')
