@@ -343,6 +343,32 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   informar AUC (y Δ AUC pareado por semilla) al lado de la ganancia, con la marca DUDOSO.
   Archivos: `auto_research/optuna_4meses/decisiones.md`.
 
+### 05/12 — Modelo 4m al pipeline, re-chequeos y 3a
+
+- **05/12, 00:47 — Decisión de KSZ: el modelo 4m pasa a ser el principal** ("igual hay que reemplazar con lo de
+  4... para que sea más coherente"). Empata con el 73 (−0,55 M) y sus hiperparámetros se buscaron con la misma
+  ventana (4 meses) y la misma receta que usa el pipeline. `ensayo_2020/correr_ensayo.py`: nueva opción
+  `--principal 4m` (por defecto; `073` queda como referencia). Solo cambian los hiperparámetros (163 hojas,
+  min_data 183, lr 0,0227, bagging 0,907, 275 árboles); la sombra no cambia. Control (estado de prueba
+  `datos/ensayo_2020/prueba_4m`, llegada de 202004): la predicción del principal = la del código de investigación
+  (diferencia 1e-16). **Tiempo del mes completo: 8,3 min** (principal 4,6, sombra 3,5; antes ~9). 202004 a 3.900:
+  187,6 M (73 + R1: 182,1; un mes, exploratorio). **Nota: todas las pruebas previas se hicieron con
+  hiperparámetros del 73 (buscados con 2 meses sobre el baseline); el modelo 4m empata, así que siguen
+  valiendo; los re-chequeos del 05/12 lo verifican.** Archivos: `MODELO_VIGENTE.md`,
+  `auto_research/optuna_4meses/control_pipeline.json`.
+
+- **04/12 23:22 – 05/12 00:03 — Re-chequeos con el modelo 4m** (plan `330b808`, corrección de código `8964a5c`
+  antes de mirar resultados: la primera corrida juzgaba contra el 73). Una modificación por vez contra el modelo
+  4m, juez jul/ago/sep, 10 semillas (control: diferencia 0). Peso 1: −0,63 M; ventana 6: −0,87 M; lag 3: −0,99 M;
+  tendencia: −1,72 M; deltas de todas: −1,57 M → **todos empate, ninguno DUDOSO**. → Las decisiones tomadas con
+  el 73 siguen valiendo con el modelo 4m. Archivos: `auto_research/rechequeo_4m/decisiones.md`.
+
+- **04/12 21:54–23:22 — 3a: 73 + R1 con los hiperparámetros de Jaqui (intento 54), ventana 4, 202001–04**
+  (exploratorio; regla del 2 × 2 fijada antes: gana con ≥ +2,7 M por mes y ≥ 3 de 4). Δ a 3.900 contra el
+  73 + R1: +1,1 / +6,6 / −2,2 / −1,1 → **media +1,1 M, gana 2 de 4: no gana.** Tarda ~21 min por mes (×3,2).
+  3b (10 meses) falló la primera vez (faltaba 201812 para los lags de 202001); se arregló y se volvió a lanzar
+  el 05/12. Archivos: `exploratorio_2020/comparacion_jaqui/resultados.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

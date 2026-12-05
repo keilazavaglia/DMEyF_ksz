@@ -2,8 +2,9 @@
 
 Todavía no existe el pipeline de la entrega, así que este script hace de "pipeline mínimo del ensayo":
 la lógica de modelos NO se reescribe, se importa de los scripts del auto-research:
-  - principal : iteraciones/073/script.py (o 069 con --principal 069): variables, parámetros de LightGBM,
-                hiperparámetros de la iteración 7, peso 2 para BAJA+2.
+  - principal : MODELO 4m (desde el 05/12/2026): variables, parámetros de LightGBM y peso 2 para BAJA+2 de
+                iteraciones/073/script.py, con los hiperparámetros de optuna_4meses/hiperparametros.json
+                (275 árboles). --principal 073 usa los de la iteración 7 (400 árboles); 069, la 69.
   - sombra    : baseline_ksz.py (iteración 0) + corrección por inflación (a) de inflacion/a_mediana/script.py
                 (cada monto dividido por la mediana de esa variable en su mes).
 Las dos usan las mismas N semillas (100, 101, ...).
@@ -59,7 +60,15 @@ inflacion = cargar('inflacion_a', AUTO / 'inflacion' / 'a_mediana' / 'script.py'
 
 def estrategias(principal):
     """Cada estrategia: módulo con armar_variables/parametros_lgb, hiperparámetros, árboles y pesos."""
-    if principal == '073':
+    if principal == '4m':
+        # MODELO 4m (decisión de KSZ, 05/12/2026): la misma receta del 73 (variables, peso 2, US r = 0,1,
+        # parametros_lgb) con los hiperparámetros buscados con 4 meses sobre 73 + R1
+        # (auto_research/optuna_4meses: 163 hojas, min_data_in_leaf 183, lr 0,0227, 275 árboles).
+        # Empató con el 73 en el juez (−0,55 M) y se adopta por coherencia.
+        mod_p = cargar('it073', AUTO / 'iteraciones' / '073' / 'script.py')
+        hp_p = json.loads((AUTO / 'optuna_4meses' / 'hiperparametros.json').read_text())
+        arboles_p = int(hp_p['arboles'])                         # 275
+    elif principal == '073':
         mod_p = cargar('it073', AUTO / 'iteraciones' / '073' / 'script.py')
         hp_p = json.loads((AUTO / mod_p.ARCHIVO_HIPERPARAMETROS).read_text())
         arboles_p = int(hp_p['best_iteration_interno'])          # como en la 73: 400
@@ -278,7 +287,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--meses', nargs='*', type=int, default=[])
     p.add_argument('--semillas', type=int, default=20)
-    p.add_argument('--principal', choices=['073', '069'], default='073')
+    p.add_argument('--principal', choices=['4m', '073', '069'], default='4m',
+                   help="4m = vigente desde el 05/12/2026; 073 = el anterior (referencia)")
     p.add_argument('--estado', default='pipeline', help='subcarpeta de estado en DATOS (prueba: otra)')
     p.add_argument('--reiniciar', action='store_true')
     p.add_argument('--rotas', choices=['r1', 'ninguna'], default='r1',

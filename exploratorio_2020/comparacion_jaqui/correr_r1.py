@@ -100,7 +100,10 @@ def predecir(m, rotas, pres, ventana=rep.VENTANA, semillas=rep.SEMILLAS, hp=None
     arboles = rep.ARBOLES if arboles is None else arboles
     t0 = time.perf_counter()
     train = [rep.mes_mas(m, -k) for k in range(ventana + 1, 1, -1)]                # m-(v+1) .. m-2
-    necesarios = sorted({rep.mes_mas(x, -k) for x in train + [m] for k in range(3)})
+    # Meses que no existen (201812 para lags de 201901/02 con ventana larga) quedan fuera: lag/delta vacíos,
+    # igual que en tanda_seis.leer_ventana. Con ventana de 4 meses en 2020 están todos y no cambia nada.
+    necesarios = sorted(x for x in {rep.mes_mas(x, -k) for x in train + [m] for k in range(3)}
+                        if (rep.HISTORIA / f'{x}.parquet').exists())
     meses_df = {x: pd.read_parquet(rep.HISTORIA / f'{x}.parquet').set_index('numero_de_cliente')
                 for x in necesarios}
     hecho = rep.reparar(meses_df, rotas, 'R1')

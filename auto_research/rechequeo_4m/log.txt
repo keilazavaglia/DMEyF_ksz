@@ -1,0 +1,15 @@
+Hiperparámetros del modelo 4m: {'num_leaves': 163, 'learning_rate': 0.022734971736982447, 'min_data_in_leaf': 183, 'feature_fraction': 0.4866749523949905, 'bagging_fraction': 0.9073875504575317} árboles 275
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+peso1: empate | Δ meseta media -0.63 M (-0.1, -2.5, +0.6) | Δ 3.900 media +3.67 M | Δ AUC media -0.0003
+ventana6 julio (201901-201905): 289 s, 602 variables
+ventana6 ago_sep (201901-201906): 347 s, 602 variables
+ventana6: empate | Δ meseta media -0.87 M (+1.4, -3.2, -0.8) | Δ 3.900 media +0.37 M | Δ AUC media +0.0014
+lag3 julio (201902-201905): 298 s, 754 variables
+lag3 ago_sep (201903-201906): 330 s, 754 variables
+lag3: empate | Δ meseta media -0.99 M (+1.1, -2.4, -1.7) | Δ 3.900 media -1.10 M | Δ AUC media -0.0001
+tendencia julio (201902-201905): 260 s, 629 variables
+tendencia ago_sep (201903-201906): 273 s, 629 variables
+tendencia: empate | Δ meseta media -1.72 M (-3.5, -2.1, +0.4) | Δ 3.900 media +0.37 M | Δ AUC media +0.0013
+deltas_todas julio (201902-201905): 298 s, 760 variables
+deltas_todas ago_sep (201903-201906): 309 s, 760 variables
+deltas_todas: empate | Δ meseta media -1.57 M (+0.1, -3.8, -1.0) | Δ 3.900 media +1.10 M | Δ AUC media +0.0002

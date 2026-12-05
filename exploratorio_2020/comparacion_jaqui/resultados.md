@@ -50,3 +50,24 @@ Con 10 meses, el entrenamiento tarda ×1,9 por semilla (con 2,4 veces más filas
 solo el 7 % de los CONTINUA) y la RAM sube 2,2 GB. **Estimación con el modelo 73 y 10 semillas: ~13 min por
 mes** (hoy ~7). Entra en la PC. Con un modelo más grande (los hiperparámetros de Jaqui) va a ser bastante más:
 se mide en 3a/3b.
+
+## Tarea 3a: 73 + R1 con los hiperparámetros de Jaqui (intento 54), ventana 4 meses (05/12)
+
+Misma receta (602 variables, R1, peso 2, r = 0,1, semillas 100–109). Solo cambian los hiperparámetros:
+252 hojas, lr 0,0146, min_data_in_leaf 42, feature_fraction 0,649, bagging 0,864, 1.054 árboles. Regla del 2 × 2
+fijada antes: gana con media ≥ +2,7 M por mes a 3.900 y ≥ 3 de 4 meses contra el 73 + R1 de 4 meses.
+
+| Mes | 73 + R1 a 3.900 | HP Jaqui v4 a 3.900 | Δ | Máx. curva 73 / Jaqui-HP | AUC 73 / Jaqui-HP | Entrenamiento |
+|---|---|---|---|---|---|---|
+| 202001 | 263,5 | 264,6 | +1,1 | 264,7 / 266,9 | 0,9400 / 0,9371 | 1.323 s |
+| 202002 | 28,1 | 34,7 | +6,6 | 60,3 / 61,1 | 0,9504 / 0,9495 | 1.234 s |
+| 202003 | 161,2 | 159,0 | −2,2 | 165,8 / 165,1 | 0,9432 / 0,9441 | 1.217 s |
+| 202004 | 182,1 | 181,0 | −1,1 | 183,3 / 188,5 | 0,9319 / 0,9300 | 1.224 s |
+| **Media** | | | **+1,1** | | | ~21 min (×3,2) |
+
+**No gana** (media +1,1 M, gana 2 de 4). Con 4 meses, el modelo grande de Jaqui no le saca ventaja a la receta
+del 73: la diferencia con Jaqui (−5,6 M por mes) no se explica por el tamaño del modelo solo.
+
+3b (10 meses) falló la primera vez: para 202001 la ventana 201902–201911 pide lags de 201812, que no existe. Se
+arregló en `correr_r1.predecir` (los meses inexistentes quedan fuera: lag vacío, como en `tanda_seis`; con
+ventana de 4 meses no cambia nada) y se volvió a lanzar el 05/12.

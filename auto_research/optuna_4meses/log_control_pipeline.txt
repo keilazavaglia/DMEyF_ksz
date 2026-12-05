@@ -1,0 +1,36 @@
+=== Llega 202004 ===
+{"mes": 202004, "segundos": 495.9, "problemas_formato": [], "principal_coincide_oraculo": true, "principal_ganancia_202002": 8800000, "sombra_coincide_oraculo": true, "sombra_ganancia_202002": 6600000}
+{
+ "mes": 202004,
+ "segundos_proceso_completo": 498.9,
+ "seg_leer": 2.1,
+ "seg_clase_y_controles": 7.5,
+ "seg_entrenar_principal": 278.0,
+ "seg_entrenar_sombra": 207.6,
+ "seg_total": 495.9,
+ "clientes_pipeline": 148831,
+ "clientes_ref": 148831,
+ "clientes_comunes": 148831,
+ "dif_max_prob_pipeline_vs_investigacion": 1.1102230246251565e-16,
+ "reproduce": true,
+ "pipeline": {
+  "mes": 202004,
+  "clientes": 148831,
+  "baja2": 524,
+  "ganancia_3900": 187550000,
+  "ganancia_max_grilla": 187605000,
+  "pct_max": 2.7,
+  "envios_max": 4018,
+  "auc": 0.93173
+ },
+ "investigacion": {
+  "mes": 202004,
+  "clientes": 148831,
+  "baja2": 524,
+  "ganancia_3900": 187550000,
+  "ganancia_max_grilla": 187605000,
+  "pct_max": 2.7,
+  "envios_max": 4018,
+  "auc": 0.93173
+ }
+}
