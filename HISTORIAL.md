@@ -402,6 +402,17 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   1 de 4: no gana**. → No entra al pipeline; el modelo 4m sigue igual.
   Archivos: `auto_research/recencia_maximos/decisiones.md`, `exploratorio_2020/recencia_maximos/`.
 
+- **05/12, 21:55 — N fijo recalculado con el modelo 4m** (pedido de KSZ: "vamos a usar 4 meses, deberíamos tener
+  N fijo con 4 meses"). Sin entrenar: predicciones guardadas del 4m (10 semillas) en jul, ago y sep 2019; curvas
+  suavizadas como la meseta y sumadas; N = máximo de la suma (plan en `n_fijo_4m/plan.md`, regla fijada antes).
+  **Resultado: N = 4.080** (crudo 4.651). Óptimos por mes 4.814 / 4.064 / 3.449. Con 4.080 se logra 99,1 / 100 /
+  99,0 % de la máxima de cada mes; con 3.900, 98,5 / 99,8 / 99,4 %. Plano (suma a < 1 M): 3.910 a 4.334; 3.900
+  queda afuera por 10 clientes, con −1,09 M en la suma (−0,36 M por mes, muy por debajo del margen de 1,9 M del
+  juez). Por semilla sola: 3.926 a 4.734 (mediana 4.149). 2020 exploratorio (ene–abr, no decide): máximo en
+  3.152; 4.100 pierde 5,7 M contra 3.900 en los 4 meses, casi todo en febrero (óptimo 1.655) y marzo.
+  → Por la regla fijada se propone **4.100**, aunque en la práctica es un empate con 3.900. Decide KSZ; el
+  pipeline no se tocó. Archivos: `auto_research/n_fijo_4m/` (`resultado.json`, `curvas_2019.csv`, `log.txt`).
+
 ---
 
 ## 5. Plantilla para nuevas entradas

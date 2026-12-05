@@ -1,0 +1,99 @@
+{
+  "2019": {
+    "grupo": "Juez 2019 (julio, agosto, septiembre) — DECIDE",
+    "n_elegido": 4080,
+    "n_elegido_crudo": 4651,
+    "plano_desde": 3910,
+    "plano_hasta": 4334,
+    "suma_max": 786567616,
+    "suma_en_3900": 785472839,
+    "meses": {
+      "201907": {
+        "n_optimo_mes": 4814,
+        "ganancia_optimo_mes": 312696659,
+        "ganancia_n_elegido": 309901499,
+        "ganancia_3900": 307978836,
+        "pct_n_elegido": 0.9911,
+        "pct_3900": 0.9849,
+        "n_optimo_mes_crudo": 4601
+      },
+      "201908": {
+        "n_optimo_mes": 4064,
+        "ganancia_optimo_mes": 222615812,
+        "ganancia_n_elegido": 222615592,
+        "ganancia_3900": 222223363,
+        "pct_n_elegido": 1.0,
+        "pct_3900": 0.9982,
+        "n_optimo_mes_crudo": 3437
+      },
+      "201909": {
+        "n_optimo_mes": 3449,
+        "ganancia_optimo_mes": 256742955,
+        "ganancia_n_elegido": 254050525,
+        "ganancia_3900": 255270640,
+        "pct_n_elegido": 0.9895,
+        "pct_3900": 0.9943,
+        "n_optimo_mes_crudo": 2968
+      }
+    },
+    "n_elegido_por_semilla": [
+      4046,
+      4334,
+      4032,
+      4734,
+      4144,
+      4272,
+      4154,
+      4056,
+      4169,
+      3926
+    ]
+  },
+  "2020_exploratorio": {
+    "grupo": "2020 enero-abril (exploratorio, NO decide)",
+    "n_elegido": 3152,
+    "n_elegido_crudo": 3081,
+    "plano_desde": 2976,
+    "plano_hasta": 3395,
+    "suma_max": 641412034,
+    "suma_en_3900": 632918341,
+    "meses": {
+      "202001": {
+        "n_optimo_mes": 3973,
+        "ganancia_optimo_mes": 259794424,
+        "ganancia_n_elegido": 257308306,
+        "ganancia_3900": 259725612,
+        "pct_n_elegido": 0.9904,
+        "pct_3900": 0.9997,
+        "n_optimo_mes_crudo": 3575
+      },
+      "202002": {
+        "n_optimo_mes": 1655,
+        "ganancia_optimo_mes": 55160314,
+        "ganancia_n_elegido": 41054683,
+        "ganancia_3900": 29359995,
+        "pct_n_elegido": 0.7443,
+        "pct_3900": 0.5323,
+        "n_optimo_mes_crudo": 1812
+      },
+      "202003": {
+        "n_optimo_mes": 3087,
+        "ganancia_optimo_mes": 163320494,
+        "ganancia_n_elegido": 163293763,
+        "ganancia_3900": 159302374,
+        "pct_n_elegido": 0.9998,
+        "pct_3900": 0.9754,
+        "n_optimo_mes_crudo": 3073
+      },
+      "202004": {
+        "n_optimo_mes": 4211,
+        "ganancia_optimo_mes": 184813592,
+        "ganancia_n_elegido": 179755282,
+        "ganancia_3900": 184530360,
+        "pct_n_elegido": 0.9726,
+        "pct_3900": 0.9985,
+        "n_optimo_mes_crudo": 3617
+      }
+    }
+  }
+}
