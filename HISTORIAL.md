@@ -324,6 +324,25 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   antes, comparar las dos en 202001–04 cruzando listas con la clase (sin entrenar). Decide KSZ.
   Archivo: `COMPARACION_PIPELINE_JAQUI.md`.
 
+- **04/12, 20:25–21:00 — 73 + R1 en 202001–04 y tiempo de la ventana de 10 meses** (hilo de la comparación con
+  Jaqui; exploratorio 2020; pedido de KSZ "agrega r1... y para probar 10 meses cuánto tarda"). Receta nominal sin
+  cambios; control 202004 = nominal guardado (1e-16). Clase de 201905–10 por presencia, verificada idéntica al
+  oráculo. A 3.900: 263,5 / 28,1 / 161,2 / 182,1 = **634,7 M** (sin R1, 635,8; Jaqui S1, 657,0 → **−5,6 M por
+  mes**, pierde los 4 meses). R1 no explica la ventaja de Jaqui. Tiempo 10 meses (1 semilla, 202004): 74 s contra
+  39 s con 4 meses, RAM 7,4 contra 5,2 GB → ~13 min por mes con el 73 y 10 semillas.
+  Archivos: `exploratorio_2020/comparacion_jaqui/resultados.md`. Commit `7d50165`.
+
+- **04/12, 21:01–21:43 — Optuna con 4 meses sobre el 73 + R1 ("modelo 4m")** (mismo hilo; pedido de KSZ: los
+  hiperparámetros del 73 se buscaron con 2 meses y sobre el baseline; ¿estaban mal para 4?). Plan y regla
+  `7727f7d`/`5eeeaff`/`22fdb8d`. Búsqueda por ganancia 201901–04 → 201906, 50 intentos, top 5 re-medidos con
+  5 semillas; juez jul/ago/sep, 10 semillas pareadas (control de reproducción: diferencia 0). Elegido: 163 hojas,
+  min_data 183, lr 0,0227, 275 árboles (lr × árboles 6,3 contra 4,0). Los 5 finalistas (51 a 205 hojas) dan lo
+  mismo: meseta. Juez: −0,40 / +0,38 / −1,64 M, **media −0,55 M → empate**; AUC +0,0004 (no DUDOSO). → **El 73
+  se queda; las pruebas anteriores siguen valiendo.** Con 4 meses, Optuna no pide un modelo grande (Jaqui:
+  252 hojas, min_data 42). La hipótesis "grande + ventana larga" sigue abierta (3a/3b). Nueva preferencia de KSZ:
+  informar AUC (y Δ AUC pareado por semilla) al lado de la ganancia, con la marca DUDOSO.
+  Archivos: `auto_research/optuna_4meses/decisiones.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
