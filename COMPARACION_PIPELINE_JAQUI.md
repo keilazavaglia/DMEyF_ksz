@@ -52,6 +52,9 @@ Ninguna ganancia de un lado se puede comparar directo con una del otro todavía:
 
 ## 3. Recomendación para el pipeline grupal
 
+> Actualizado con la sección 6 (04/12) y la **sección 7** (05/12): la recomendación vigente está al final de la
+> sección 7 (principal = modelo 4m).
+
 Usar **su arquitectura** (orquestador, chequeos, dashboard, S2, reloj, reanudación) y **nuestra receta de modelo**
 como la "elegida". Concretamente, en orden:
 
@@ -127,3 +130,49 @@ misma grilla del 0,1 %: mide el ranking sin depender del corte.)
 con el juez de 2019 en la medida en que se pueda (en septiembre 2019 hay como máximo 7 meses de train:
 201901–201907), y como exploratorio en 2020 con nuestro 73 + R1. Si la ventana larga explica la ventaja, se
 adopta; si no, la receta de Jaqui merece mirarse entera.
+
+## 7. Resultado de la corrida del 05/12 (exploratorio 2020 + juez 2019)
+
+Detalle: `exploratorio_2020/comparacion_jaqui/resultados.md`, `auto_research/optuna_4meses/decisiones.md`,
+`auto_research/rechequeo_4m/decisiones.md`, `auto_research/optuna_largo/decisiones.md`.
+
+Todo con nuestra receta (602 variables, R1, peso 2, r = 0,1, 10 semillas 100–109). Solo cambian los
+hiperparámetros y la ventana. Ganancia a 3.900 envíos (millones), misma clase y misma fórmula:
+
+| Mes | 73 + R1 (4 meses) | HP Jaqui, 4 meses (3a) | **HP Jaqui, 10 meses (3b)** | Modelo 4m (4 meses) | Jaqui S1 (su pipeline) |
+|---|---|---|---|---|---|
+| 202001 | 263,5 | 264,6 | 260,2 | 264,6 | 270,4 |
+| 202002 | 28,1 | 34,7 | 38,0 | 34,7 | 36,1 |
+| 202003 | 161,2 | 159,0 | 164,5 | 164,5 | 167,5 |
+| 202004 | 182,1 | 181,0 | 195,3 | 187,6 | 182,9 |
+| **Total** | 634,7 | 639,2 | **657,8** | 651,2 | 657,0 |
+| Δ por mes contra 73 + R1 | — | +1,1 (2 de 4) | **+5,8 (3 de 4)** | +4,1 (4 de 4) | +5,6 |
+| Entrenamiento del principal por mes | 6,6 min | 21 min | 32 min | 4,3 min | |
+
+(HP Jaqui = su intento 54: 252 hojas, min_data_in_leaf 42, lr 0,0146, 1.054 árboles. Modelo 4m = nuestros
+hiperparámetros buscados con 4 meses: 163 hojas, min_data 183, lr 0,0227, 275 árboles.)
+
+**Conclusión:**
+1. **La ventaja de Jaqui es modelo grande + ventana de 10 meses.** Con 4 meses su modelo grande no gana (3a); con
+   10 sí (3b), según la regla fijada antes (≥ +2,7 M por mes y 3 de 4). Con eso, nuestra receta la iguala
+   (657,8 contra 657,0). No son sus variables, ni el percentil, ni su reparación de rotas (R1 no cambió nada en
+   estos meses).
+2. **Contra el modelo 4m (nuestro principal nuevo), 3b queda +1,7 M por mes y gana 2 de 4: no pasa la regla.**
+3. **2020 no decide** (consigna). Además, **no entra en tiempo:** 32 min por mes solo el principal (~36 con la
+   sombra), contra un límite de 15 min con 10 semillas.
+4. **Nuestra propia búsqueda con ventana larga** (Optuna por ganancia, 201901–05 → 201907; juez agosto con 6
+   meses y septiembre con 7, contra el modelo 4m) quedó **descartada: −3,1 M** (−8,0 / +1,8). No encontró un
+   modelo como el de Jaqui (eligió 138 hojas, min_data 568), y en 2020 con 10 meses también perdió (−9,9 M en
+   total). En 2019 no hay evidencia de que "más meses" ayude.
+5. En 2019, el modelo 4m empata con el 73 (−0,55 M), y los re-chequeos con él (peso 1, ventana 6, lag 3,
+   tendencia, deltas de todas) dieron todos empate: las decisiones de nuestra receta siguen valiendo.
+
+**Recomendación actualizada para el pipeline grupal:**
+- **Principal: modelo 4m** (nuestra receta con hiperparámetros buscados con 4 meses). Ya está en
+  `ensayo_2020/correr_ensayo.py` (`--principal 4m`). **8,3 min por mes completo**, y el control contra el código de
+  investigación da diferencia 1e-16.
+- **Arquitectura de Jaqui:** orquestador, chequeos del archivo, S2 como respaldo y control, reloj por semilla,
+  reanudación y dashboard.
+- **Su modelo grande con 10 meses, solo si** se valida en 2019 (con la ventana más larga posible) **y** entra en
+  el tiempo (habría que medir cuántas semillas entran en 15 min). Hoy no cumple ninguna de las dos.
+
