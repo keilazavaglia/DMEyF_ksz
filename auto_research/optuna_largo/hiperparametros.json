@@ -1,0 +1,10 @@
+{
+  "num_leaves": 138,
+  "learning_rate": 0.013204937128215362,
+  "min_data_in_leaf": 568,
+  "feature_fraction": 0.14064546423482885,
+  "bagging_fraction": 0.7576791618978618,
+  "arboles": 686,
+  "intento": 30,
+  "lr_x_arboles": 9.06
+}

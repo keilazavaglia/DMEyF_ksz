@@ -71,3 +71,31 @@ del 73: la diferencia con Jaqui (−5,6 M por mes) no se explica por el tamaño 
 3b (10 meses) falló la primera vez: para 202001 la ventana 201902–201911 pide lags de 201812, que no existe. Se
 arregló en `correr_r1.predecir` (los meses inexistentes quedan fuera: lag vacío, como en `tanda_seis`; con
 ventana de 4 meses no cambia nada) y se volvió a lanzar el 05/12.
+
+## Tarea 3b y tabla 2 × 2: hiperparámetros de Jaqui con 10 meses (05/12)
+
+Misma receta y mismos hiperparámetros que 3a, con ventana de 10 meses (m−11..m−2). Contra el 73 + R1 con 4 meses
+(regla del 2 × 2: gana con media ≥ +2,7 M por mes y ≥ 3 de 4).
+
+| Mes | 73 + R1 (v4) | HP Jaqui v4 | **HP Jaqui v10** | Modelo 4m v4 (complemento) | Jaqui S1 (su pipeline) |
+|---|---|---|---|---|---|
+| 202001 | 263,5 | 264,6 | 260,2 | 264,6 | 270,4 |
+| 202002 | 28,1 | 34,7 | 38,0 | 34,7 | 36,1 |
+| 202003 | 161,2 | 159,0 | 164,5 | 164,5 | 167,5 |
+| 202004 | 182,1 | 181,0 | 195,3 | 187,6 | 182,9 |
+| **Total** | 634,7 | 639,2 | **657,8** | 651,2 | 657,0 |
+| Δ por mes contra 73 + R1 | — | +1,1 (2 de 4) | **+5,8 (3 de 4)** | +4,1 (4 de 4) | +5,6 |
+| AUC medio | 0,9414 | 0,9402 | 0,9433 | 0,9418 | |
+| Entrenamiento por mes (10 semillas) | 6,6 min | 21 min | **32 min** | 4,3 min | |
+
+- **HP Jaqui v10: GANA. HP Jaqui v4: no gana → la combinación "modelo grande + 10 meses" queda CONFIRMADA**
+  con la regla fijada. Con eso, nuestra receta iguala a Jaqui (657,8 contra 657,0): su ventaja sobre el
+  73 + R1 se explica por modelo grande + ventana larga, no por sus variables, el percentil ni la reparación.
+- **Pero contra el modelo 4m (el principal nuevo)** la ventaja se achica: HP Jaqui v10 − modelo 4m =
+  −4,4 / +3,3 / 0,0 / +7,7 → **+1,7 M por mes, gana 2 de 4**. No pasaría la regla.
+- **Tiempo:** 32 min por mes solo el principal. Con la sombra, ~36 min: **no entra en el límite de 15 min**
+  con 10 semillas (haría falta bajar a ~4 semillas, con más ruido).
+- La búsqueda propia con ventana larga (tarea 6, `auto_research/optuna_largo/decisiones.md`) no encontró un
+  modelo así y quedó descartada en 2019.
+- Recordatorio: 2020 es exploratorio. Que el modelo 4m le saque +4,1 M por mes al 73 en 2020 tampoco decide
+  nada (en 2019 empataron).

@@ -377,6 +377,20 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   `preparar_datos_arreglo.py`, y `auto_research/receta_pipeline.md` (estos tres no están versionados).
   `ensayo_2020/preparar_ensayo.py` y los experimentos ya usaban la de `datos/`.
 
+- **05/12, 01:26–03:39 — 3b: 73 + R1 con hiperparámetros de Jaqui y ventana de 10 meses, 202001–04**
+  (exploratorio; regla del 2 × 2). Δ a 3.900 contra 73 + R1: −3,3 / +9,9 / +3,3 / +13,2 → **+5,8 M por mes,
+  gana 3 de 4: GANA**; con 3a sin ganar, **"modelo grande + ventana larga" queda confirmado**. Total 657,8 M,
+  igual que Jaqui (657,0). Contra el modelo 4m (v4, 651,2): +1,7 M por mes, 2 de 4 (no pasaría la regla).
+  Tarda 32 min por mes solo el principal: no entra en 15 min con 10 semillas.
+  Archivos: `exploratorio_2020/comparacion_jaqui/resultados.md`.
+
+- **05/12, 03:39–05:30 — Tarea 6: Optuna con ventana larga** (corrió porque ganó 3b; plan `8964a5c`). Búsqueda
+  201901–05 → 201907: 138 hojas, min_data 568, lr 0,0132, 686 árboles, feature_fraction 0,14 (no se parece al de
+  Jaqui). Juez contra el modelo 4m: agosto (6 meses) −8,0 M, septiembre (7 meses) +1,8 M → **media −3,1 M:
+  descartado**. Complemento 2020 (10 meses): −9,9 M en total contra el modelo 4m. → No cambia nada: el modelo 4m
+  sigue. La ventaja de 3b es de ese modelo grande en particular, no de "más meses" en general.
+  Archivos: `auto_research/optuna_largo/decisiones.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

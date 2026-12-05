@@ -11,3 +11,8 @@
 2026-12-05 00:16:15 control del pipeline terminó con código 0
 2026-12-05 00:16:15 cola2 terminada
 2026-12-05 01:26:11 arranca cola3: 3b (reintento)
+2026-12-05 03:39:08 3b terminó con código 0
+2026-12-05 03:39:13 2x2 terminó con código 0
+2026-12-05 03:39:14 condición tarea 6 (con 3b real): ventana6='empate', 3b gana=1
+2026-12-05 05:30:07 tarea 6 terminó con código 0
+2026-12-05 05:30:07 cola3 terminada

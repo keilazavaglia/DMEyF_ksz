@@ -1,0 +1,5 @@
+Clase por presencia = oráculo en los meses comunes
+grandes v10 202001: {'train': '201902-201911', 'filas_train': 1300094, 'variables': 602, 'seg_armado': 22.9, 'seg_entrenamiento': 1931.1, 'seg_prediccion': 48.9}, reparado {201904: 2, 201905: 7, 201910: 14}
+grandes v10 202002: {'train': '201903-201912', 'filas_train': 1314629, 'variables': 602, 'seg_armado': 18.4, 'seg_entrenamiento': 1896.4, 'seg_prediccion': 49.8}, reparado {201904: 2, 201905: 7, 201910: 14, 202002: 6}
+grandes v10 202003: {'train': '201904-202001', 'filas_train': 1331936, 'variables': 602, 'seg_armado': 16.6, 'seg_entrenamiento': 1909.8, 'seg_prediccion': 51.3}, reparado {201904: 2, 201905: 7, 201910: 14, 202002: 6}
+grandes v10 202004: {'train': '201905-202002', 'filas_train': 1352004, 'variables': 602, 'seg_armado': 17.0, 'seg_entrenamiento': 1943.9, 'seg_prediccion': 51.4}, reparado {201904: 2, 201905: 7, 201910: 14, 202002: 6}
