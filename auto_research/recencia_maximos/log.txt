@@ -1,0 +1,225 @@
+Hiperparámetros del modelo 4m: {'num_leaves': 163, 'learning_rate': 0.022734971736982447, 'min_data_in_leaf': 183, 'feature_fraction': 0.4866749523949905, 'bagging_fraction': 0.9073875504575317} árboles 275
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+recencia_maximos julio (201902-201905): 280 s, 622 variables
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+C:\Users\keila\OneDrive\Desktop\py\auto_research\recencia_maximos\correr.py:86: DeprecationWarning: NumPy warning suppression and assertion utilities are deprecated. Use warnings.catch_warnings, warnings.filterwarnings, pytest.warns, or pytest.filterwarnings instead. (Deprecated NumPy 2.4)
+  with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
+recencia_maximos ago_sep (201903-201906): 274 s, 622 variables
+recencia_maximos: empate | Δ meseta media +1.55 M (+0.2, +1.0, +3.4) | Δ 3.900 media +3.30 M | Δ AUC media +0.0008

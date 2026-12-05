@@ -40,7 +40,8 @@ Plantilla de prueba (una variante contra el modelo 4m): `auto_research/rechequeo
 máxima de la curva, % de la máxima, AUC de cada lado y **Δ AUC pareado por semilla (media y desvío)**, precisión y
 recall en la lista de 3.900, BAJA+2 del mes. **DUDOSO** (pedido de KSZ, 04/12): empata o pierde en ganancia pero
 el Δ AUC supera 2 desvíos entre semillas en todos los meses del juez → se analiza con KSZ antes de decidir.
-Últimas pruebas (05/12): Optuna 4 meses → empate (−0,55 M), adoptado por coherencia; re-chequeos con el modelo 4m
+Últimas pruebas (05/12): recencia y máximos (20 columnas) → empate en 2019 (+1,55 M, gana los 3 meses) y
+−3,0 M por mes en 2020: no entra. Optuna 4 meses → empate (−0,55 M), adoptado por coherencia; re-chequeos con el modelo 4m
 (peso 1, ventana 6, lag 3, tendencia, deltas de todas) → todos empate. Antes: tendencia (04/12) descartada (−2,3 M).
 Corte proporcional a las bajas esperadas (04/12) → empate en 2019 (−1,1 M), −20 M en 2020: queda el fijo;
 la suma de probabilidades del mes va al reporte como alarma (saltó ×2,6 en 202006 con variables rotas).

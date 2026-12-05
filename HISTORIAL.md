@@ -391,6 +391,17 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   sigue. La ventaja de 3b es de ese modelo grande en particular, no de "más meses" en general.
   Archivos: `auto_research/optuna_largo/decisiones.md`.
 
+- **05/12, 11:25–12:05 — Prueba 2 de la lista: recencia y máximos** (pedido de KSZ: "hacé la 2"; la 1, cocientes y
+  validación adversarial quedan pendientes). Modelo 4m + 20 columnas calculadas después de R1: meses seguidos
+  en cero (= meses desde el último uso) de 10 cantidades de uso, y valor ÷ máximo de los últimos 6 meses de
+  10 montos y `ctrx_quarter`. Juez de siempre contra el modelo 4m, 10 semillas (plan `e253ecb`; control
+  diferencia 0). **2019: Δ meseta +0,2 / +1,0 / +3,4 → media +1,55 M, gana los 3 meses pero < 1,9 M: empate**
+  (a 3.900: +3,3 M; Δ AUC +0,0008, no DUDOSO). `ctrx_quarter_ratiomax6` fue la variable n.º 1 en ago/sep; las de
+  meses en cero, casi sin uso. **2020 exploratorio** (pedido de KSZ, plan `3327825`; historia completa, para
+  probar la limitación de la historia corta de 2019): a 3.900 −3,3 / +1,1 / −4,4 / −5,5 → **−3,0 M por mes, gana
+  1 de 4: no gana**. → No entra al pipeline; el modelo 4m sigue igual.
+  Archivos: `auto_research/recencia_maximos/decisiones.md`, `exploratorio_2020/recencia_maximos/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

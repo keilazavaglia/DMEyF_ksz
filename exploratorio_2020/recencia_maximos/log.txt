@@ -1,0 +1,15 @@
+Clase por presencia = oráculo en los meses comunes
+202001: 622 variables, 278 s
+202002: 622 variables, 279 s
+202003: 622 variables, 283 s
+202004: 622 variables, 280 s
+        variante    mes  clientes  baja2  ganancia_3900  ganancia_max_grilla  pct_max  envios_max     auc  dif_3900
+       modelo_4m 202001    142929    521      264550000            271342500      2.5        3573 0.94025         0
+recencia_maximos 202001    142929    521      261250000            261910000      2.6        3716 0.94044  -3300000
+       modelo_4m 202002    146184    213       34650000             65010000      0.9        1316 0.95147         0
+recencia_maximos 202002    146184    213       35750000             61380000      1.1        1608 0.95094   1100000
+       modelo_4m 202003    148313    398      164450000            170005000      1.9        2818 0.94395         0
+recencia_maximos 202003    148313    398      160050000            172975000      1.8        2670 0.94479  -4400000
+       modelo_4m 202004    148831    524      187550000            187605000      2.7        4018 0.93173         0
+recencia_maximos 202004    148831    524      182050000            188512500      3.0        4465 0.93189  -5500000
+recencia_maximos 2020: media -3.0 M por mes a 3.900, gana 1 de 4 -> no gana

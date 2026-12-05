@@ -22,6 +22,7 @@ import importlib.util
 import json
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import lightgbm as lgb
@@ -83,8 +84,8 @@ def recencia_maximos(meses_df, mes):
         partes[f'{v}_mesescero'] = cuenta
     for v in VARS_MAX:
         V = matriz(meses_df, mes, v, indice)
-        with np.errstate(invalid='ignore', divide='ignore'), np.testing.suppress_warnings() as sup:
-            sup.filter(RuntimeWarning)                     # fila toda vacía: nanmax avisa y da NaN
+        with np.errstate(invalid='ignore', divide='ignore'), warnings.catch_warnings():
+            warnings.simplefilter('ignore', RuntimeWarning)  # fila toda vacía: nanmax avisa y da NaN
             maximo = np.nanmax(V, axis=1)
             r = np.where(maximo > 0, V[:, -1] / maximo, np.nan)
         partes[f'{v}_ratiomax6'] = r

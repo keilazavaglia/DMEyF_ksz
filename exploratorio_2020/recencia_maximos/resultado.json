@@ -1,0 +1,103 @@
+{
+ "filas": [
+  {
+   "variante": "modelo_4m",
+   "mes": 202001,
+   "clientes": 142929,
+   "baja2": 521,
+   "ganancia_3900": 264550000,
+   "ganancia_max_grilla": 271342500,
+   "pct_max": 2.5,
+   "envios_max": 3573,
+   "auc": 0.94025,
+   "dif_3900": 0
+  },
+  {
+   "variante": "recencia_maximos",
+   "mes": 202001,
+   "clientes": 142929,
+   "baja2": 521,
+   "ganancia_3900": 261250000,
+   "ganancia_max_grilla": 261910000,
+   "pct_max": 2.6,
+   "envios_max": 3716,
+   "auc": 0.94044,
+   "dif_3900": -3300000
+  },
+  {
+   "variante": "modelo_4m",
+   "mes": 202002,
+   "clientes": 146184,
+   "baja2": 213,
+   "ganancia_3900": 34650000,
+   "ganancia_max_grilla": 65010000,
+   "pct_max": 0.9,
+   "envios_max": 1316,
+   "auc": 0.95147,
+   "dif_3900": 0
+  },
+  {
+   "variante": "recencia_maximos",
+   "mes": 202002,
+   "clientes": 146184,
+   "baja2": 213,
+   "ganancia_3900": 35750000,
+   "ganancia_max_grilla": 61380000,
+   "pct_max": 1.1,
+   "envios_max": 1608,
+   "auc": 0.95094,
+   "dif_3900": 1100000
+  },
+  {
+   "variante": "modelo_4m",
+   "mes": 202003,
+   "clientes": 148313,
+   "baja2": 398,
+   "ganancia_3900": 164450000,
+   "ganancia_max_grilla": 170005000,
+   "pct_max": 1.9,
+   "envios_max": 2818,
+   "auc": 0.94395,
+   "dif_3900": 0
+  },
+  {
+   "variante": "recencia_maximos",
+   "mes": 202003,
+   "clientes": 148313,
+   "baja2": 398,
+   "ganancia_3900": 160050000,
+   "ganancia_max_grilla": 172975000,
+   "pct_max": 1.8,
+   "envios_max": 2670,
+   "auc": 0.94479,
+   "dif_3900": -4400000
+  },
+  {
+   "variante": "modelo_4m",
+   "mes": 202004,
+   "clientes": 148831,
+   "baja2": 524,
+   "ganancia_3900": 187550000,
+   "ganancia_max_grilla": 187605000,
+   "pct_max": 2.7,
+   "envios_max": 4018,
+   "auc": 0.93173,
+   "dif_3900": 0
+  },
+  {
+   "variante": "recencia_maximos",
+   "mes": 202004,
+   "clientes": 148831,
+   "baja2": 524,
+   "ganancia_3900": 182050000,
+   "ganancia_max_grilla": 188512500,
+   "pct_max": 3.0,
+   "envios_max": 4465,
+   "auc": 0.93189,
+   "dif_3900": -5500000
+  }
+ ],
+ "media_M": -3.025,
+ "gana_meses": 1,
+ "veredicto": "no gana"
+}
