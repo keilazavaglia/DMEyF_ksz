@@ -127,8 +127,14 @@ STRATS = strategies_info()
 
 
 def catalog(name: str) -> dict:
-    p = (STORE / 'catalogo_prueba' / f'{name}.json') if SETTINGS.quick_test else ROOT / 'strategies' / name / 'params.json'
-    return json.loads(p.read_text()) if p.exists() else {}
+    """Parámetros de la estrategia (S2 lee los de S1). Cambio nuestro: sin catálogo de prueba."""
+    try:
+        from config import Context
+        from strategies import get_strategy
+        return get_strategy(name, Context(settings=SETTINGS, store=None, db=None)).catalog()
+    except Exception:
+        p = ROOT / 'strategies' / name / 'params.json'
+        return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 
 
 # ---------- formato ----------
@@ -993,7 +999,7 @@ def hp_table(c: dict):
     space = c.get('search', {}).get('spec', {}).get('space', {})
     rows = [{'Hiperparámetro': HP_NAMES.get(k, k), 'Valor': num(v, 4) if isinstance(v, float) else str(v),
              'Rango buscado': f'{space[k][0]} – {space[k][1]}' if k in space else ''} for k, v in hp.items()]
-    rows.append({'Hiperparámetro': 'Árboles', 'Valor': num(c.get('num_rounds')), 'Rango buscado': 'early stopping'})
+    rows.append({'Hiperparámetro': 'Árboles', 'Valor': num(c.get('num_rounds')), 'Rango buscado': 'fijo'})
     rows.append({'Hiperparámetro': 'Undersampling (r)', 'Valor': num(c.get('r'), 2), 'Rango buscado': 'fijo'})
     st.dataframe(pd.DataFrame(rows), hide_index=True, **FULL)
 
@@ -1012,9 +1018,10 @@ def section_production(name: str):
     f.update_xaxes(type='category')
     st.plotly_chart(f, **FULL)
     fb = pred[pred.fallback.notna()]
-    bullets([f'Cada mes: los últimos 10 meses con clase (M−11 a M−2). El detalle de cada barra (meses y '
-             f'minutos de entrenamiento) se muestra al posicionar el cursor.'] + ([f'Respaldo usado en: {", ".join(mes(m) for m in fb.month)}.']
-                                                 if len(fb) else []))
+    window = ('Siempre el mismo modelo, entrenado una vez con 2019-06 a 2019-09.' if name == 's2_congelada' else
+              'Cada mes: los últimos 4 meses con clase (M−5 a M−2).')
+    bullets([f'{window} El detalle de cada barra (meses y minutos de entrenamiento) se muestra al posicionar el '
+             f'cursor.'] + ([f'Respaldo usado en: {", ".join(mes(m) for m in fb.month)}.'] if len(fb) else []))
 
 
 def section_importance(name: str):
@@ -1168,32 +1175,25 @@ def tab_model():
     purpose('Para auditar el modelo de cada estrategia: cómo se eligió con datos de 2019 y con qué se entrena cada mes.')
     name = st.radio('Estrategia', list(STRATS), format_func=lambda n: STRATS[n]['title'], horizontal=True,
                     key='model_strategy', label_visibility='collapsed')
+    # Cambio nuestro: los hiperparámetros vienen del auto-research (no hay Optuna en el pipeline), así que esta
+    # pestaña muestra la receta y de dónde salió, en vez de la búsqueda.
     c = catalog(name)
-    state, color, pend = strategy_status(name, c)
-    trials_raw = offline('s1_us10', 'trials')
-    trials = pd.DataFrame(trials_raw) if trials_raw else None
-    chosen = chosen_trial(name, c) if c else None
-    test = (c.get('cut', {}).get('test_profit_mean') if name == 's1_us10' else
-            c.get('test', {}).get('test_profit_mean') if name == 's3_robusta' else None)
+    try:
+        from strategies import all_strategies
+        cls = all_strategies().get(name)
+    except Exception:
+        cls = None
     kpis([
-        ('Estado', state, f'{len(pend)} pendiente(s)' if pend else 'todo calculado', color),
-        ('Modelo', f'intento {chosen}' if chosen is not None else ('el de S1' if name == 's2_estatica' else '—'),
-         f'{num(c.get("num_rounds"))} árboles' if c.get('num_rounds') else 'pendiente de definición', NAVY),
-        ('% a contactar', pct(c.get('share')) if c.get('share') else '—', 'de los clientes, cada mes', SERIES[0]),
-        ('Test 2019-10', mill(test) if test else ('no compite' if name == 's2_estatica' else '—'),
-         'ganancia promedio por semilla', SERIES[0]),
+        ('Árboles', num(c.get('num_rounds')), f'{len(SETTINGS.seeds)} semillas ({SETTINGS.seeds[0]}…{SETTINGS.seeds[-1]})', NAVY),
+        ('Contacta', num(SETTINGS.n_send), 'clientes por mes (corte fijo)', SERIES[0]),
+        ('Peso BAJA+2', num(c.get('weight_baja2'), 1), 'BAJA+1 y CONTINUA pesan 1', SERIES[0]),
+        ('Variables', getattr(cls, 'feature_recipe', '—'), 'receta (features/build.py)', SERIES[0]),
     ])
-    if pend:
-        bullets([f'<b>Pendiente:</b> {p}' for p in pend])
-    if name == 's1_us10':
-        model_s1(c, trials)
-    elif name == 's2_estatica':
-        model_s2(c)
-    elif name == 's3_robusta':
-        model_s3(c, trials)
-    else:
-        sec('Definición')
-        st.json(c, expanded=False)
+    sec('Receta')
+    bullets([getattr(cls, 'description', ''), f'<b>Pregunta que responde:</b> {getattr(cls, "question", "")}',
+             f'<b>Origen de los hiperparámetros:</b> {html.escape(str(c.get("origen", "—")))}'])
+    sec('Hiperparámetros')
+    hp_table(c)
     section_production(name)
     section_importance(name)
 
@@ -1210,15 +1210,17 @@ DAG_STEPS = [
     ('4', 'agregar_a_historia', 'Incorpora el mes a la historia, donde queda disponible para los lags de los meses siguientes.'),
     ('5', 'calcular_clases', 'Con el mes nuevo, M−2 tiene su clase completa (se conoce qué clientes se dieron de baja).'),
     ('6', 'medir_meses_con_clase', 'Ganancia y AUC reales de lo que cada estrategia predijo para M−2.'),
-    ('7', 'variables_del_mes', 'Prepara las variables del mes: arregla las rotas (valor del mes anterior), pasa los pesos '
-     'a ranking del mes y calcula lags y deltas con M−1 y M−2 (≈ 30 s).'),
-    ('8', 'estrategia elegida', 'La elegida (S1 o S3) reentrena con los últimos 10 meses con clase todas las semillas que '
-     'entren en el tiempo, predice el mes y marca enviar = 1 para su porcentaje de clientes.'),
-    ('9', 'escribir_salida', 'Escribe output/churn_<yyyymm>.csv con la lista de la elegida (o de S2 si la elegida falló). '
-     'Aquí termina el tiempo límite de 15 minutos.'),
-    ('10–11', 'las otras estrategias', 'Fuera del tiempo límite: S2 predice con su modelo de 2019 y la otra que reentrena (S3 o '
-     'S1) entrena 3 semillas y predice. Solo para comparar.'),
-    ('12', 'cerrar_mes', 'Registra el archivo como procesado y controla que la salida se haya entregado en 15 minutos.'),
+    ('7', 'variables_del_mes', 'Repara las variables rotas con el valor del mismo cliente en el mes anterior (R1) y arma '
+     'las variables del mes de cada receta (r4m para S1 y S2; sombra para S3) con M−1 y M−2 ya guardados. Quedan '
+     'guardadas: cada mes se calcula una sola vez. En 2019 la corrida termina acá (los meses solo se cargan).'),
+    ('8', 'estrategia elegida', 'S1 reentrena con los últimos 4 meses con clase sus 10 semillas (controla el reloj antes '
+     'de cada una), predice el mes y marca enviar = 1 para los 4.100 clientes con mayor probabilidad.'),
+    ('9', 'escribir_salida', 'Escribe output/churn_<yyyymm>.csv con la lista de S1 (o de S2 si S1 falló) y la relee para '
+                             'controlar el formato (ids enteros, 0/1, todos los clientes del mes).'),
+    ('10–11', 'las otras estrategias', 'S2 predice con su modelo congelado (segundos) y S3, la sombra, reentrena y predice. '
+     'Solo para comparar.'),
+    ('12', 'cerrar_mes', 'Registra el archivo como procesado y controla que el mes completo (salida + reporte) haya '
+     'terminado en 15 minutos.'),
 ]
 
 DAG_DOT = r'''digraph {
@@ -1230,9 +1232,9 @@ DAG_DOT = r'''digraph {
       s1 [label="1. leer_archivo"]; s2 [label="2. chequear\ncolumnas"]; s3 [label="3. chequear\ncontenido"];
       s4 [label="4. agregar_a\nhistoria"]; s5 [label="5. calcular\nclases"]; s6 [label="6. medir M−2\n(ganancia real)"]; } }
   subgraph cluster_b { label="B. Predicción (dentro del límite de 15 min)"; labeljust=l; labelloc=b; fontname="Arial"; fontsize=13; fontcolor="#6b7587"; color="#e1e4e9"; style=rounded;
-    { rank=same; s7 [label="7. variables_del_mes"]; s8 [label="8. estrategia elegida\n(S1 o S3)", fillcolor="#e6effa"];
-      s9 [label="9. escribir_salida\n(fin del tiempo límite)", fillcolor="#fbf1dc"]; } }
-  subgraph cluster_c { label="C. Comparación y cierre (fuera del límite)"; labeljust=l; labelloc=b; fontname="Arial"; fontsize=13; fontcolor="#6b7587"; color="#e1e4e9"; style=rounded;
+    { rank=same; s7 [label="7. variables_del_mes\n(R1 + recetas)"]; s8 [label="8. estrategia elegida\n(S1)", fillcolor="#e6effa"];
+      s9 [label="9. escribir_salida", fillcolor="#fbf1dc"]; } }
+  subgraph cluster_c { label="C. Comparación y cierre (dentro del límite de 15 min)"; labeljust=l; labelloc=b; fontname="Arial"; fontsize=13; fontcolor="#6b7587"; color="#e1e4e9"; style=rounded;
     { rank=same; s10 [label="10–11. las otras estrategias\n(para comparar)"]; s12 [label="12. cerrar_mes"]; } }
   f -> s1 -> s2 -> s3 -> s4 -> s5 -> s6;
   s5 -> s7; s7 -> s8 -> s9 -> s10 -> s12;
@@ -1253,27 +1255,36 @@ def tab_method():
              'Por eso la ganancia real de cada predicción se mide dos meses después.'])
     chart_month_usage()
     sec('Las tres estrategias')
-    rows = [('S1', '1 mes (2019-09)', '2019-09', 'cada mes', 'compite por ser la elegida'),
-            ('S3', '4 meses (2019-06 a 2019-09)', 'promedio de los 4 meses', 'cada mes', 'compite por ser la elegida'),
-            ('S2', 'copia el de S1', 'copia el de S1', 'nunca (modelo de 2019)', 'respaldo y referencia')]
-    st.markdown('<table class="tbl"><thead><tr><th>Estrategia</th><th>Elige el modelo mirando</th>'
-                '<th>Elige el % a contactar con</th><th>Se reentrena</th><th>Rol</th></tr></thead><tbody>'
-                + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>'
-                          for a, b, c, d, e in rows) + '</tbody></table>', unsafe_allow_html=True)
-    bullets(['La que gana el test de 2019-10 (S1 o S3) es la elegida: escribe la salida.',
-             'S2 responde con datos si reentrenar conviene, y escribe la salida si la elegida falla.'])
+    rows = [('S1 principal', 'modelo 4m + R1 (auto-research, juez jul–sep 2019)', 'cada mes, 4 meses (M−5 a M−2)',
+             'escribe la salida'),
+            ('S2 congelada', 'la de S1', 'nunca (2019-06 a 2019-09)', 'respaldo de S1; responde "¿sirve reentrenar?"'),
+            ('S3 sombra', 'baseline + R1 + montos ÷ mediana del mes', 'cada mes, 4 meses (M−5 a M−2)',
+             'comparación: receta distinta')]
+    st.markdown('<table class="tbl"><thead><tr><th>Estrategia</th><th>Receta</th>'
+                '<th>Se reentrena</th><th>Rol</th></tr></thead><tbody>'
+                + ''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>'
+                          for a, b, c, d in rows) + '</tbody></table>', unsafe_allow_html=True)
+    bullets([f'Las tres contactan a los {num(SETTINGS.n_send)} clientes con mayor probabilidad (corte fijo, igual para '
+             f'todas, así se comparan en igualdad de condiciones).',
+             'El detalle de las decisiones está en DISENO_PIPELINE.md.'])
     sec('Qué decide cada chequeo')
     checks = [('Nombre inválido, archivo ya procesado, faltan meses anteriores o hay meses posteriores', 'stop',
                'El mes no se procesa.'),
               ('El archivo trae otros meses', 'aviso', 'Se usan solo las filas del mes del nombre.'),
-              ('Clientes repetidos', 'aviso', 'Se queda la primera fila.'),
+              ('numero_de_cliente vacío, no numérico o con decimales', 'stop', 'El mes no se procesa.'),
+              ('numero_de_cliente en notación científica', 'aviso', 'Se lee como entero; aviso si no estaba el mes '
+                                                                    'anterior (puede haber perdido dígitos).'),
+              ('Clientes repetidos', 'grave', 'Se queda la primera fila.'),
               ('Falta una columna', 'aviso', 'Se crea vacía. Critical si es de las 20 más importantes.'),
               ('Sobra una columna', 'aviso', 'Se ignora.'),
-              ('Variable rota', 'aviso', 'Cada cliente recibe su valor del mes anterior. Critical si es de las 20 más '
-                                         'importantes.'),
+              ('Variable rota (casi sin clientes con valor contra su nivel normal)', 'aviso',
+               'Cada cliente recibe su valor del mes anterior (R1). Critical si es de las 20 más importantes.'),
               ('Faltantes inesperados', 'aviso', 'El proceso continúa; el modelo trata los valores vacíos.'),
-              ('Cambio fuerte de distribución', 'aviso', 'El proceso continúa; las variables en pesos se transforman en percentiles.'),
-              (f'Salida después de {SETTINGS.time_limit_minutes:g} minutos', 'grave', 'Se registra la alerta.')]
+              ('Cambio fuerte de distribución (PSI)', 'aviso', 'El proceso continúa; en los montos es esperable por la '
+                                                               'inflación (la sombra los divide por la mediana del mes).'),
+              ('N óptimo fuera de la mitad / el doble del corte dos meses seguidos', 'aviso',
+               'El corte NO cambia solo: es una señal para revisarlo.'),
+              (f'Mes completo después de {SETTINGS.time_limit_minutes:g} minutos', 'grave', 'Se registra la alerta.')]
     st.markdown('<table class="tbl"><thead><tr><th>Condición</th><th>Resultado</th><th>Acción</th></tr></thead>'
                 '<tbody>' + ''.join(f'<tr><td>{a}</td><td style="white-space:nowrap;color:{RESULT[b][0]};font-weight:700">'
                                     f'{RESULT[b][1]}</td><td>{c}</td></tr>' for a, b, c in checks)
@@ -1286,13 +1297,11 @@ def chart_month_usage():
     idx = {m: i for i, m in enumerate(months)}
     C_OFF, C_TEST, C_PROD = SERIES[0], SERIES[1], SERIES[2]
     rows = [  # (fila, desde, hasta, color, grupo)
-        ('Optuna entrena', 201901, 201908, C_OFF, 'Definir (solo 2019)'),
-        ('Optuna valida · S1 elige modelo y %', 201909, 201909, C_OFF, 'Definir (solo 2019)'),
-        ('S3: rolling, elige modelo y %', 201906, 201909, C_OFF, 'Definir (solo 2019)'),
-        ('S2 entrena (una vez)', 201901, 201910, C_OFF, 'Definir (solo 2019)'),
-        ('Test S1 contra S3 → elegida', 201910, 201910, C_TEST, 'Probar'),
-        ('Meses de prueba 2019', 201911, 201912, C_TEST, 'Probar'),
-        ('2020-06: entrenamiento', 201907, 202004, C_PROD, 'Producción (ejemplo: 2020-06)'),
+        ('Auto-research: juez de cambios (jul, ago, sep)', 201907, 201909, C_OFF, 'Definir (solo 2019)'),
+        ('Octubre 2019: reservado, no se usa para decidir', 201910, 201910, C_TEST, 'Probar'),
+        ('S2 entrena (una vez)', 201906, 201909, C_OFF, 'Definir (solo 2019)'),
+        ('Backtest 2019 (S1, S2, S3)', 201911, 201912, C_TEST, 'Probar'),
+        ('2020-06: entrenamiento (S1, S3)', 202001, 202004, C_PROD, 'Producción (ejemplo: 2020-06)'),
         ('2020-06: predicción', 202006, 202006, C_PROD, 'Producción (ejemplo: 2020-06)'),
         ('2020-06: medición de la ganancia real de M−2', 202004, 202004, C_PROD, 'Producción (ejemplo: 2020-06)'),
     ]

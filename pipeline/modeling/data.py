@@ -28,6 +28,10 @@ class MonthsData:
     def baja2(self) -> np.ndarray:
         return (self.clase == 'BAJA+2').astype(np.int8)
 
+    def weights(self, weight_baja2: float) -> np.ndarray:
+        """Peso de cada fila al entrenar: weight_baja2 para BAJA+2, 1 para el resto (cambio nuestro: it. 69)."""
+        return np.where(self.clase == 'BAJA+2', weight_baja2, 1.0).astype(np.float32)
+
 
 def feature_names(store, recipe: str, month: int) -> list[str]:
     return [n for n in pq.read_schema(final_path(store, recipe, month)).names if n not in KEYS]

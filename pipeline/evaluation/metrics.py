@@ -36,9 +36,16 @@ def profit_at_shares(baja2, scores, ids, hit, cost, grid=SHARE_GRID) -> np.ndarr
     return curve[[n_for_share(s, len(curve)) - 1 for s in grid]]
 
 
-def send_flags(scores, ids, share: float) -> np.ndarray:
-    """enviar = 1 para el porcentaje `share` de clientes con score más alto."""
+def send_flags(scores, ids, n_send: int) -> np.ndarray:
+    """enviar = 1 para los n_send clientes con score más alto (cambio nuestro: N fijo, decisión de KSZ 06/12)."""
     o = order(scores, ids)
     flags = np.zeros(len(o), dtype=np.int8)
-    flags[o[:n_for_share(share, len(o))]] = 1
+    flags[o[:min(int(n_send), len(o))]] = 1
     return flags
+
+
+def best_n(baja2, scores, ids, hit, cost) -> tuple[int, float]:
+    """N óptimo de la curva (cuántos contactar para ganar lo máximo) y esa ganancia máxima."""
+    curve = profit_curve(baja2, scores, ids, hit, cost)
+    k = int(np.argmax(curve))
+    return k + 1, float(curve[k])

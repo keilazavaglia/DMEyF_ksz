@@ -1,0 +1,14 @@
+{
+  "strategy": "s3_sombra",
+  "origen": "auto_research/hiperparametros_base.json (baseline, iteración 0; 505 árboles = num_arboles).",
+  "hyperparameters": {
+    "num_leaves": 24,
+    "learning_rate": 0.013963343978690333,
+    "min_data_in_leaf": 45,
+    "feature_fraction": 0.6338386096546768,
+    "bagging_fraction": 0.7680963445427932
+  },
+  "num_rounds": 505,
+  "weight_baja2": 1.0,
+  "r": 0.1
+}

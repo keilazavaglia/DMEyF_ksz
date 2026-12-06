@@ -1,0 +1,14 @@
+{
+  "strategy": "s1_principal",
+  "origen": "auto_research/optuna_4meses/hiperparametros.json (intento 43, Optuna por ganancia con ventana de 4 meses sobre 73 + R1). Decisión de KSZ del 05/12/2026.",
+  "hyperparameters": {
+    "num_leaves": 163,
+    "learning_rate": 0.022734971736982447,
+    "min_data_in_leaf": 183,
+    "feature_fraction": 0.4866749523949905,
+    "bagging_fraction": 0.9073875504575317
+  },
+  "num_rounds": 275,
+  "weight_baja2": 2.0,
+  "r": 0.1
+}

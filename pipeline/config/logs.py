@@ -1,6 +1,5 @@
 """Registro de mensajes (consola + archivo) y medición de tiempo y memoria."""
 import logging
-import resource
 import sys
 import time
 from contextlib import contextmanager
@@ -11,17 +10,25 @@ log = logging.getLogger('pipeline_c2')
 
 def setup_logging(log_dir: Path):
     log_dir.mkdir(parents=True, exist_ok=True)
+    # La consola de Windows no siempre usa UTF-8: sin esto, un "→" o un "≈" en un mensaje da error.
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     log.setLevel(logging.INFO)
     log.handlers.clear()
     fmt = logging.Formatter('%(asctime)s %(levelname)s %(message)s', '%Y-%m-%d %H:%M:%S')
-    for handler in (logging.StreamHandler(sys.stdout), logging.FileHandler(log_dir / 'pipeline.log')):
+    for handler in (logging.StreamHandler(sys.stdout), logging.FileHandler(log_dir / 'pipeline.log', encoding='utf-8')):
         handler.setFormatter(fmt)
         log.addHandler(handler)
     return log
 
 
 def peak_memory_gb() -> float:
-    """Memoria máxima usada por este proceso hasta ahora (DuckDB corre dentro del proceso)."""
+    """Memoria máxima usada por este proceso hasta ahora (DuckDB corre dentro del proceso).
+    En Windows no existe el módulo `resource` (cambio nuestro): se usa psutil."""
+    if sys.platform == 'win32':
+        import psutil
+        return psutil.Process().memory_info().peak_wset / 1024**3
+    import resource
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return peak / 1024**3 if sys.platform == 'darwin' else peak / 1024**2   # macOS: bytes; Linux: KB
 

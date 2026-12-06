@@ -48,9 +48,11 @@ def measure(ctx) -> Outcome:
         n_sent = int(sent.sum())
         grid = profit_at_shares(baja2, scores, ids, s.profit_hit, s.profit_cost)
         k = int(np.argmax(grid))
+        kb = int(np.argmax(curve))
         row = {'strategy': strategy, 'month': m, 'backtest': backtest, 'auc': auc(baja2, scores),
                'profit': float(curve[n_sent - 1]), 'n_sent': n_sent, 'baja2_sent': int(baja2[sent == 1].sum()),
                'baja2_total': int(baja2.sum()), 'profit_peak': float(grid[k]), 'share_peak': float(SHARE_GRID[k]),
+               'n_best': kb + 1, 'profit_best': float(curve[kb]),
                'measured_in_run': ctx.run_id, 'created_at': now()}
         db.replace_rows('real_metrics', {'strategy': strategy, 'month': m}, [row])
         db.replace_rows('profit_curves', {'strategy': strategy, 'month': m},
@@ -59,18 +61,34 @@ def measure(ctx) -> Outcome:
         msgs.append(f'{strategy} {m}: {row["profit"] / 1e6:,.1f} M, AUC {row["auc"]:.4f}')
         log.info(f'Ganancia real {strategy} {m}: {row["profit"] / 1e6:,.1f} M ({row["baja2_sent"]} BAJA+2 de '
                  f'{n_sent:,} contactos); máximo posible {row["profit_peak"] / 1e6:,.1f} M al {row["share_peak"]:.1%}')
+    _cut_alarm(ctx)
     return Outcome('Medido: ' + '; '.join(msgs) + '.')
 
 
+# Alarma de corte (cambio nuestro, 06/12): si el N óptimo de la elegida queda fuera de [N/2, 2N] dos meses medidos
+# seguidos, se avisa. NO cambia el corte solo: en 2020 (exploratorio) mover el corte según óptimos pasados perdió
+# contra el fijo. Es una señal para decidir a mano.
+def _cut_alarm(ctx):
+    s = ctx.settings
+    rows = ctx.db.query('SELECT month, n_best FROM real_metrics WHERE strategy=? ORDER BY month DESC LIMIT 2',
+                        (s.champion,))
+    low, high = s.n_send / 2, s.n_send * 2
+    if len(rows) == 2 and all(n is not None and not (low <= n <= high) for _, n in rows):
+        ctx.alert('aviso', 'corte', f'El N óptimo de {s.champion} quedó fuera de {low:,.0f}–{high:,.0f} dos meses '
+                  f'seguidos ({rows[1][0]}: {rows[1][1]:,}; {rows[0][0]}: {rows[0][1]:,}). El corte sigue en '
+                  f'{s.n_send:,}: revisar si hay que cambiarlo.')
+
+
 def close_month(ctx) -> Outcome:
-    """El límite de 15 min se mide hasta que se escribió la salida (las demás estrategias corren después)."""
+    """Registra el archivo como procesado y controla el tiempo. Cambio nuestro: la consigna cuenta los 15 min hasta
+    la salida Y el reporte actualizado, así que se controla la corrida completa (con S2 y S3), no solo la salida."""
     s, m = ctx.settings, ctx.month
     total = time.time() - ctx.state['started']
-    delivered = ctx.state.get('delivered_seconds', total)
+    delivered = ctx.state.get('delivered_seconds')
     limit = s.time_limit_minutes * 60
     ctx.db.register_file(ctx.state['sha256'], Path(ctx.args['input_file']).name, m, ctx.run_id)
-    if delivered > limit:
-        ctx.alert('grave', 'tiempo', f'La salida se entregó a los {delivered / 60:,.1f} min: supera el límite de '
-                  f'{s.time_limit_minutes:g} min')
-    return Outcome(f'Mes {m}: salida entregada a los {delivered / 60:,.1f} min (límite {s.time_limit_minutes:g} min); '
-                   f'corrida completa, con las demás estrategias, {total / 60:,.1f} min.')
+    if total > limit:
+        ctx.alert('grave', 'tiempo', f'El mes terminó (salida + reporte) a los {total / 60:,.1f} min: supera el '
+                  f'límite de {s.time_limit_minutes:g} min')
+    return Outcome(f'Mes {m}: ' + (f'salida a los {delivered / 60:,.1f} min; ' if delivered else 'sin salida (mes de '
+                   f'historia); ') + f'corrida completa {total / 60:,.1f} min (límite {s.time_limit_minutes:g} min).')

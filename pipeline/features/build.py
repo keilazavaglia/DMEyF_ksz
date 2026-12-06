@@ -1,128 +1,195 @@
-"""Ingeniería de variables, mes a mes. Cada mes se calcula una sola vez y queda guardado en tres capas:
+"""Ingeniería de variables, mes a mes. Cada mes se calcula UNA sola vez, cuando entra, y queda guardado:
 
-  store/features/<receta>/arreglado/<m>.parquet   paso 1: variables rotas reemplazadas por el valor del mes anterior
-  store/features/<receta>/preparado/<m>.parquet   paso 2: variables en pesos convertidas en percentil dentro del mes
-  store/features/<receta>/final/<m>.parquet       paso 3: + lag1, lag2, delta1, delta2 de cada variable
+  store/features/reparado/<m>.parquet    capa 1: el mes con las variables rotas reparadas (R1). La comparten
+                                         todas las recetas.
+  store/features/<receta>/<m>.parquet    capa 2: las variables finales de la receta (lo que lee LightGBM)
 
-El mismo código arma los meses de entrenamiento (offline) y el mes nuevo (producción): no hay dos
-implementaciones que puedan diferir. Para el mes m solo hacen falta las capas ya guardadas de m-1 y m-2.
+Para el mes m solo hacen falta las capas reparadas de m-1 y m-2, que ya están guardadas desde que entraron.
+El MISMO código arma los meses de entrenamiento y el mes nuevo: no hay dos implementaciones que puedan diferir.
 
-Detalle de cada paso (README, "Estrategia S1, paso a paso"):
-  1. Variable rota en m (un solo valor para todos, cuando en 2019 normalmente tiene varios): cada cliente
-     recibe su valor *arreglado* de m-1. Si no estaba en m-1, queda vacía.
-  2. Variable en pesos (empieza con m, Master_m o Visa_m): positivos -> percentil entre los positivos del mes
-     (0 a 1]; negativos -> menos el percentil entre los negativos (por tamaño); cero queda cero; vacío, vacío.
-  3. lag k = valor preparado del cliente exactamente k meses antes (vacío si no estaba);
-     delta k = valor de hoy - lag k.
+Recetas (las funciones son copia fiel del auto-research; tests/comparar_investigacion.py lo controla):
+  r4m     S1 y S2 (modelo 4m): las 152 originales + lag 1 y 2 de todas + delta 1 y 2 RELATIVOS solo de los 73
+          montos: (actual - anterior) / |anterior|, vacío si el anterior es 0 o falta. 602 variables.
+          Origen: armar_variables de auto_research/iteraciones/073/script.py.
+  sombra  S3: cada monto dividido por la mediana de esa variable en su propio mes (si la mediana es 0, la mediana
+          de |x| de los distintos de 0; si no hay, 1), y después las 152 + lag 1 y 2 + delta 1 y 2 ABSOLUTOS de
+          todas. 760 variables. Origen: transformar_montos de auto_research/inflacion/a_mediana/script.py y
+          armar_variables de auto_research/baseline_ksz.py.
+
+R1 (decisión de KSZ del 03/12/2026): cada variable rota del mes toma el valor del mismo cliente en el mes
+anterior, ya reparado (encadena hasta 4 meses seguidos; después queda vacía). Cliente sin mes anterior: vacío.
+Va antes de lags, deltas y de dividir por la mediana, así los meses siguientes leen el valor reparado en sus lags.
+Qué variables están rotas lo decide quality/ (perfil del mes, tabla column_profile).
+
+Reemplaza el build.py de Jaqui (DuckDB, montos a percentil). Se usa pandas para poder copiar tal cual las
+funciones ya verificadas del auto-research.
 """
 import json
 
+import numpy as np
+import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
+
 from config import StopRun, add_months, log
-from quality import is_money
 from storage import commit, tmp_path, write_text_atomic
 
 KEYS = ('numero_de_cliente', 'foto_mes')
 LAGS = (1, 2)
+DELTAS = (1, 2)
+MAX_CHAINED = 4          # R1: meses seguidos que una variable rota puede copiar del anterior
+RECIPES = ('r4m', 'sombra')
 
 
-def _layer(store, recipe: str, layer: str, m: int):
-    return store.root / 'features' / recipe / layer / f'{m}.parquet'
+# ------------------------------------------------------------------------------------------------
+# Las dos recetas (copia del auto-research; solo cambia que los montos salen de la lista fija)
+# ------------------------------------------------------------------------------------------------
+def _previous(months_df, m, k, columns, index):
+    prev = add_months(m, -k)
+    if prev in months_df:
+        return months_df[prev][columns].astype('float32').reindex(index)
+    return pd.DataFrame(np.nan, index=index, columns=columns, dtype='float32')
 
 
+def variables_r4m(months_df: dict, m: int, money: list) -> pd.DataFrame:
+    """Receta del modelo 4m (= 73): originales + lags + deltas relativos de los montos."""
+    base = months_df[m]
+    columns = [c for c in base.columns if c not in KEYS]
+    current = base[columns].astype('float32')
+    money = [c for c in columns if c in set(money)]
+    parts = [current]
+    for k in sorted(set(LAGS) | set(DELTAS)):
+        previous = _previous(months_df, m, k, columns, current.index)
+        if k in LAGS:
+            parts.append(previous.add_suffix(f'_lag{k}'))
+        if k in DELTAS:
+            delta = current - previous
+            base_prev = previous[money].abs()
+            delta[money] = (delta[money] / base_prev.where(base_prev > 0)).astype('float32')
+            parts.append(delta[money].add_suffix(f'_delta{k}'))
+    return pd.concat(parts, axis=1)
+
+
+def divide_by_median(df: pd.DataFrame, money: list) -> pd.DataFrame:
+    """Sombra: cada monto / mediana de la variable en el mes (solo datos del propio mes, sin clase)."""
+    df = df.copy()
+    for c in money:
+        if c not in df.columns:
+            continue
+        x = df[c].astype('float64')
+        med = x.median()
+        if not med or np.isnan(med):
+            med = x.abs().where(x != 0).median()
+        if not med or np.isnan(med):
+            med = 1.0
+        df[c] = (x / abs(med)).astype('float32')
+    return df
+
+
+def variables_sombra(months_df: dict, m: int, money: list) -> pd.DataFrame:
+    """Receta de la sombra (baseline, iteración 0): originales + lags + deltas absolutos, sobre montos ÷ mediana."""
+    months_df = {k: divide_by_median(v, money) for k, v in months_df.items()}
+    base = months_df[m]
+    columns = [c for c in base.columns if c not in KEYS]
+    current = base[columns].astype('float32')
+    parts = [current]
+    for k in sorted(set(LAGS) | set(DELTAS)):
+        previous = _previous(months_df, m, k, columns, current.index)
+        if k in LAGS:
+            parts.append(previous.add_suffix(f'_lag{k}'))
+        if k in DELTAS:
+            parts.append((current - previous).add_suffix(f'_delta{k}'))
+    return pd.concat(parts, axis=1)
+
+
+BUILDERS = {'r4m': variables_r4m, 'sombra': variables_sombra}
+
+
+# ------------------------------------------------------------------------------------------------
+# Capas guardadas
+# ------------------------------------------------------------------------------------------------
 def final_path(store, recipe: str, m: int):
-    return _layer(store, recipe, 'final', m)
+    return store.features_path(recipe, m)
 
 
 def _check_spec(store, recipe: str, spec: dict):
     """Si la receta cambia, los archivos viejos no sirven: hay que avisar en vez de mezclarlos."""
     path = store.root / 'features' / recipe / 'receta.json'
     if path.exists():
-        if json.loads(path.read_text()) != spec:
+        if json.loads(path.read_text(encoding='utf-8')) != spec:
             raise StopRun(f'La receta de variables "{recipe}" cambió respecto de lo guardado. '
                           f'Usar otro nombre de receta o borrar store/features/{recipe}/.')
     else:
         write_text_atomic(path, json.dumps(spec, indent=2))
 
 
-def _copy(con, sql: str, path):
+def _write(df: pd.DataFrame, path):
     tmp = tmp_path(path)
     tmp.parent.mkdir(parents=True, exist_ok=True)
-    con.execute(f"COPY ({sql}) TO '{tmp.as_posix()}' (FORMAT PARQUET, COMPRESSION ZSTD)")
+    pq.write_table(pa.Table.from_pandas(df, preserve_index=False), tmp, compression='zstd')
     commit(tmp, path)
 
 
-def _q(path) -> str:
-    return f"read_parquet('{path.as_posix()}')"
+def _read_indexed(path) -> pd.DataFrame:
+    return pd.read_parquet(path).set_index('numero_de_cliente')
 
 
-def build_month(ctx, recipe: str, m: int, rank_money: bool = True) -> bool:
-    """Asegura las tres capas del mes m (y de los meses anteriores que falten). Devuelve True si calculó algo."""
+def broken_of(db, m: int) -> list[str]:
+    return [r[0] for r in db.query('SELECT variable FROM column_profile WHERE month=? AND broken=1', (m,))]
+
+
+def build_repaired(ctx, m: int) -> list[str]:
+    """Capa 1 del mes m (y de los anteriores que falten). Devuelve las variables reparadas en m."""
     store, db = ctx.store, ctx.db
-    names = [c['name'] for c in store.read_schema()['columns'] if c['name'] not in KEYS]
-    _check_spec(store, recipe, {'version': 1, 'variables': names, 'rank_money': rank_money, 'lags': list(LAGS),
-                                'broken_rule': 'valor arreglado del mes anterior'})
+    path = store.repaired_path(m)
+    if path.exists():
+        return broken_of(db, m)
+    if not db.query('SELECT 1 FROM column_profile WHERE month=? LIMIT 1', (m,)):
+        raise StopRun(f'El mes {m} no tiene perfil de calidad: no se sabe qué variables están rotas')
+    prev = add_months(m, -1)
+    if store.has_month(prev) and not store.repaired_path(prev).exists():
+        build_repaired(ctx, prev)                  # el arreglo encadena meses: primero el anterior
+    raw = pd.read_parquet(store.raw_path(m))
+    broken = broken_of(db, m)
+    if broken:
+        raw = raw.set_index('numero_de_cliente')
+        prev_df = _read_indexed(store.repaired_path(prev)) if store.repaired_path(prev).exists() else None
+        for v in broken:
+            # cuántos meses seguidos lleva rota (contando este)
+            run, mm = 1, prev
+            while v in broken_of(db, mm) and run <= MAX_CHAINED:
+                run, mm = run + 1, add_months(mm, -1)
+            if prev_df is None or run > MAX_CHAINED:
+                raw[v] = np.nan
+            else:
+                raw[v] = prev_df[v].reindex(raw.index).astype('float64')
+        raw = raw.reset_index()
+        log.info(f'{m}: {len(broken)} variables rotas reparadas con el valor del mes anterior (R1)')
+    _write(raw.sort_values('numero_de_cliente'), path)
+    return broken
+
+
+def build_month(ctx, recipe: str, m: int) -> bool:
+    """Asegura las variables finales de la receta para el mes m. Devuelve True si las calculó."""
+    store = ctx.store
+    if recipe not in BUILDERS:
+        raise StopRun(f'Receta de variables desconocida: {recipe}')
+    money = store.read_schema()['money']
+    _check_spec(store, recipe, {'version': 1, 'recipe': recipe, 'lags': list(LAGS), 'deltas': list(DELTAS),
+                                'money': money, 'broken_rule': 'R1: valor reparado del mes anterior, hasta 4 meses'})
     if final_path(store, recipe, m).exists():
         return False
     if not store.has_month(m):
         raise StopRun(f'Falta el mes {m} en la historia para calcular variables')
-
-    con = ctx.duckdb()
-    # Capas 1 y 2 de m-2, m-1 y m (las de meses anteriores ya existen o se calculan acá, en orden).
+    months_df = {}
     for k in (2, 1, 0):
         mm = add_months(m, -k)
         if store.has_month(mm):
-            _build_prepared(con, store, db, recipe, mm, names, rank_money)
-
-    # Capa 3: lags y deltas sobre la capa preparada.
-    cur = _q(_layer(store, recipe, 'preparado', m))
-    joins, select = [], ['c.numero_de_cliente', 'c.foto_mes']
-    for k in LAGS:
-        p = _layer(store, recipe, 'preparado', add_months(m, -k))
-        src = _q(p) if p.exists() else f'(SELECT * FROM {cur} WHERE false)'
-        joins.append(f'LEFT JOIN {src} l{k} ON l{k}.numero_de_cliente = c.numero_de_cliente')
-    for v in names:
-        q = f'"{v}"'
-        select.append(f'CAST(c.{q} AS FLOAT) AS {q}')
-        for k in LAGS:
-            select.append(f'CAST(l{k}.{q} AS FLOAT) AS "{v}_lag{k}"')
-        for k in LAGS:
-            select.append(f'CAST(c.{q} - l{k}.{q} AS FLOAT) AS "{v}_delta{k}"')
-    _copy(con, f'SELECT {", ".join(select)} FROM {cur} c {" ".join(joins)} ORDER BY c.numero_de_cliente',
-          final_path(store, recipe, m))
-    con.close()
+            build_repaired(ctx, mm)
+            months_df[mm] = _read_indexed(store.repaired_path(mm))
+    X = BUILDERS[recipe](months_df, m, money)
+    X = X.sort_index()
+    X.insert(0, 'foto_mes', np.int32(m))
+    X = X.reset_index()
+    _write(X, final_path(store, recipe, m))
     return True
-
-
-def _build_prepared(con, store, db, recipe, m, names, rank_money):
-    fixed_path = _layer(store, recipe, 'arreglado', m)
-    prepared_path = _layer(store, recipe, 'preparado', m)
-    if not fixed_path.exists():
-        broken = {r[0] for r in db.query('SELECT variable FROM column_profile WHERE month=? AND broken=1', (m,))}
-        if not db.query('SELECT 1 FROM column_profile WHERE month=? LIMIT 1', (m,)):
-            raise StopRun(f'El mes {m} no tiene perfil de calidad: no se sabe qué variables están rotas')
-        prev = _layer(store, recipe, 'arreglado', add_months(m, -1))
-        if not prev.exists() and store.has_month(add_months(m, -1)):
-            # el arreglo encadena meses: primero el mes anterior
-            _build_prepared(con, store, db, recipe, add_months(m, -1), names, rank_money)
-        raw = _q(store.raw_path(m))
-        if broken and prev.exists():
-            cols = ', '.join(f'p."{v}" AS "{v}"' if v in broken else f'c."{v}"' for v in names)
-            sql = (f'SELECT c.numero_de_cliente, c.foto_mes, {cols} FROM {raw} c '
-                   f'LEFT JOIN {_q(prev)} p ON p.numero_de_cliente = c.numero_de_cliente ORDER BY c.numero_de_cliente')
-        else:
-            sql = f'SELECT * FROM {raw} ORDER BY numero_de_cliente'
-        _copy(con, sql, fixed_path)
-        if broken:
-            log.info(f'{m}: {len(broken)} variables rotas reemplazadas por el valor del mes anterior')
-    if not prepared_path.exists():
-        cols = []
-        for v in names:
-            q = f'"{v}"'
-            if rank_money and is_money(v):
-                cols.append(f'CASE WHEN {q} > 0 THEN cume_dist() OVER (PARTITION BY {q} > 0 ORDER BY {q}) '
-                            f'WHEN {q} < 0 THEN -cume_dist() OVER (PARTITION BY {q} < 0 ORDER BY {q} DESC) '
-                            f'ELSE {q} END AS {q}')
-            else:
-                cols.append(q)
-        _copy(con, f'SELECT numero_de_cliente, foto_mes, {", ".join(cols)} FROM {_q(fixed_path)} '
-                   f'ORDER BY numero_de_cliente', prepared_path)

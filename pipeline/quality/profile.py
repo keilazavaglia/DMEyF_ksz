@@ -1,8 +1,7 @@
 """Perfil de las variables de un mes y PSI contra los meses de referencia.
 
 - Perfil: para cada variable, cuántos valores distintos tiene en el mes y qué parte está vacía.
-- Variable rota en un mes: tiene un solo valor para todos los clientes (todo cero, todo igual o todo vacío)
-  y en la historia 2019 normalmente tiene más de uno (en al menos la mitad de los meses).
+- Variable rota en un mes: nuestro detector de perfil (ver detect_broken, más abajo).
 - PSI (Population Stability Index): compara la distribución de la variable en el mes contra la de los meses
   de referencia (201901–201910, los meses con los que se definieron las estrategias), en 10 tramos por
   cuantiles + un tramo para los vacíos. Los tramos se calculan una sola vez y se guardan. Cuanto más alto,
@@ -25,27 +24,53 @@ def variables(schema: dict) -> list[str]:
     return [c['name'] for c in schema['columns'] if c['name'] not in KEY_COLS]
 
 
-def profile(con, relation: str, names: list[str]) -> dict:
-    """{variable: (n_distinct, missing_share)} de una tabla o parquet de DuckDB (un solo mes)."""
+def profile(con, relation: str, names: list[str]) -> tuple[dict, int]:
+    """({variable: (n_distinct, missing_share, nonzero_share)}, filas) de una tabla o parquet de DuckDB (un mes).
+    nonzero_share = parte de los clientes con valor distinto de 0 y no vacío (lo usa el detector de rotas)."""
     parts = []
     for c in names:
-        parts += [f'count(DISTINCT "{c}")', f'count(*) FILTER (WHERE "{c}" IS NULL)']
+        parts += [f'count(DISTINCT "{c}")', f'count(*) FILTER (WHERE "{c}" IS NULL)',
+                  f'count(*) FILTER (WHERE coalesce("{c}", 0) <> 0)']
     row = con.execute(f'SELECT count(*), {", ".join(parts)} FROM {relation}').fetchone()
     n = row[0]
-    return {c: (row[1 + 2 * i], row[2 + 2 * i] / n if n else 0.0) for i, c in enumerate(names)}
+    return ({c: (row[1 + 3 * i], row[2 + 3 * i] / n if n else 0.0, row[3 + 3 * i] / n if n else 0.0)
+             for i, c in enumerate(names)}, n)
 
 
-def broken_reference(history_profiles: dict) -> dict:
-    """Qué parte de los meses de la historia tiene más de un valor, por variable."""
-    out = {}
-    months = list(history_profiles)
-    for var in next(iter(history_profiles.values())):
-        out[var] = sum(history_profiles[m][var][0] >= 2 for m in months) / len(months)
+# ---- Detector de variables rotas (NUESTRO, reemplaza al de Jaqui) ----
+# Calibrado solo con 2019 y congelado (decisión de KSZ del 03/12/2026; ensayo_2020/rotas.py en el auto-research).
+# Una variable está rota en el mes m si su % de clientes con valor distinto de 0 cae a menos del 2 % de su "nivel
+# normal" (mediana de ese % en los últimos 6 meses SANOS anteriores a m) y ese nivel equivale a >= 1.000 clientes.
+# Solo usa meses anteriores a m: funciona igual cargando la historia de a un mes. Un mes roto no entra en el nivel.
+# Ejemplo: mrentabilidad tiene valor en ~95 % de los clientes; un mes con 0 en todos se marca. Visa_delinquency
+# vale ~1 % normalmente: su 0 habitual no dispara nada. El de Jaqui (un solo valor para todos) no ve roturas
+# parciales (por ejemplo, una variable que queda con valor en el 0,5 % de los clientes).
+BROKEN_DROP = 0.02
+BROKEN_MIN_CLIENTS = 1000
+BROKEN_WINDOW = 6
+
+
+def detect_broken(nonzero: dict, n_rows: int, healthy_history: dict) -> list[str]:
+    """nonzero: {variable: % con valor ≠ 0 en el mes}; healthy_history: {variable: [% de los meses sanos
+    anteriores, en orden]}. Devuelve las variables rotas del mes."""
+    out = []
+    for v, x in nonzero.items():
+        prev = healthy_history.get(v, [])[-BROKEN_WINDOW:]
+        if not prev:
+            continue
+        level = float(np.median(prev))
+        if x < BROKEN_DROP * level and level * n_rows >= BROKEN_MIN_CLIENTS:
+            out.append(v)
     return out
 
 
-def is_broken(n_distinct: int, varies_share: float) -> bool:
-    return n_distinct <= 1 and varies_share >= 0.5
+def healthy_history(db, month: int) -> dict:
+    """{variable: [% con valor ≠ 0 de los meses anteriores a `month` en que no estaba rota]} desde la base."""
+    out = {}
+    for v, x in db.query('SELECT variable, nonzero_share FROM column_profile WHERE month < ? AND broken = 0 '
+                         'AND nonzero_share IS NOT NULL ORDER BY month', (month,)):
+        out.setdefault(v, []).append(x)
+    return out
 
 
 # ---- PSI ----
@@ -93,11 +118,10 @@ def month_psi(con, relation: str, ref: dict) -> dict:
     return out
 
 
-def save_reference(store, broken_ref: dict, psi_ref: dict, months: list[int]):
-    write_text_atomic(store.root / 'referencia' / 'calidad.json',
-                      json.dumps({'months': months, 'varies_share': broken_ref, 'psi': psi_ref}))
+def save_reference(store, psi_ref: dict, months: list[int]):
+    write_text_atomic(store.root / 'referencia' / 'calidad.json', json.dumps({'months': months, 'psi': psi_ref}))
 
 
 def load_reference(store) -> dict | None:
     path = store.root / 'referencia' / 'calidad.json'
-    return json.loads(path.read_text()) if path.exists() else None
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None

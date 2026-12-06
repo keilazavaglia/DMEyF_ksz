@@ -1,9 +1,9 @@
 """Punto de entrada único del pipeline.
 
-    python main.py setup [--historia <archivo>]                       carga 201901–201912 (una sola vez; por defecto
-                                                                      data/competencia_02_crudo.csv.gz)
-    python main.py train                                              define las estrategias con 2019 (una vez)
+    python main.py setup                                              deja el almacén listo (una sola vez)
     python main.py run [input/<yyyymm>.csv] [--force]                 procesa los meses nuevos de input/
+                                                                      (201901–201912 solo se cargan)
+    python main.py train                                              con 2019 cargado: S2 y backtest (una vez)
     python main.py dashboard                                          abre el reporte
     python main.py dag [flujo]                                        muestra los pasos de un flujo
 
@@ -27,11 +27,9 @@ def build_parser():
     p.add_argument('--config', help='archivo JSON que pisa campos de config/settings.py')
     sub = p.add_subparsers(dest='command', required=True)
 
-    s = sub.add_parser('setup', help='carga la historia 201901–201912, calcula clases y perfila variables')
-    s.add_argument('--historia', help='archivo crudo de la competencia (.csv o .csv.gz); por defecto '
-                                      'data/competencia_02_crudo.csv.gz')
+    sub.add_parser('setup', help='deja el almacén listo (esquema congelado de 2019); los meses entran con run')
 
-    t = sub.add_parser('train', help='define las estrategias con la historia 2019 (horas; se puede cortar y seguir)')
+    t = sub.add_parser('train', help='con 201901–201912 cargados: PSI, modelo congelado de S2 y backtest')
     t.add_argument('--sin-dashboard', action='store_true')
 
     r = sub.add_parser('run', help='procesa los meses nuevos de input/')
@@ -65,11 +63,7 @@ def main(argv=None) -> int:
     log.info(f'Máquina: {settings.n_threads} hilos, memoria de DuckDB limitada a {settings.duckdb_memory_limit}'
              + (' — PRUEBA RÁPIDA' if settings.quick_test else ''))
     if args.command == 'setup':
-        history = Path(args.historia).expanduser() if args.historia else settings.path(settings.history_file)
-        if not history.exists():
-            print(f'No está el archivo crudo de la competencia: {history}. Copiarlo a data/ (ver README).')
-            return 1
-        return 0 if orchestrator.run_flow('setup', ctx(args={'history_file': str(history)})) == 'ok' else 1
+        return 0 if orchestrator.run_flow('setup', ctx()) == 'ok' else 1
     if args.command == 'train':
         if not args.sin_dashboard:
             ensure_running(settings, store)

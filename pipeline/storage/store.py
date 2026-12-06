@@ -2,13 +2,15 @@
 
     store/
       historia/
-        crudo/<yyyymm>.parquet     cada mes tal como llegó (columnas de texto ya pasadas a número)
-        esquema.json               columnas y tipos de referencia (los de la historia 2019)
+        crudo/<yyyymm>.parquet     cada mes tal como llegó (con los tipos del esquema 2019)
+        esquema.json               columnas, tipos y montos de referencia (copia de config/esquema_2019.json)
         clases.parquet             clase_ternaria de cada cliente y mes (se recalcula al llegar un mes; es barato)
-      features/<estrategia>/<yyyymm>.parquet    (próximas fases)
-      scores/<estrategia>/<yyyymm>.parquet      (próximas fases)
-      modelos/<estrategia>/...                  (próximas fases)
-      pipeline.sqlite              corridas, pasos, alertas, archivos procesados, métricas
+      features/
+        reparado/<yyyymm>.parquet  el mes con las variables rotas reparadas (R1); lo comparten todas las recetas
+        <receta>/<yyyymm>.parquet  variables finales de cada receta (lo que lee LightGBM)
+      scores/<estrategia>/<yyyymm>.parquet
+      modelos/<familia>/<meses>_<hash>/semilla_<s>.txt
+      pipeline.sqlite              corridas, pasos, alertas, archivos procesados, perfil, métricas
       logs/pipeline.log
 
 Toda escritura es atómica: se escribe un archivo temporal y recién al final se renombra. Si la corrida
@@ -46,20 +48,23 @@ class Store:
 
     # ---- esquema de referencia ----
     def read_schema(self) -> dict | None:
-        return json.loads(self.schema_path.read_text()) if self.schema_path.exists() else None
+        return json.loads(self.schema_path.read_text(encoding='utf-8')) if self.schema_path.exists() else None
 
     def write_schema(self, schema: dict):
         write_text_atomic(self.schema_path, json.dumps(schema, indent=2, ensure_ascii=False))
 
-    # ---- archivos por estrategia (próximas fases) ----
-    def features_path(self, strategy: str, month: int) -> Path:
-        return self.root / 'features' / strategy / f'{month}.parquet'
+    # ---- variables, scores y modelos ----
+    def repaired_path(self, month: int) -> Path:
+        return self.root / 'features' / 'reparado' / f'{month}.parquet'
+
+    def features_path(self, recipe: str, month: int) -> Path:
+        return self.root / 'features' / recipe / f'{month}.parquet'
 
     def scores_path(self, strategy: str, month: int) -> Path:
         return self.root / 'scores' / strategy / f'{month}.parquet'
 
-    def models_dir(self, strategy: str) -> Path:
-        return self.root / 'modelos' / strategy
+    def models_dir(self, family: str) -> Path:
+        return self.root / 'modelos' / family
 
 
 def tmp_path(path: Path) -> Path:
@@ -75,5 +80,5 @@ def commit(tmp: Path, path: Path):
 def write_text_atomic(path: Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = tmp_path(path)
-    tmp.write_text(text)
+    tmp.write_text(text, encoding='utf-8')
     commit(tmp, path)

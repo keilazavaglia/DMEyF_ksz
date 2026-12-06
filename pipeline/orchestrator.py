@@ -15,10 +15,11 @@ Qué pasa cuando un paso no termina bien:
 
 Cada inicio y fin de paso se escribe en la base (tabla steps): el dashboard lo lee en vivo.
 
-Flujos:
-  setup  carga la historia 201901–201912, calcula clases y perfila las variables
-  train  define las estrategias con datos 2019 (búsqueda, corte, test, modelo estático, backtest)
-  run    procesa un mes de input/: la salida se entrega en ≤ 15 minutos; después predicen las demás estrategias
+Flujos (adaptados por nosotros, 06/12/2026):
+  setup  deja el almacén listo (esquema congelado de 2019)
+  run    procesa un mes de input/. Los meses 201901–201912 solo se cargan (chequeos, historia, clases, variables);
+         desde 202001 además predicen S1 (salida), S2 y S3, todo dentro de los 15 minutos
+  train  con 2019 ya cargado: referencia del PSI, modelo congelado de S2 y backtest de 201911 y 201912
 """
 import time
 import traceback
@@ -46,19 +47,13 @@ class Step:
 def build_flow(flow: str, ctx: Context) -> list[Step]:
     s = ctx.settings
     if flow == 'setup':
-        return [
-            Step('cargar_historia', 'ingestion',
-                 'Carga los meses 201901–201912 del archivo crudo, un parquet por mes', ingestion.load_history),
-            Step('calcular_clases', 'ingestion',
-                 'Calcula clase_ternaria de cada cliente y mes a partir de su presencia', ingestion.update_labels),
-            Step('perfilar_historia', 'quality',
-                 'Perfil de cada variable por mes, variables rotas y referencia del PSI (201901–201910)',
-                 quality.profile_history),
-        ]
+        # Cambio nuestro: la historia ya no se carga de una vez; entra de a un mes por `run` (desde 201901).
+        return [Step('preparar_almacen', 'ingestion',
+                     'Copia el esquema congelado de 2019 (columnas, tipos, montos) al almacén', ingestion.prepare_store)]
     if flow == 'train':
-        steps = [Step('variables_historia', 'features',
-                      'Variables de 201901–201912: arreglo de rotas, ranking de pesos, lags y deltas',
-                      fsteps.history_features)]
+        # Se corre una vez, con 201901–201912 ya cargados. Sin Optuna: los hiperparámetros están fijos.
+        steps = [Step('referencia_psi', 'quality', 'Tramos del PSI con 201901–201910 y PSI de la historia',
+                      quality.psi_reference_step)]
         for name in s.strategies:
             for step_name, component, description, fn in get_strategy(name, ctx).offline_steps():
                 steps.append(Step(step_name, component, description, fn))
@@ -67,31 +62,38 @@ def build_flow(flow: str, ctx: Context) -> list[Step]:
                           runner.backtest_step))
         return steps
     if flow == 'run':
-        others = [n for n in s.strategies if n != s.champion]
-        return [
-            Step('leer_archivo', 'ingestion', 'Nombre, ya procesado, meses anteriores, un solo mes, repetidos',
+        load = [
+            Step('leer_archivo', 'ingestion', 'Nombre, ya procesado, meses anteriores, un solo mes, ids, repetidos',
                  ingestion.read_file),
             Step('chequear_columnas', 'quality', 'Columnas faltantes o sobrantes, valores no numéricos',
                  quality.check_columns),
-            Step('chequear_contenido', 'quality', 'Variables rotas, faltantes inesperados, PSI contra 2019',
+            Step('chequear_contenido', 'quality', 'Perfil, variables rotas, faltantes inesperados, PSI contra 2019',
                  quality.check_content),
             Step('agregar_a_historia', 'ingestion', 'Guarda el mes en la historia', ingestion.append_month),
             Step('calcular_clases', 'ingestion', 'Recalcula las clases: el mes M-2 queda completo',
                  ingestion.update_labels),
             Step('medir_meses_con_clase', 'evaluation', 'Ganancia y AUC reales de lo que se predijo para M-2',
                  evaluation.measure),
-            Step('variables_del_mes', 'features', 'Variables del mes nuevo (usa M-1 y M-2 ya guardados)',
+            Step('variables_del_mes', 'features', 'Rotas reparadas (R1) y variables del mes nuevo; quedan guardadas',
                  fsteps.month_features),
+        ]
+        close = Step('cerrar_mes', 'evaluation', 'Registra el archivo como procesado y controla los 15 minutos',
+                     evaluation.close_month)
+        if ctx.month is not None and ctx.month < s.first_production_month:
+            # Mes de la historia 2019: solo se carga (decisión de KSZ, 06/12/2026). No se predice ni hay salida.
+            return [*load, close]
+        others = [n for n in s.strategies if n != s.champion]
+        return [
+            *load,
             Step(f'estrategia_{s.champion}', 'strategies',
-                 f'Elegida: entrena las semillas que entren en el tiempo y predice ({s.champion})',
+                 f'Elegida: entrena sus semillas controlando el reloj y predice ({s.champion})',
                  runner.predict_step(s.champion, elegida=True), optional=True),
             Step('escribir_salida', 'strategies',
-                 'output/churn_<mes>.csv con la elegida (o con S2 si la elegida falló); acá para el reloj',
+                 'output/churn_<mes>.csv con la elegida (o con S2 si la elegida falló); se controla el formato',
                  runner.write_output),
             *[Step(f'estrategia_{n}', 'strategies', f'Después de la salida, para comparar: predice ({n})',
                    runner.predict_step(n, elegida=False), optional=True) for n in others],
-            Step('cerrar_mes', 'evaluation', 'Registra el archivo como procesado y controla los 15 minutos',
-                 evaluation.close_month),
+            close,
         ]
     raise ValueError(f'Flujo desconocido: {flow}')
 

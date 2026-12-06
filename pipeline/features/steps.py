@@ -1,27 +1,12 @@
-"""Pasos de variables del orquestador."""
-import time
-
+"""Paso de variables del orquestador: las del mes que acaba de entrar, para cada receta en uso."""
 from config import Outcome
 
-from .build import build_month
+from .build import build_month, broken_of
 
 
 def _recipes(ctx):
     from strategies import get_strategy
     return sorted({get_strategy(n, ctx).feature_recipe for n in ctx.settings.strategies})
-
-
-def history_features(ctx) -> Outcome:
-    """Variables de todos los meses de la historia 2019, en orden (el arreglo de rotas encadena meses)."""
-    s = ctx.settings
-    months = [m for m in ctx.store.months() if m <= s.history_last_month]
-    built, t0 = 0, time.perf_counter()
-    for recipe in _recipes(ctx):
-        for m in months:
-            built += build_month(ctx, recipe, m)
-    if not built:
-        return Outcome(f'Variables de {months[0]}–{months[-1]} ya calculadas; se reutilizan.', reused=True)
-    return Outcome(f'Variables de {built} meses calculadas en {time.perf_counter() - t0:,.0f} s.')
 
 
 def month_features(ctx) -> Outcome:
@@ -30,4 +15,6 @@ def month_features(ctx) -> Outcome:
         built = build_month(ctx, recipe, ctx.month)
         msgs.append(f'{recipe}: {"calculadas" if built else "ya estaban"}')
     reused = all('ya estaban' in x for x in msgs)
-    return Outcome(f'Variables de {ctx.month} — ' + ', '.join(msgs) + '.', reused=reused)
+    broken = broken_of(ctx.db, ctx.month)
+    return Outcome(f'Variables de {ctx.month} — ' + ', '.join(msgs) + '.'
+                   + (f' Reparadas con el mes anterior (R1): {", ".join(broken)}.' if broken else ''), reused=reused)

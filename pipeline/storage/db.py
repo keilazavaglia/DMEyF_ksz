@@ -53,9 +53,11 @@ CREATE TABLE IF NOT EXISTS files (
     processed_at TEXT NOT NULL,
     run_id       INTEGER
 );
--- perfil de cada variable en cada mes (chequeos): cuántos valores distintos, qué parte vacía, si está rota
+-- perfil de cada variable en cada mes (chequeos): cuántos valores distintos, qué parte vacía, qué parte con
+-- valor distinto de 0 (lo usa nuestro detector de rotas), si está rota y PSI
 CREATE TABLE IF NOT EXISTS column_profile (
-    month INTEGER, variable TEXT, n_distinct INTEGER, missing_share REAL, broken INTEGER, psi REAL,
+    month INTEGER, variable TEXT, n_distinct INTEGER, missing_share REAL, nonzero_share REAL, n_rows INTEGER,
+    broken INTEGER, psi REAL,
     PRIMARY KEY (month, variable)
 );
 -- lo que cada estrategia predijo para cada mes (se sabe en el día)
@@ -68,7 +70,8 @@ CREATE TABLE IF NOT EXISTS predictions (
 -- ganancia y AUC reales de cada predicción (se saben dos meses después)
 CREATE TABLE IF NOT EXISTS real_metrics (
     strategy TEXT, month INTEGER, backtest INTEGER, auc REAL, profit REAL, n_sent INTEGER, baja2_sent INTEGER,
-    baja2_total INTEGER, profit_peak REAL, share_peak REAL, measured_in_run INTEGER, created_at TEXT,
+    baja2_total INTEGER, profit_peak REAL, share_peak REAL, n_best INTEGER, profit_best REAL,
+    measured_in_run INTEGER, created_at TEXT,
     PRIMARY KEY (strategy, month)
 );
 CREATE TABLE IF NOT EXISTS profit_curves (
