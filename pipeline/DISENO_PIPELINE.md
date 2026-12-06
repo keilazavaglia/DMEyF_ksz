@@ -181,6 +181,13 @@ código es `MAX_CHAINED` en `features/build.py`.)
 - **Vacíos de golpe** (por ejemplo 40 % de clientes con la variable vacía): hoy solo avisan. Idea: regla aparte que
   repare cliente por cliente (solo a quien le vino vacío y el mes anterior tenía valor).
 - **Simulacros de meses rotos** (KSZ quiere probar meter meses rotos): `tools/make_inputs.py --romper`.
+- **Alerta de PSI con ruido** (KSZ, 06/12): compara contra 201901–201910, así que en 2020 salta todos los meses con
+  casi las mismas 14–15 variables (ya en 201912 eran 15). Cinco no cuentan: `tmobile_app` y `cmobile_app_trx`
+  (vacías hasta 201906 en la referencia) y `Visa_fultimo_cierre`, `Master_fultimo_cierre`, `Master_Fvencimiento`
+  (días del calendario). Idea: excluirlas y comparar los montos contra el mes anterior (o ÷ mediana), así la alerta
+  marca cambios reales y no la inflación acumulada. La corrección de montos por inflación NO se reabre: perdió en
+  2019 y en 2020 (exploratorio 202004–09: mediana −4,0 M, percentil −9,7 M, IPC −2,4 M por mes); S3 (÷ mediana) es
+  el control en vivo.
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
