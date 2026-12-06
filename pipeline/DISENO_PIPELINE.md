@@ -52,12 +52,22 @@ Rama git: `pipeline`. Carpeta: `py/pipeline/`. Creado: 06/12/2026.
 | 06/12 | Re-ajustar la sombra con 4 meses queda para **después** de probar la productiva | KSZ |
 | 06/12 | La historia se carga **de a un mes desde 201901**, por el mismo camino que un mes de producción, hasta 201912 sin clase; cada mes guarda sus variables | KSZ: así se prueba de a poco y la historia se arma igual que en producción |
 | 06/12 | Este documento es la fuente única del diseño | KSZ |
+| 06/12 | Se arranca **desde el código de Jaqui** (copiado sin cambios en el commit b4b6878) y se adapta | KSZ |
+| 06/12 | Se queda **su dashboard (Streamlit)** tal cual; después vemos si se modifica | KSZ. DuckDB 1.5.6 y Streamlit 1.68 instalados en el `.venv`; Windows los deja importar (probado 06/12) |
+| 06/12 | **Corte fijo 4.100** envíos para las tres estrategias; la alarma de corte solo avisa | KSZ |
+| 06/12 | **Ensamble rodante: afuera** | Empató (+0,2 M); S2 cubre el respaldo |
+| 06/12 | **S2 con 201906–201909**. 201907–201910 se prueba después de tener la primera productiva | KSZ |
+| 06/12 | **S3 corre** cada mes; se mira qué pasa con el tiempo | KSZ: "la sombra por ahora corramos a ver qué pasa" |
+| 06/12 | Mínimo de semillas y qué hacer si no alcanza el tiempo: **se decide después de medir en vivo** cargando de a un mes | KSZ |
 
 ---
 
 ## 3. Decisiones abiertas (las decide KSZ)
 
 Recomendación primero. Cuando se decida, pasa a la sección 2.
+
+**Estado al 06/12:** decididas 1, 2, 3, 5 y 6 (ver sección 2). La 4 se decide después de medir tiempos en vivo.
+Falta la 7. El texto de abajo queda como registro de lo que se propuso.
 
 1. **Corte.** Recomendado: **N fijo 4.100** para las tres estrategias (medido con el 4m en 2019, jul–sep; 3.900 empata,
    −0,36 M). La alarma (N óptimo fuera de 1.950–7.800 dos meses seguidos) **solo avisa** en el reporte, no cambia el
@@ -85,18 +95,20 @@ Recomendación primero. Cuando se decida, pasa a la sección 2.
 
 ```
 pipeline/
-├── main.py                  un comando: carga | entrenar | correr | reporte | pasos
-├── orquestador.py           qué pasos tiene cada flujo y qué pasa si uno falla
+├── main.py                  un comando: setup | train | run | dashboard | dag
+├── orchestrator.py          qué pasos tiene cada flujo y qué pasa si uno falla
 ├── config/                  configuración (rutas relativas; se pisan con JSON o variables de entorno)
-├── ingesta/                 leer el CSV, controlarlo, guardarlo en la historia, calcular clases
-├── calidad/                 columnas, tipos, rotas (detector de perfil), vacíos, PSI
-├── variables/               receta de variables de cada estrategia (la MISMA función en 2019 y en producción)
-├── estrategias/             S1, S2, S3: meses de train, hiperparámetros, semillas, corte
-├── evaluacion/              ganancia, AUC, curvas, métricas cuando se conoce la clase
-├── reporte/                 reporte acumulativo (CSV + HTML)
-├── almacen/                 escrituras atómicas, base SQLite (corridas, alertas, métricas)
+├── ingestion/               leer el CSV, controlarlo, guardarlo en la historia, calcular clases
+├── quality/                 columnas, tipos, rotas (detector de perfil), vacíos, PSI
+├── features/                receta de variables de cada estrategia (la MISMA función en 2019 y en producción)
+├── strategies/              S1, S2, S3: meses de train, hiperparámetros, semillas, corte
+├── modeling/                LightGBM: entrenar una semilla, guardar y leer modelos
+├── evaluation/              ganancia, AUC, curvas, métricas cuando se conoce la clase
+├── dashboard/               tablero Streamlit (el de Jaqui, por ahora sin cambios)
+├── storage/                 escrituras atómicas, base SQLite (corridas, alertas, métricas)
 └── DISENO_PIPELINE.md       este documento
 ```
+(Nombres de carpetas en inglés, como en el código de Jaqui, para no romper sus importaciones.)
 Los datos (`store/`, `input/`, `output/`) quedan **fuera de git**.
 
 **Flujos:**
@@ -200,7 +212,7 @@ y S1 contra S3 mes a mes.
 
 | Tema | Qué se hace |
 |---|---|
-| `numero_de_cliente` | Se lee como texto y se convierte por decimal (`4.8e+07` = 48000000); se controla que no haya vacíos, decimales ni repetidos y se pasa a int64. Si falla, se detiene. **No** se descartan filas en silencio (el código de Jaqui sí lo hace) |
+| `numero_de_cliente` | Probado 06/12: DuckDB convierte `4.8e+07` a 48000000 bien, así que el código de Jaqui **no** pierde ese cliente. Lo que se cambia: hoy descarta en silencio cualquier fila cuyo id no se pueda convertir; pasa a detener el mes con el motivo (un cliente sin id no se puede entregar). Se controlan vacíos, decimales y repetidos |
 | Salida | `numero_de_cliente` como entero, nunca en notación científica; se relee y se controla después de escribirla |
 | Control del CSV | Nombre `<yyyymm>.csv`; archivo ya procesado (por su contenido); meses en orden; faltan m−1 o m−2; filas de otro mes; repetidos; columnas que faltan (se crean vacías, alerta) o sobran (se ignoran, alerta); valores no numéricos; vacíos inesperados; PSI |
 | Montos | Lista **fija** de los 73 montos de 2019 en un archivo (hoy se reconocen por el prefijo `m`, y una columna nueva entraría sola) |
@@ -223,3 +235,5 @@ y S1 contra S3 mes a mes.
 ## 11. Registro de cambios de este documento
 
 - 06/12/2026: primera versión (revisión de cuestiones productivas, pedidos de KSZ del 06/12).
+- 06/12/2026: respuestas de KSZ (corte 4.100, S2 201906–09, dashboard de Jaqui, sombra corre, rodante afuera);
+  librerías instaladas; corrección sobre `4.8e+07` en DuckDB.
