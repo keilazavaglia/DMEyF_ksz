@@ -413,6 +413,22 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   → Por la regla fijada se propone **4.100**, aunque en la práctica es un empate con 3.900. Decide KSZ; el
   pipeline no se tocó. Archivos: `auto_research/n_fijo_4m/` (`resultado.json`, `curvas_2019.csv`, `log.txt`).
 
+### 06/12 — Pipeline productivo (estructura de Jaqui)
+
+- **06/12 — Pipeline productivo armado y cargado con 2019** (hilo "pipeline productivo", rama `pipeline`). Se copió
+  el pipeline de Jaqui (`pipeline_c2`, commit `b4b6878` sin cambios) y se adaptó a nuestras estrategias: **S1**
+  principal (4m reentrenado cada mes, ventana m−5..m−2, 10 semillas, escribe la salida), **S2** congelada (misma
+  receta, 201906–09, respaldo y control "¿sirve reentrenar?"), **S3** sombra (baseline + rotas + ÷ mediana). Corte
+  fijo **4.100** para las tres. Decisiones de KSZ: 2019 se carga de una vez con `setup` (como Jaqui) y 2020 entra de a
+  un mes por `input/`; **nada frena el mes por datos** (ids ilegibles a cuarentena, repetidos la primera fila);
+  **rotas y reparación de Jaqui** (un solo valor para todos; valor del mes anterior sin tope); nuestro detector y los
+  "vacíos de golpe" a puntos a revisar; sin Optuna ni ensamble rodante. Resultado: `setup` 6 min (1.563.565 filas,
+  201911 sin BAJA+2, 201912 sin clase); **variables idénticas al auto-research** en 201905, 201910 y 201911 (las dos
+  recetas, con las rotas del pipeline); prueba rápida 202001–202002 (2 semillas) OK de punta a punta y tablero sin
+  errores; `train` real 17 min (S2 28 s por semilla; S3 ≈ 19 s). → Falta que KSZ cargue 2020 de a un mes en vivo
+  para medir tiempos y decidir el mínimo de semillas. Archivos: `pipeline/DISENO_PIPELINE.md` (diseño y decisiones),
+  `pipeline/README.md`. Commits: `ff0e955`, `c2d936e`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
