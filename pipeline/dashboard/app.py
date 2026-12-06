@@ -1202,7 +1202,7 @@ def tab_model():
 DAG_STEPS = [
     ('1', 'leer_archivo', 'Valida el archivo antes de procesarlo: que se llame <yyyymm>.csv, que no se haya procesado, que '
      'estén los dos meses anteriores (sin ellos no hay lags ni clases) y que no haya meses posteriores. Se queda con '
-     'las filas de ese mes y una fila por cliente.'),
+     'las filas de ese mes y una fila por cliente; los ids ilegibles van a cuarentena (no frenan el mes).'),
     ('2', 'chequear_columnas', 'Compara las columnas con las de 2019: las que faltan se crean vacías, las que sobran se '
      'ignoran, los valores que no son números quedan vacíos.'),
     ('3', 'chequear_contenido', 'Busca variables rotas, variables con muchos más vacíos que en 2019 y variables que '
@@ -1210,9 +1210,9 @@ DAG_STEPS = [
     ('4', 'agregar_a_historia', 'Incorpora el mes a la historia, donde queda disponible para los lags de los meses siguientes.'),
     ('5', 'calcular_clases', 'Con el mes nuevo, M−2 tiene su clase completa (se conoce qué clientes se dieron de baja).'),
     ('6', 'medir_meses_con_clase', 'Ganancia y AUC reales de lo que cada estrategia predijo para M−2.'),
-    ('7', 'variables_del_mes', 'Repara las variables rotas con el valor del mismo cliente en el mes anterior (R1) y arma '
+    ('7', 'variables_del_mes', 'Repara las variables rotas con el valor del mismo cliente en el mes anterior y arma '
      'las variables del mes de cada receta (r4m para S1 y S2; sombra para S3) con M−1 y M−2 ya guardados. Quedan '
-     'guardadas: cada mes se calcula una sola vez. En 2019 la corrida termina acá (los meses solo se cargan).'),
+     'guardadas: cada mes se calcula una sola vez. Los meses 2019 los arma setup de una vez.'),
     ('8', 'estrategia elegida', 'S1 reentrena con los últimos 4 meses con clase sus 10 semillas (controla el reloj antes '
      'de cada una), predice el mes y marca enviar = 1 para los 4.100 clientes con mayor probabilidad.'),
     ('9', 'escribir_salida', 'Escribe output/churn_<yyyymm>.csv con la lista de S1 (o de S2 si S1 falló) y la relee para '
@@ -1232,7 +1232,7 @@ DAG_DOT = r'''digraph {
       s1 [label="1. leer_archivo"]; s2 [label="2. chequear\ncolumnas"]; s3 [label="3. chequear\ncontenido"];
       s4 [label="4. agregar_a\nhistoria"]; s5 [label="5. calcular\nclases"]; s6 [label="6. medir M−2\n(ganancia real)"]; } }
   subgraph cluster_b { label="B. Predicción (dentro del límite de 15 min)"; labeljust=l; labelloc=b; fontname="Arial"; fontsize=13; fontcolor="#6b7587"; color="#e1e4e9"; style=rounded;
-    { rank=same; s7 [label="7. variables_del_mes\n(R1 + recetas)"]; s8 [label="8. estrategia elegida\n(S1)", fillcolor="#e6effa"];
+    { rank=same; s7 [label="7. variables_del_mes\n(rotas + recetas)"]; s8 [label="8. estrategia elegida\n(S1)", fillcolor="#e6effa"];
       s9 [label="9. escribir_salida", fillcolor="#fbf1dc"]; } }
   subgraph cluster_c { label="C. Comparación y cierre (dentro del límite de 15 min)"; labeljust=l; labelloc=b; fontname="Arial"; fontsize=13; fontcolor="#6b7587"; color="#e1e4e9"; style=rounded;
     { rank=same; s10 [label="10–11. las otras estrategias\n(para comparar)"]; s12 [label="12. cerrar_mes"]; } }
@@ -1271,15 +1271,17 @@ def tab_method():
     checks = [('Nombre inválido, archivo ya procesado, faltan meses anteriores o hay meses posteriores', 'stop',
                'El mes no se procesa.'),
               ('El archivo trae otros meses', 'aviso', 'Se usan solo las filas del mes del nombre.'),
-              ('numero_de_cliente vacío, no numérico o con decimales', 'stop', 'El mes no se procesa.'),
+              ('numero_de_cliente vacío, no numérico o con decimales', 'grave', 'La fila va a store/cuarentena/ (no se puede '
+                                                                                  'predecir); el resto del mes sigue.'),
               ('numero_de_cliente en notación científica', 'aviso', 'Se lee como entero; aviso si no estaba el mes '
                                                                     'anterior (puede haber perdido dígitos).'),
               ('Clientes repetidos', 'grave', 'Se queda la primera fila.'),
               ('Falta una columna', 'aviso', 'Se crea vacía. Critical si es de las 20 más importantes.'),
               ('Sobra una columna', 'aviso', 'Se ignora.'),
-              ('Variable rota (casi sin clientes con valor contra su nivel normal)', 'aviso',
-               'Cada cliente recibe su valor del mes anterior (R1). Critical si es de las 20 más importantes.'),
-              ('Faltantes inesperados', 'aviso', 'El proceso continúa; el modelo trata los valores vacíos.'),
+              ('Variable rota (un solo valor para todos los clientes, cuando en 2019 variaba)', 'aviso',
+               'Cada cliente recibe su valor del mes anterior. Critical si es de las 20 más importantes.'),
+              ('Faltantes inesperados (10 puntos más que el máximo de 2019)', 'aviso', 'Solo avisa (no se repara); el '
+               'modelo trata los valores vacíos.'),
               ('Cambio fuerte de distribución (PSI)', 'aviso', 'El proceso continúa; en los montos es esperable por la '
                                                                'inflación (la sombra los divide por la mediana del mes).'),
               ('N óptimo fuera de la mitad / el doble del corte dos meses seguidos', 'aviso',

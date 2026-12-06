@@ -1,7 +1,7 @@
 """Perfil de las variables de un mes y PSI contra los meses de referencia.
 
 - Perfil: para cada variable, cuántos valores distintos tiene en el mes y qué parte está vacía.
-- Variable rota en un mes: nuestro detector de perfil (ver detect_broken, más abajo).
+- Variable rota en un mes: regla de Jaqui (un solo valor para todos los clientes; ver is_broken, más abajo).
 - PSI (Population Stability Index): compara la distribución de la variable en el mes contra la de los meses
   de referencia (201901–201910, los meses con los que se definieron las estrategias), en 10 tramos por
   cuantiles + un tramo para los vacíos. Los tramos se calculan una sola vez y se guardan. Cuanto más alto,
@@ -37,22 +37,34 @@ def profile(con, relation: str, names: list[str]) -> tuple[dict, int]:
              for i, c in enumerate(names)}, n)
 
 
-# ---- Detector de variables rotas (NUESTRO, reemplaza al de Jaqui) ----
-# Calibrado solo con 2019 y congelado (decisión de KSZ del 03/12/2026; ensayo_2020/rotas.py en el auto-research).
-# Una variable está rota en el mes m si su % de clientes con valor distinto de 0 cae a menos del 2 % de su "nivel
-# normal" (mediana de ese % en los últimos 6 meses SANOS anteriores a m) y ese nivel equivale a >= 1.000 clientes.
-# Solo usa meses anteriores a m: funciona igual cargando la historia de a un mes. Un mes roto no entra en el nivel.
-# Ejemplo: mrentabilidad tiene valor en ~95 % de los clientes; un mes con 0 en todos se marca. Visa_delinquency
-# vale ~1 % normalmente: su 0 habitual no dispara nada. El de Jaqui (un solo valor para todos) no ve roturas
-# parciales (por ejemplo, una variable que queda con valor en el 0,5 % de los clientes).
+# ---- Variables rotas: regla de Jaqui (decisión de KSZ, 06/12/2026) ----
+# Una variable está rota en el mes si tiene UN SOLO valor para todos los clientes (todo 0, todo igual o todo vacío)
+# y en la historia 2019 normalmente tiene más de uno (en al menos la mitad de los meses). La referencia
+# (varies_share) se calcula una vez en setup con 201901–201912 y queda guardada.
+def broken_reference(history_profiles: dict) -> dict:
+    """Qué parte de los meses de la historia tiene más de un valor, por variable."""
+    out = {}
+    months = list(history_profiles)
+    for var in next(iter(history_profiles.values())):
+        out[var] = sum(history_profiles[m][var][0] >= 2 for m in months) / len(months)
+    return out
+
+
+def is_broken(n_distinct: int, varies_share: float) -> bool:
+    return n_distinct <= 1 and varies_share >= 0.5
+
+
+# ---- PARA REVISAR DESPUÉS (no se usa): nuestro detector de perfil ----
+# Calibrado con 2019 en el auto-research (03/12/2026). Rota si el % de clientes con valor distinto de 0 cae a menos
+# del 2 % de su nivel normal (mediana de los últimos 6 meses sanos anteriores) y ese nivel es >= 1.000 clientes.
+# Ve roturas parciales que la regla de Jaqui no ve. Pendiente (DISENO_PIPELINE.md, puntos a revisar): calibrar un
+# umbral más bajo y una regla aparte para vacíos de golpe. El perfil sigue guardando nonzero_share para eso.
 BROKEN_DROP = 0.02
 BROKEN_MIN_CLIENTS = 1000
 BROKEN_WINDOW = 6
 
 
-def detect_broken(nonzero: dict, n_rows: int, healthy_history: dict) -> list[str]:
-    """nonzero: {variable: % con valor ≠ 0 en el mes}; healthy_history: {variable: [% de los meses sanos
-    anteriores, en orden]}. Devuelve las variables rotas del mes."""
+def detect_broken_perfil(nonzero: dict, n_rows: int, healthy_history: dict) -> list[str]:
     out = []
     for v, x in nonzero.items():
         prev = healthy_history.get(v, [])[-BROKEN_WINDOW:]
@@ -62,16 +74,6 @@ def detect_broken(nonzero: dict, n_rows: int, healthy_history: dict) -> list[str
         if x < BROKEN_DROP * level and level * n_rows >= BROKEN_MIN_CLIENTS:
             out.append(v)
     return out
-
-
-def healthy_history(db, month: int) -> dict:
-    """{variable: [% con valor ≠ 0 de los meses anteriores a `month` en que no estaba rota]} desde la base."""
-    out = {}
-    for v, x in db.query('SELECT variable, nonzero_share FROM column_profile WHERE month < ? AND broken = 0 '
-                         'AND nonzero_share IS NOT NULL ORDER BY month', (month,)):
-        out.setdefault(v, []).append(x)
-    return out
-
 
 # ---- PSI ----
 def psi_reference(con, raw_files: list[str], names: list[str]) -> dict:
@@ -118,8 +120,9 @@ def month_psi(con, relation: str, ref: dict) -> dict:
     return out
 
 
-def save_reference(store, psi_ref: dict, months: list[int]):
-    write_text_atomic(store.root / 'referencia' / 'calidad.json', json.dumps({'months': months, 'psi': psi_ref}))
+def save_reference(store, broken_ref: dict, psi_ref: dict, months: list[int]):
+    write_text_atomic(store.root / 'referencia' / 'calidad.json',
+                      json.dumps({'months': months, 'varies_share': broken_ref, 'psi': psi_ref}))
 
 
 def load_reference(store) -> dict | None:

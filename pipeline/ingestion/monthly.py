@@ -10,11 +10,10 @@ Decisiones (también en el README):
   - Faltan M-1 o M-2 en la historia                   -> se detiene: sin ellos no hay lags ni clases.
   - foto_mes trae otros meses además de M             -> se quedan las filas de M y se avisa.
   - foto_mes no trae M                                -> se detiene.
-  - Clientes repetidos                                -> se queda la primera fila de cada cliente y se avisa (grave).
-  - numero_de_cliente vacío, no numérico o con decimales -> se detiene (cambio nuestro; antes se descartaba).
-  - numero_de_cliente en notación científica (4.8e+07) -> se lee como entero; si no estaba en el mes
-    anterior, aviso para revisar que no haya perdido dígitos (cambio nuestro).
-  - Meses 201901 y 201902: no tienen anteriores; la historia arranca ahí (cambio nuestro).
+  - numero_de_cliente (ingestion/ids.py, cambio nuestro): nunca frena el mes. Notación científica -> entero (aviso
+    si el id no estaba el mes anterior); vacío, texto o decimales -> la fila va a store/cuarentena/ con alerta
+    grave; repetidos -> queda la primera fila, con alerta grave. Solo se detiene si no queda ninguna fila legible.
+  - La historia 2019 no entra por acá: la carga `main.py setup` de una vez (como en el pipeline de Jaqui).
 """
 import hashlib
 import json
@@ -23,6 +22,8 @@ from pathlib import Path
 
 from config import Outcome, StopRun, add_months, log
 from storage import commit, tmp_path, write_text_atomic
+
+from .ids import clean_ids
 
 NAME_RE = re.compile(r'^(\d{6})\.csv$')
 NULL_STRINGS = ['', 'NA', 'NaN', 'nan', 'NULL', 'null']
@@ -70,11 +71,9 @@ def read_file(ctx) -> Outcome:
         meta = _raw_meta(store, m)
         if meta.get('sha256') != sha and not force:
             raise StopRun(f'El mes {m} ya está en la historia, cargado desde otro archivo. Usar --force para reemplazarlo.')
-    # Cambio nuestro: la historia 2019 entra de a un mes desde 201901, así que los dos primeros meses no tienen
-    # anteriores. Solo se exige m-1 y m-2 cuando son meses de la historia permitida o posteriores.
-    first = ctx.settings.history_first_month
-    missing = [add_months(m, -k) for k in (2, 1)
-               if add_months(m, -k) >= first and not store.has_month(add_months(m, -k))]
+    if not store.months():
+        raise StopRun('La historia 2019 no está cargada: primero hay que correr `main.py setup`.')
+    missing = [add_months(m, -k) for k in (2, 1) if not store.has_month(add_months(m, -k))]
     if missing:
         raise StopRun(f'Faltan los meses anteriores {missing}: hay que procesar los meses en orden '
                       f'(sin ellos no se pueden calcular lags ni clases).')
@@ -97,48 +96,13 @@ def read_file(ctx) -> Outcome:
         ctx.alert('aviso', 'varios_meses', f'El archivo trae filas de otros meses, se descartan: '
                   + ', '.join(f'{k} ({v:,} filas)' for k, v in sorted(others.items(), key=lambda x: str(x[0]))))
 
-    # numero_de_cliente (cambio nuestro). Puede venir en notación científica ('4.8e+07'): se lee como decimal
-    # y se pasa a entero. Si un id no se puede leer o tiene decimales, el mes se DETIENE (el código original
-    # descartaba esas filas en silencio, y esos clientes desaparecían de la salida sin aviso).
-    con.execute(f"""CREATE TABLE entrada1 AS SELECT *, TRY_CAST(numero_de_cliente AS DOUBLE) AS _id_dec
-                    FROM entrada0 WHERE TRY_CAST(foto_mes AS INTEGER) = {m}""")
-    bad = con.execute("""SELECT count(*) FILTER (WHERE _id_dec IS NULL),
-                                count(*) FILTER (WHERE _id_dec IS NOT NULL AND _id_dec <> floor(_id_dec)),
-                                count(*) FILTER (WHERE _id_dec IS NOT NULL AND (_id_dec <= 0 OR _id_dec >= 9e15))
-                         FROM entrada1""").fetchone()
-    if any(bad):
-        raise StopRun(f'numero_de_cliente ilegible: {bad[0]:,} vacíos o no numéricos, {bad[1]:,} con decimales, '
-                      f'{bad[2]:,} fuera de rango. No se procesa el mes.')
-    sci = [int(r[0]) for r in con.execute(
-        "SELECT CAST(_id_dec AS BIGINT) FROM entrada1 WHERE numero_de_cliente ILIKE '%e%'").fetchall()]
-    if sci:
-        prev = add_months(m, -1)
-        unknown = sci
-        if store.has_month(prev):
-            known = {int(r[0]) for r in con.execute(
-                f"SELECT numero_de_cliente FROM read_parquet('{store.raw_path(prev).as_posix()}') "
-                f"WHERE numero_de_cliente IN ({', '.join(map(str, sci))})").fetchall()}
-            unknown = [x for x in sci if x not in known]
-        msg = (f'{len(sci)} ids en notación científica, leídos como entero: '
-               f'{", ".join(map(str, sci[:10]))}{" …" if len(sci) > 10 else ""}.')
-        if unknown:
-            # Un número largo escrito como 4.8e+07 pierde dígitos: si el id no estaba el mes anterior puede ser
-            # otro cliente redondeado. Se avisa para revisarlo a mano.
-            ctx.alert('aviso', 'ids_notacion_cientifica', msg + f' No estaban en el mes anterior (revisar que no '
-                      f'hayan perdido dígitos): {", ".join(map(str, unknown[:10]))}')
-        else:
-            ctx.alert('info', 'ids_notacion_cientifica', msg + ' Todos estaban en el mes anterior.')
-
-    con.execute(f"""CREATE TABLE entrada AS
-                    SELECT * EXCLUDE (_fila, _id_dec, numero_de_cliente),
-                           CAST(CAST(_id_dec AS BIGINT) AS VARCHAR) AS numero_de_cliente
-                    FROM entrada1
-                    QUALIFY row_number() OVER (PARTITION BY CAST(_id_dec AS BIGINT) ORDER BY _fila) = 1""")
-    n_month = found[m]
-    n = con.execute('SELECT count(*) FROM entrada').fetchone()[0]
-    if n < n_month:
-        ctx.alert('grave', 'clientes_repetidos', f'{n_month - n:,} filas con cliente repetido; '
-                  f'se queda la primera de cada cliente')
+    # numero_de_cliente (ingestion/ids.py): notación científica -> entero; ilegibles a cuarentena; repetidos,
+    # la primera fila. Nada de esto frena el mes (decisión de KSZ, 06/12/2026).
+    con.execute(f'CREATE TABLE entrada1 AS SELECT * FROM entrada0 WHERE TRY_CAST(foto_mes AS INTEGER) = {m}')
+    kept = clean_ids(ctx, con, 'entrada1', 'entrada', check_scientific=True)
+    n = kept.get(m, 0)
+    if n == 0:
+        raise StopRun(f'Ninguna fila de {m} tiene un numero_de_cliente legible: no hay nada que predecir.')
     con.execute('DROP TABLE entrada0')
     con.execute('DROP TABLE entrada1')
     ctx.state['con'] = con

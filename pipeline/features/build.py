@@ -1,6 +1,6 @@
 """Ingeniería de variables, mes a mes. Cada mes se calcula UNA sola vez, cuando entra, y queda guardado:
 
-  store/features/reparado/<m>.parquet    capa 1: el mes con las variables rotas reparadas (R1). La comparten
+  store/features/reparado/<m>.parquet    capa 1: el mes con las variables rotas reparadas. La comparten
                                          todas las recetas.
   store/features/<receta>/<m>.parquet    capa 2: las variables finales de la receta (lo que lee LightGBM)
 
@@ -17,7 +17,8 @@ Recetas (las funciones son copia fiel del auto-research; tests/comparar_investig
           armar_variables de auto_research/baseline_ksz.py.
 
 R1 (decisión de KSZ del 03/12/2026): cada variable rota del mes toma el valor del mismo cliente en el mes
-anterior, ya reparado (encadena hasta 4 meses seguidos; después queda vacía). Cliente sin mes anterior: vacío.
+anterior, ya reparado. Desde el 06/12/2026, como en el pipeline de Jaqui: las rotas se detectan con su regla (un
+solo valor para todos) y el valor se arrastra sin tope (MAX_CHAINED = None). Cliente sin mes anterior: vacío.
 Va antes de lags, deltas y de dividir por la mediana, así los meses siguientes leen el valor reparado en sus lags.
 Qué variables están rotas lo decide quality/ (perfil del mes, tabla column_profile).
 
@@ -37,7 +38,9 @@ from storage import commit, tmp_path, write_text_atomic
 KEYS = ('numero_de_cliente', 'foto_mes')
 LAGS = (1, 2)
 DELTAS = (1, 2)
-MAX_CHAINED = 4          # R1: meses seguidos que una variable rota puede copiar del anterior
+# Reparación de rotas como la de Jaqui (decisión de KSZ, 06/12/2026): arrastra el último valor sano SIN tope.
+# Con un número (p. ej. 4, nuestra R1 del auto-research) desde ese mes seguido de rotura la variable queda vacía.
+MAX_CHAINED = None
 RECIPES = ('r4m', 'sombra')
 
 
@@ -157,14 +160,14 @@ def build_repaired(ctx, m: int) -> list[str]:
         for v in broken:
             # cuántos meses seguidos lleva rota (contando este)
             run, mm = 1, prev
-            while v in broken_of(db, mm) and run <= MAX_CHAINED:
+            while MAX_CHAINED is not None and v in broken_of(db, mm) and run <= MAX_CHAINED:
                 run, mm = run + 1, add_months(mm, -1)
-            if prev_df is None or run > MAX_CHAINED:
+            if prev_df is None or (MAX_CHAINED is not None and run > MAX_CHAINED):
                 raw[v] = np.nan
             else:
                 raw[v] = prev_df[v].reindex(raw.index).astype('float64')
         raw = raw.reset_index()
-        log.info(f'{m}: {len(broken)} variables rotas reparadas con el valor del mes anterior (R1)')
+        log.info(f'{m}: {len(broken)} variables rotas reparadas con el valor del mes anterior')
     _write(raw.sort_values('numero_de_cliente'), path)
     return broken
 
@@ -176,7 +179,7 @@ def build_month(ctx, recipe: str, m: int) -> bool:
         raise StopRun(f'Receta de variables desconocida: {recipe}')
     money = store.read_schema()['money']
     _check_spec(store, recipe, {'version': 1, 'recipe': recipe, 'lags': list(LAGS), 'deltas': list(DELTAS),
-                                'money': money, 'broken_rule': 'R1: valor reparado del mes anterior, hasta 4 meses'})
+                                'money': money, 'broken_rule': 'regla de Jaqui; valor reparado del mes anterior, tope ' + str(MAX_CHAINED)})
     if final_path(store, recipe, m).exists():
         return False
     if not store.has_month(m):
@@ -188,7 +191,7 @@ def build_month(ctx, recipe: str, m: int) -> bool:
             build_repaired(ctx, mm)
             months_df[mm] = _read_indexed(store.repaired_path(mm))
     X = BUILDERS[recipe](months_df, m, money)
-    X = X.sort_index()
+    X = X.sort_index().copy()            # copy(): una sola tabla en memoria (evita el aviso de pandas y es más rápido)
     X.insert(0, 'foto_mes', np.int32(m))
     X = X.reset_index()
     _write(X, final_path(store, recipe, m))

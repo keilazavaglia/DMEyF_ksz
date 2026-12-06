@@ -1,5 +1,6 @@
 {
   "store_dir": "C:/Users/keila/datos/pipeline/store",
   "input_dir": "C:/Users/keila/datos/pipeline/input",
-  "output_dir": "C:/Users/keila/datos/pipeline/output"
+  "output_dir": "C:/Users/keila/datos/pipeline/output",
+  "history_file": "C:/Users/keila/datos/competencia_02_crudo.csv"
 }

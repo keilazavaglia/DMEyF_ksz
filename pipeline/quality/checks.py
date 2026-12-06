@@ -1,21 +1,21 @@
 """Pasos de calidad de datos.
 
-  referencia_psi      (train)  tramos del PSI con 201901–201910 y PSI de cada mes de la historia
+  perfilar_historia   (setup)  perfil de cada mes de 2019, referencia de rotas y del PSI (201901–201910)
   chequear_columnas   (run)    están todas las columnas originales, sobran columnas, valores que no son números
   chequear_contenido  (run)    perfil del mes, variables rotas, faltantes inesperados, PSI contra la referencia
 
-Qué decide cada chequeo:
+Qué decide cada chequeo (ninguno frena el mes):
   - Falta una columna original: se crea vacía y se avisa; es grave si es de las 20 más importantes del modelo.
   - Sobra una columna: se ignora y se avisa.
   - Valores que no son números en una columna numérica: quedan vacíos y se avisa.
-  - Variable rota (nuestro detector, quality/profile.py): se avisa (grave si es de las 20 más importantes) y se
-    repara con el valor del mes anterior del mismo cliente (R1, features/build.py), en las tres estrategias.
-  - Faltantes inesperados (10 puntos más que el máximo de los meses anteriores): se avisa; LightGBM los maneja.
-  - PSI alto: se avisa (solo cuando ya existe la referencia, es decir, después de `train`). Los montos cambian
-    por la inflación: es esperable que tengan PSI alto.
+  - Variable rota (regla de Jaqui: un solo valor para todos los clientes, cuando en 2019 variaba): se avisa (grave
+    si es de las 20 más importantes) y se repara con el valor del mes anterior del mismo cliente (features/build.py),
+    en las tres estrategias.
+  - Faltantes inesperados (10 puntos más que el máximo de 2019): solo se avisa; LightGBM los maneja.
+  - PSI alto: se avisa. Los montos cambian por la inflación: es esperable que tengan PSI alto.
 
-Adaptado del pipeline de Jaqui. Cambios nuestros: el detector de rotas, la lista FIJA de montos (del esquema),
-y el perfil se calcula mes a mes a medida que entra cada mes (también los de 2019).
+Adaptado del pipeline de Jaqui. Cambios nuestros: la lista FIJA de montos (del esquema) y el perfil guarda también
+el % de clientes con valor distinto de 0 (para revisar después nuestro detector, quality/profile.py).
 """
 from config import Outcome, log
 
@@ -43,27 +43,43 @@ def important_variables(db, strategy: str, n=TOP_IMPORTANT) -> set:
     return set(out[:n])
 
 
-def psi_reference_step(ctx) -> Outcome:
-    """Referencia del PSI con los meses 2019 que tienen clase completa (201901–201910) y PSI de la historia."""
+def profile_history(ctx) -> Outcome:
+    """(setup) Perfil de cada mes de 2019, referencia de rotas (varies_share) y del PSI (201901–201910), y variables
+    rotas de cada mes de la historia con la regla de Jaqui. Igual que su perfilar_historia."""
     s, store, db = ctx.settings, ctx.store, ctx.db
     names = qp.variables(store.read_schema())
     months = [m for m in store.months() if m <= s.history_last_month]
     ref_months = [m for m in months if m <= s.reference_last_month]
+    existing = {r[0] for r in db.query('SELECT DISTINCT month FROM column_profile')}
     ref = qp.load_reference(store)
-    if ref and ref['months'] == ref_months:
-        return Outcome('Referencia del PSI ya calculada; se reutiliza.', reused=True)
-    if not ref_months:
-        return Outcome('Todavía no hay meses de referencia para el PSI.')
-    con = ctx.duckdb()
-    psi_ref = qp.psi_reference(con, [store.raw_path(m).as_posix() for m in ref_months], names)
-    qp.save_reference(store, psi_ref, ref_months)
-    for m in months:
-        psis = qp.month_psi(con, f"read_parquet('{store.raw_path(m).as_posix()}')", psi_ref)
-        db.con.executemany('UPDATE column_profile SET psi=? WHERE month=? AND variable=?',
-                           [(p, m, v) for v, p in psis.items()])
-    con.close()
-    return Outcome(f'Referencia del PSI: {ref_months[0]}–{ref_months[-1]}; PSI recalculado en {len(months)} meses.')
+    if ref and ref['months'] == ref_months and 'varies_share' in ref and set(months) <= existing:
+        return Outcome('Perfil de la historia ya calculado; se reutiliza.', reused=True)
 
+    con = ctx.duckdb()
+    rel = lambda m: f"read_parquet('{store.raw_path(m).as_posix()}')"
+    profiles = {}
+    for m in months:
+        profiles[m], _ = qp.profile(con, rel(m), names)
+    varies = qp.broken_reference(profiles)
+    psi_ref = qp.psi_reference(con, [store.raw_path(m).as_posix() for m in ref_months], names)
+    qp.save_reference(store, varies, psi_ref, ref_months)
+    summary = []
+    for m in months:
+        n_rows = con.execute(f'SELECT count(*) FROM {rel(m)}').fetchone()[0]
+        psis = qp.month_psi(con, rel(m), psi_ref)
+        rows = [{'month': m, 'variable': v, 'n_distinct': nd, 'missing_share': ms, 'nonzero_share': nz,
+                 'n_rows': n_rows, 'broken': int(qp.is_broken(nd, varies.get(v, 0))), 'psi': psis.get(v)}
+                for v, (nd, ms, nz) in profiles[m].items()]
+        db.replace_rows('column_profile', {'month': m}, rows)
+        broken = [r['variable'] for r in rows if r['broken']]
+        if broken:
+            summary.append(f'{m}: {", ".join(broken)}')
+            ctx.db.add_alert(ctx.run_id, m, 'info', 'variables_rotas',
+                             f'Historia {m}: {len(broken)} variables rotas (un solo valor para todos los clientes); '
+                             f'se reparan con el valor del mes anterior: {", ".join(broken)}', None)
+    con.close()
+    return Outcome(f'Perfil de {len(months)} meses; referencia del PSI {ref_months[0]}–{ref_months[-1]}. '
+                   + ('Rotas en la historia: ' + '; '.join(summary) + '.' if summary else 'Sin variables rotas.'))
 
 def check_columns(ctx) -> Outcome:
     """Arma la tabla `nuevo` con exactamente las columnas y tipos de la referencia."""
@@ -111,30 +127,37 @@ def check_content(ctx) -> Outcome:
     names = qp.variables(store.read_schema())
     prof, n_rows = qp.profile(con, 'nuevo', names)
     ref = qp.load_reference(store)
-    psis = qp.month_psi(con, 'nuevo', ref['psi']) if ref else {}
+    if ref is None or 'varies_share' not in ref:
+        # No frena el mes (decisión de KSZ): sin referencia no se pueden marcar rotas, pero la salida sale igual.
+        ctx.alert('grave', 'referencia_calidad', 'Falta la referencia de calidad (¿no se corrió `main.py setup`?): '
+                  'este mes no se controlan variables rotas ni PSI.')
+        ref = {'varies_share': {}, 'psi': {}}
+    psis = qp.month_psi(con, 'nuevo', ref['psi']) if ref['psi'] else {}
 
-    broken = qp.detect_broken({v: p[2] for v, p in prof.items()}, n_rows, qp.healthy_history(db, m))
     rows = [{'month': m, 'variable': v, 'n_distinct': nd, 'missing_share': ms, 'nonzero_share': nz,
-             'n_rows': n_rows, 'broken': int(v in broken), 'psi': psis.get(v)}
+             'n_rows': n_rows, 'broken': int(qp.is_broken(nd, ref['varies_share'].get(v, 0))), 'psi': psis.get(v)}
             for v, (nd, ms, nz) in prof.items()]
     db.replace_rows('column_profile', {'month': m}, rows)
     important = important_variables(db, ctx.settings.champion)
 
+    broken = [r['variable'] for r in rows if r['broken']]
     ctx.state['broken'] = broken
     if broken:
         grave = [v for v in broken if v in important]
         ctx.alert('grave' if grave else 'aviso', 'variables_rotas',
-                  f'{len(broken)} variables rotas (casi sin clientes con valor, contra su nivel normal); se reparan '
-                  f'con el valor del mes anterior: {", ".join(broken)}'
+                  f'{len(broken)} variables rotas (un solo valor para todos los clientes); se reparan con el valor '
+                  f'del mes anterior: {", ".join(broken)}'
                   + (f'. Entre las más importantes del modelo: {", ".join(grave)}' if grave else ''))
 
+    # Faltantes inesperados (Jaqui): 10 puntos más de vacíos que el máximo de 2019. Solo avisa, no repara.
     history_missing = {v: mx for v, mx in db.query(
-        'SELECT variable, max(missing_share) FROM column_profile WHERE month < ? GROUP BY 1', (m,))}
-    jumps = [r for r in rows if history_missing and not r['broken']
+        'SELECT variable, max(missing_share) FROM column_profile WHERE month <= ? GROUP BY 1',
+        (ctx.settings.history_last_month,))}
+    jumps = [r for r in rows if not r['broken']
              and r['missing_share'] > history_missing.get(r['variable'], 0) + MISSING_JUMP]
     if jumps:
         ctx.alert('aviso', 'faltantes_inesperados',
-                  'Más vacíos que en todos los meses anteriores: ' + ', '.join(
+                  'Más vacíos que en toda la historia 2019 (solo aviso, no se reparan): ' + ', '.join(
                       f"{r['variable']} ({r['missing_share']:.0%})" for r in jumps))
 
     strong = sorted([r for r in rows if (r['psi'] or 0) > qp.PSI_STRONG and not r['broken']],
@@ -148,5 +171,4 @@ def check_content(ctx) -> Outcome:
                   f'inflación). Las mayores: {top}')
     log.info(f'Contenido {m}: {len(broken)} rotas, {len(jumps)} con faltantes inesperados, {len(strong)} con PSI alto')
     return Outcome(f'Variables rotas: {len(broken)}' + (f' ({", ".join(broken)})' if broken else '')
-                   + f'; faltantes inesperados: {len(jumps)}; PSI > {qp.PSI_STRONG}: '
-                   + (f'{len(strong)}.' if ref else 'sin referencia todavía (se arma en `train`).'))
+                   + f'; faltantes inesperados: {len(jumps)}; PSI > {qp.PSI_STRONG}: {len(strong)}.')

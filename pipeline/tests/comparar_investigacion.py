@@ -46,8 +46,15 @@ def main(argv=None):
     m = a.mes
     hist = Path(a.historia)
     meses = sorted(int(x.stem) for x in hist.glob('*.parquet') if int(x.stem) <= m)
-    tmp = Path(a.store) / 'tmp_comparar_fracciones'
-    det = rotas.detectar(hist, meses, tmp)
+    # Las rotas de cada mes salen de la base del pipeline (regla de Jaqui desde el 06/12/2026): así el control mide
+    # solo la copia de las recetas y de la reparación, no la diferencia entre detectores. (La reparación de la
+    # investigación encadena hasta 4 meses y la del pipeline sin tope: solo difieren con 5+ meses seguidos rotos.)
+    import sqlite3
+    con = sqlite3.connect(Path(a.store) / 'pipeline.sqlite')
+    det = {}
+    for mes, var in con.execute('SELECT month, variable FROM column_profile WHERE broken = 1'):
+        det.setdefault(mes, []).append(var)
+    con.close()
     necesarios = [x for x in meses if x >= it73.mes_menos(m, 2)]
     necesarios = sorted(set(necesarios) | set(rotas.meses_extra_para_encadenar(necesarios, det, set(meses))))
     ok = True
@@ -65,7 +72,7 @@ def main(argv=None):
         X = X.sort_index()
         P = pd.read_parquet(Path(a.store) / 'features' / receta / f'{m}.parquet').set_index('numero_de_cliente')
         P = P.drop(columns=['foto_mes'])
-        print(f'== {receta} {m}: investigación {X.shape}, pipeline {P.shape}; rotas del mes según la investigación: '
+        print(f'== {receta} {m}: investigación {X.shape}, pipeline {P.shape}; rotas del mes según el pipeline: '
               f'{det.get(m, [])}')
         if list(X.columns) != list(P.columns):
             faltan = [c for c in X.columns if c not in P.columns]

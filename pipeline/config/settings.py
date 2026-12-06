@@ -12,8 +12,7 @@ Adaptado del pipeline de Jaqui (pipeline_c2). Cambios nuestros (06/12/2026):
   - estrategias S1 principal / S2 congelada / S3 sombra (ver DISENO_PIPELINE.md, sección 5);
   - corte = N fijo de envíos (n_send = 4.100) en vez de un porcentaje;
   - semillas fijas 100..109 (las del auto-research) en vez de derivarlas de un número maestro;
-  - la historia 2019 entra de a un mes por input/ (no se carga de una vez): los meses anteriores a
-    first_production_month solo se guardan y se les calculan variables, no se predicen.
+  - columnas, tipos y lista de montos del esquema congelado de 2019 (config/esquema_2019.json).
 """
 import json
 import os
@@ -34,12 +33,14 @@ class Settings:
     # Lo arma una sola vez tools/esquema_2019.py a partir del archivo crudo.
     schema_file: str = 'config/esquema_2019.json'
 
+    # Archivo crudo de la competencia del que `setup` carga la historia (se pisa con --historia o en pc_ksz.json).
+    history_file: str = 'data/competencia_02_crudo.csv.gz'
     # Historia permitida para definir estrategias (consigna): 201901–201912. 201912 no tiene clase.
     history_first_month: int = 201901
     history_last_month: int = 201912
     # Meses de referencia para el PSI: los meses 2019 con clase completa con los que se definieron las estrategias.
     reference_last_month: int = 201910
-    # Desde este mes el pipeline predice y escribe output/. Los anteriores (2019) solo se cargan.
+    # Primer mes que entra por input/ y se predice.
     first_production_month: int = 202001
 
     # Ganancia de la campaña

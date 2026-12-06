@@ -50,7 +50,10 @@ Rama git: `pipeline`. Carpeta: `py/pipeline/`. Creado: 06/12/2026.
 | 06/12 | **Sin** respaldo "modelo del mes anterior" | A KSZ no le gusta; S2 cumple ese rol |
 | 06/12 | La sombra también repara las rotas (R1) | KSZ: "la sombra tiene que arreglar los rotos también" |
 | 06/12 | Re-ajustar la sombra con 4 meses queda para **después** de probar la productiva | KSZ |
-| 06/12 | La historia se carga **de a un mes desde 201901**, por el mismo camino que un mes de producción, hasta 201912 sin clase; cada mes guarda sus variables | KSZ: así se prueba de a poco y la historia se arma igual que en producción |
+| 06/12 | ~~La historia se carga de a un mes desde 201901~~ → **corregido**: 2019 se carga **de una vez con `setup`**, como Jaqui (201911 sin BAJA+2, 201912 sin clase); lo que entra de a un mes por `input/` es **2020**, y lo larga KSZ | KSZ (segunda respuesta del 06/12): "lo que dije que iba a cargar desde enero es 2020" |
+| 06/12 | **Nada frena el mes por datos**: ids ilegibles → cuarentena con alerta grave; repetidos → la primera fila; filas de otro mes → se descartan con aviso. Solo frena lo que hace imposible predecir (nombre inválido, archivo repetido, falta un mes anterior o una columna clave) | KSZ: "no quiero que se frene con nada, tiene que correr" |
+| 06/12 | **Rotas con la regla de Jaqui** (un solo valor para todos los clientes, cuando en 2019 variaba en ≥ 50 % de los meses) y **su reparación** (valor del mes anterior ya reparado, sin tope de meses). Nuestro detector queda en puntos a revisar (sección 6) | KSZ: "dejá la de Jaqui por ahora, porque vamos a probar meter meses rotos" |
+| 06/12 | Sin Optuna en el pipeline (era de Jaqui, offline, 5,5 h). Re-búsqueda con meses de 2020: punto a revisar | KSZ de acuerdo |
 | 06/12 | Este documento es la fuente única del diseño | KSZ |
 | 06/12 | Se arranca **desde el código de Jaqui** (copiado sin cambios en el commit b4b6878) y se adapta | KSZ |
 | 06/12 | Se queda **su dashboard (Streamlit)** tal cual; después vemos si se modifica | KSZ. DuckDB 1.5.6 y Streamlit 1.68 instalados en el `.venv`; Windows los deja importar (probado 06/12) |
@@ -67,7 +70,8 @@ Rama git: `pipeline`. Carpeta: `py/pipeline/`. Creado: 06/12/2026.
 Recomendación primero. Cuando se decida, pasa a la sección 2.
 
 **Estado al 06/12:** decididas 1, 2, 3, 5 y 6 (ver sección 2). La 4 se decide después de medir tiempos en vivo.
-Falta la 7. El texto de abajo queda como registro de lo que se propuso.
+La 7 quedó resuelta por la carga de 2019 con `setup` (2019 no predice; se mantiene el backtest de 201911 y 201912 en
+`train`). El texto de abajo queda como registro de lo que se propuso.
 
 1. **Corte.** Recomendado: **N fijo 4.100** para las tres estrategias (medido con el 4m en 2019, jul–sep; 3.900 empata,
    −0,36 M). La alarma (N óptimo fuera de 1.950–7.800 dos meses seguidos) **solo avisa** en el reporte, no cambia el
@@ -99,7 +103,7 @@ pipeline/
 ├── orchestrator.py          qué pasos tiene cada flujo y qué pasa si uno falla
 ├── config/                  configuración (rutas relativas; se pisan con JSON o variables de entorno)
 ├── ingestion/               leer el CSV, controlarlo, guardarlo en la historia, calcular clases
-├── quality/                 columnas, tipos, rotas (detector de perfil), vacíos, PSI
+├── quality/                 columnas, tipos, rotas (regla de Jaqui), vacíos, PSI
 ├── features/                receta de variables de cada estrategia (la MISMA función en 2019 y en producción)
 ├── strategies/              S1, S2, S3: meses de train, hiperparámetros, semillas, corte
 ├── modeling/                LightGBM: entrenar una semilla, guardar y leer modelos
@@ -112,14 +116,16 @@ pipeline/
 Los datos (`store/`, `input/`, `output/`) quedan **fuera de git**.
 
 **Flujos:**
-- `cargar <yyyymm>.csv`: un mes de 2019 (sin predecir; ver decisión abierta 7). Mismos pasos de ingesta y
-  variables que producción.
-- `entrenar` (offline, una vez): entrena S2 y hace el backtest de 201911 y 201912. Sin Optuna: los hiperparámetros ya
+- `setup --historia <crudo>` (una vez): carga 201901–201912, clases, perfil y rotas, y guarda las variables de cada
+  mes de cada receta (como Jaqui, que dejaba las variables para `train`).
+- `train` (offline, una vez): entrena S2 y hace el backtest de 201911 y 201912. Sin Optuna: los hiperparámetros ya
   están fijados (4m y baseline).
-- `correr` (producción, cada mes): los pasos de la sección 7.
+- `run` (producción, cada mes de 2020 que se copia a `input/`): los pasos de la sección 7.
 
-**Qué pasa si algo falla** (como Jaqui): un chequeo grave **detiene** el mes y lo dice; una estrategia que falla no
-detiene la corrida (si es S1, la salida la escribe S2); cualquier otro error deja el mes en "error" con el detalle.
+**Qué pasa si algo falla:** los problemas de datos **no** detienen el mes (se corrige o se aparta, con alerta). Solo
+se detiene lo que hace imposible predecir: nombre que no es un mes, archivo ya procesado, falta m−1 o m−2, falta una
+columna clave, ninguna fila con id legible. Una estrategia que falla no detiene la corrida (si es S1, la salida la
+escribe S2); un error del código deja el mes en "error" con el detalle.
 Cada paso guarda lo que produce: relanzar sigue desde donde quedó. Toda escritura es atómica (temporal + renombre).
 
 ---
@@ -133,7 +139,7 @@ Comunes: LightGBM binary, positivas = BAJA+1 y BAJA+2, undersampling por árbol 
 |---|---|---|---|
 | Pregunta que responde | Nuestra mejor receta | ¿Sirve reentrenar cada mes? | ¿Una receta distinta (base + inflación) aguanta mejor 2020? |
 | Variables | 602: 152 + lag 1 y 2 + delta 1 y 2 relativos de los 73 montos | Igual que S1 | 760: 152 + lag 1 y 2 + delta 1 y 2 absolutos; montos ÷ mediana del mes |
-| Rotas | R1 | R1 | R1 (antes de dividir por la mediana) |
+| Rotas | valor del mes anterior | igual | igual (antes de dividir por la mediana) |
 | Hiperparámetros | 4m: 163 hojas, lr 0,0227, min_data 183, ff 0,487, bf 0,907, 275 árboles | Igual que S1 | Baseline: 24 hojas, lr 0,0140, min_data 45, ff 0,634, bf 0,768, 505 árboles |
 | Peso BAJA+2 | 2 | 2 | 1 |
 | Entrena con | m−5 … m−2 (4 meses, móvil) | Una sola vez con 2019 (decisión abierta 3) | m−5 … m−2 |
@@ -144,27 +150,37 @@ Comunes: LightGBM binary, positivas = BAJA+1 y BAJA+2, undersampling por árbol 
 
 ## 6. Historia, variables y variables rotas
 
-**Carga de a un mes** (decisión del 06/12): 201901, 201902, …, 201912 entran uno por uno por `input/`, igual que un
-mes de 2020. Cada mes:
-1. Se lee y controla el CSV (sección 9) y se guarda **crudo** en `store/historia/crudo/<m>.parquet`. El crudo no se
-   modifica nunca.
-2. Se recalculan las clases por presencia: con el mes m queda completa la de m−2.
-3. Se calcula el **perfil** del mes (% de clientes con valor ≠ 0 por variable) y se guarda.
-4. Se detectan las **rotas** de m (detector de perfil, abajo) y se arma la capa **reparada** de m.
-5. Se arman y **guardan las variables** de m de cada receta: `store/variables/<receta>/<m>.parquet`. Para m solo
-   hacen falta las capas reparadas de m−1 y m−2, que ya están guardadas. Cada mes se calcula **una sola vez**.
+**2019 con `setup`** (decisión del 06/12, como Jaqui): se lee el archivo crudo una vez y:
+1. Cada mes se guarda **crudo** en `store/historia/crudo/<m>.parquet`, con las columnas y tipos del esquema congelado
+   (los mismos que se exigen a 2020) y los ids controlados igual que en 2020. El crudo no se modifica nunca.
+2. Clases por presencia. Con 2019 solo: **201911 sabe quién es BAJA+1 pero no BAJA+2** (se completa al entrar 202001)
+   y **201912 no tiene clase** (se completa con 202002). La `clase_ternaria` del crudo se ignora.
+3. **Perfil** de cada mes (valores distintos, % vacío, % con valor ≠ 0), referencia de rotas y del PSI (201901–201910).
+4. **Rotas** de cada mes con la regla de Jaqui y capa **reparada**.
+5. Se arman y **guardan las variables** de cada mes de cada receta: `store/features/<receta>/<m>.parquet`. Un mes de
+   2020 hace lo mismo al entrar; para m solo hacen falta las capas reparadas de m−1 y m−2. Cada mes se calcula una vez.
 
 Si cambia la receta de una estrategia, el pipeline se detiene en vez de mezclar variables viejas y nuevas (guarda la
 receta junto a los archivos, como Jaqui).
 
-**Detector de rotas (congelado, calibrado con 2019)**: una variable está rota en m si su % de clientes con valor ≠ 0
-cae a menos del **2 %** de su nivel normal (mediana de los últimos 6 meses sanos anteriores a m) y ese nivel equivale a
-≥ 1.000 clientes. Solo mira meses anteriores, así que funciona igual cargando de a un mes. No confunde los cierres de
-trimestre (`Visa_delinquency`) ni los cambios permanentes (`pagodeservicios` en 201906).
+**Rotas (regla de Jaqui, decisión del 06/12):** una variable está rota en m si tiene **un solo valor para todos los
+clientes** (todo 0, todo igual o todo vacío) y en 2019 tuvo más de un valor en al menos la mitad de los meses.
+Aparte, la alerta de **faltantes inesperados** (vacíos 10 puntos por encima del máximo de 2019) **solo avisa**.
 
-**Reparación R1**: cada rota toma el valor del mismo cliente en el mes anterior (ya reparado), hasta 4 meses
-encadenados; sin mes anterior, vacío. Se aplica antes de lags, deltas y la división por la mediana, así los dos meses
-siguientes leen el valor reparado en sus lags.
+**Reparación (la de Jaqui):** cada rota toma el valor del mismo cliente en el mes anterior, ya reparado, así que si
+sigue rota se arrastra el último valor sano **sin tope de meses**; cliente sin mes anterior: vacío. Se aplica antes
+de lags, deltas y la división por la mediana. (Nuestra R1 del auto-research era igual pero con tope de 4 meses; en el
+código es `MAX_CHAINED` en `features/build.py`.)
+
+**Puntos a revisar después (KSZ, 06/12):**
+- **Nuestro detector de perfil** (calibrado con 2019 en el auto-research, código en `quality/profile.py`, sin usar):
+  rota si el % de clientes con valor ≠ 0 cae por debajo del 2 % de su nivel normal (mediana de los últimos 6 meses
+  sanos) y ese nivel es ≥ 1.000 clientes. Ve roturas parciales ("casi nadie con valor") que la regla de Jaqui no ve.
+  Idea: usar las dos (rota si la marca cualquiera) y calibrar en 2019 un umbral más bajo contando falsas alarmas,
+  con cuidado de no "reparar" caídas reales de 2020 (pandemia).
+- **Vacíos de golpe** (por ejemplo 40 % de clientes con la variable vacía): hoy solo avisan. Idea: regla aparte que
+  repare cliente por cliente (solo a quien le vino vacío y el mes anterior tenía valor).
+- **Simulacros de meses rotos** (KSZ quiere probar meter meses rotos): `tools/make_inputs.py --romper`.
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
@@ -176,7 +192,8 @@ idea de Jaqui), y la tabla mes × variable de las rotas de toda la historia.
 
 Reloj: desde que se lanza hasta salida + reporte. Orden:
 
-1. Leer y controlar el archivo (sección 9). Si algo grave falla, se detiene con el motivo.
+1. Leer y controlar el archivo (sección 9). Los problemas de datos se corrigen o se apartan con alerta; solo se
+   detiene si es imposible predecir (sección 4).
 2. Guardar el mes en la historia y recalcular clases (se completa m−2).
 3. **Medir** lo que cada estrategia mandó para m−2 (ganancia, AUC, curva), ahora que se conoce la clase.
 4. Perfil, rotas y variables del mes (sección 6).
@@ -212,7 +229,7 @@ y S1 contra S3 mes a mes.
 
 | Tema | Qué se hace |
 |---|---|
-| `numero_de_cliente` | Probado 06/12: DuckDB convierte `4.8e+07` a 48000000 bien, así que el código de Jaqui **no** pierde ese cliente. Lo que se cambia: hoy descarta en silencio cualquier fila cuyo id no se pueda convertir; pasa a detener el mes con el motivo (un cliente sin id no se puede entregar). Se controlan vacíos, decimales y repetidos |
+| `numero_de_cliente` | Probado 06/12: DuckDB convierte `4.8e+07` a 48000000 bien, así que el código de Jaqui **no** pierde ese cliente. `ingestion/ids.py` (lo usan 2019 y 2020): notación científica → entero, con aviso si el id no estaba el mes anterior; vacío, texto o decimales → la fila va a `store/cuarentena/<m>.csv` con alerta grave y el mes sigue; repetidos → la primera fila, alerta grave. Jaqui descartaba esas filas en silencio |
 | Salida | `numero_de_cliente` como entero, nunca en notación científica; se relee y se controla después de escribirla |
 | Control del CSV | Nombre `<yyyymm>.csv`; archivo ya procesado (por su contenido); meses en orden; faltan m−1 o m−2; filas de otro mes; repetidos; columnas que faltan (se crean vacías, alerta) o sobran (se ignoran, alerta); valores no numéricos; vacíos inesperados; PSI |
 | Montos | Lista **fija** de los 73 montos de 2019 en un archivo (hoy se reconocen por el prefijo `m`, y una columna nueva entraría sola) |
@@ -226,7 +243,8 @@ y S1 contra S3 mes a mes.
 ## 10. Pruebas
 
 1. **Prueba rápida del circuito** (2 semillas, pocos árboles; minutos): que todo el camino funcione.
-2. **Carga de 2019 de a un mes** (201901–201912) y control de las variables contra el código de investigación.
+2. **Carga de 2019 con `setup`** y control de las variables contra el código de investigación
+   (`tests/comparar_investigacion.py`, con las rotas que marcó el pipeline).
 3. **Simulacros de fallas**: variable rota, columna que falta, dos meses en un archivo, id en notación científica.
 4. **Punta a punta 202001–202006** con 10 semillas (≈ 1 h; la lanza KSZ).
 
@@ -237,3 +255,6 @@ y S1 contra S3 mes a mes.
 - 06/12/2026: primera versión (revisión de cuestiones productivas, pedidos de KSZ del 06/12).
 - 06/12/2026: respuestas de KSZ (corte 4.100, S2 201906–09, dashboard de Jaqui, sombra corre, rodante afuera);
   librerías instaladas; corrección sobre `4.8e+07` en DuckDB.
+- 06/12/2026: segunda ronda de KSZ: 2019 con `setup` (no de a un mes; de a un mes es 2020), nada frena el mes por
+  datos (ids a cuarentena), rotas y reparación de Jaqui, nuestro detector y los vacíos de golpe a puntos a revisar,
+  sin Optuna. Decisión 7 resuelta.

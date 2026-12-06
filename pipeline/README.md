@@ -18,7 +18,8 @@ recomendación de la estrategia principal. Corren tres estrategias y se comparan
 | **S3 sombra** | baseline + R1 + montos ÷ mediana del mes: 760 variables, 505 árboles | cada mes, últimos 4 meses | comparación |
 
 Todas: positivas BAJA+1 y BAJA+2, undersampling 10 % por árbol, 10 semillas (100–109), y contactan a los
-**4.100** clientes con mayor probabilidad. Variables rotas: detector de perfil + valor del mes anterior (R1).
+**4.100** clientes con mayor probabilidad. Variables rotas: regla de Jaqui (un solo valor para todos los clientes,
+cuando en 2019 variaba) y cada cliente recibe su valor del mes anterior. Un id malo nunca frena el mes.
 
 ## Instalación
 
@@ -37,17 +38,14 @@ En la PC de KSZ se usa el entorno de la carpeta de arriba: `..\.venv\Scripts\pyt
 # 0. Una sola vez: el esquema congelado de 2019 (ya está en git: config/esquema_2019.json)
 python tools/esquema_2019.py --fuente <competencia_02_crudo.csv>
 
-# 1. Archivos mensuales de prueba (quedan en tools/entradas_simuladas/, fuera de git)
-python tools/make_inputs.py --fuente <competencia_02_crudo.csv> --meses 201901 201902 ... 201912 202001 ... 202006
+# 1. Archivos mensuales de 2020 para probar (por defecto en tools/entradas_simuladas/, fuera de git; --salida cambia la carpeta)
+python tools/make_inputs.py --fuente <competencia_02_crudo.csv>
 
-# 2. Una sola vez: preparar el almacén
-python main.py setup
+# 2. Una sola vez: cargar 201901–201912 del archivo crudo (como en el pipeline de Jaqui): historia, clases
+#    (201911 sin BAJA+2 y 201912 sin clase hasta que entre 2020), perfil, variables rotas y variables de cada mes
+python main.py setup --historia <competencia_02_crudo.csv>
 
-# 3. Cargar 2019 de a un mes: copiar el archivo a input/ y procesarlo (2019 solo se carga, no predice)
-copy tools\entradas_simuladas\201901.csv input\
-python main.py run
-
-# 4. Con 201901–201912 cargados, una sola vez: referencia del PSI, modelo congelado de S2 y backtest 201911–12
+# 3. Una sola vez: modelo congelado de S2 (201906–201909) y backtest 201911–201912
 python main.py train
 
 # 5. Cada mes de 2020: copiar el archivo a input/ y procesarlo
