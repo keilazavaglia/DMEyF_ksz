@@ -37,7 +37,10 @@ def main(argv=None):
     p.add_argument('--agregar-mes', type=int, help='simulacro: mes extra que se agrega dentro del archivo de --mes')
     p.add_argument('--mes', type=int, help='mes del simulacro')
     p.add_argument('--permitir-meses-de-clase', action='store_true')
+    # Cambio nuestro: carpeta de salida configurable (en la PC de KSZ, fuera de OneDrive)
+    p.add_argument('--salida', default=str(OUT), help='carpeta donde se escriben los archivos')
     a = p.parse_args(argv)
+    out = Path(a.salida)
 
     months = [a.mes] if (a.romper or a.agregar_mes) else a.meses
     if None in months:
@@ -63,15 +66,15 @@ def main(argv=None):
         select = ', '.join(f'"{c}"' for c in cols)
         where = f"CAST(foto_mes AS INTEGER) = {m}"
         name = f'{m}.csv'
-        folder = OUT
+        folder = out
         if a.romper:
             if a.romper not in cols:
                 sys.exit(f'La variable {a.romper} no existe en el archivo')
             select = ', '.join(f"'0' AS \"{c}\"" if c == a.romper else f'"{c}"' for c in cols)
-            folder, name = OUT / 'simulacros', f'{m}__rota_{a.romper}.csv'
+            folder, name = out / 'simulacros', f'{m}__rota_{a.romper}.csv'
         if a.agregar_mes:
             where = f"CAST(foto_mes AS INTEGER) IN ({m}, {a.agregar_mes})"
-            folder, name = OUT / 'simulacros', f'{m}__con_filas_de_{a.agregar_mes}.csv'
+            folder, name = out / 'simulacros', f'{m}__con_filas_de_{a.agregar_mes}.csv'
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / name
         con.execute(f"COPY (SELECT {select} FROM crudo WHERE {where} ORDER BY CAST(numero_de_cliente AS BIGINT)) "
