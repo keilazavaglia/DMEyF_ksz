@@ -193,6 +193,10 @@ código es `MAX_CHAINED` en `features/build.py`.)
   usen variables relacionadas? Prueba propuesta: romper a propósito una variable top en 2019 (juez jul–sep) y comparar
   las dos opciones. Referencia: R1 +3,6 M y vacío −4,1 M en 2020; la rotura inducida previa (2 variables) no tuvo
   fuerza para decidir.
+  Idea (KSZ, 06/12): usar "reentrenar sin la variable rota" como estrategia de comparación (baseline) en los meses
+  con una rota importante, porque reparar con el mes anterior puede tapar la señal de baja de los clientes que justo
+  ese mes dejaron de usar algo (se les copia el valor de cuando todavía lo usaban). Costo: un modelo más por mes
+  (~4–5 min); decidir si entra en el tiempo después de medir 202001–06 (febrero tardó 12,2 min).
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
