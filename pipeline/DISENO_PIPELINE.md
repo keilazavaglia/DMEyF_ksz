@@ -208,6 +208,11 @@ código es `MAX_CHAINED` en `features/build.py`.)
   el retador pierde 2 meses seguidos. El reporte muestra cada mes quién manda y por qué. Límites: se entera 2 meses
   tarde y con 6 meses de 2020 probablemente no se active nunca. Por eso no reemplaza a la regla de calidad del dato,
   que actúa el mismo mes.
+- **Dispersión entre semillas en el tablero** (KSZ, 06/12). Respuesta directa a "¿es estable?" (consigna: calidad de
+  scores, curvas de ganancia y estabilidad). Por mes y estrategia: ganancia a 4.100 y corte óptimo de cada semilla
+  sola (rango y desvío), además del promedio de las 10. Hoy se guarda solo el score promedio, pero los modelos de cada
+  semilla quedan guardados (store/modelos), así que se puede calcular también para los meses ya corridos, prediciendo
+  de nuevo con cada semilla y midiendo cuando llega la clase (m+2). Costo de cómputo chico (predecir, no entrenar).
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
