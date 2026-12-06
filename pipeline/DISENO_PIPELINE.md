@@ -1,0 +1,225 @@
+# Diseño del pipeline productivo (competencia 2)
+
+Documento vivo: se corrige cada vez que decidimos algo. Lo decidido va en la sección 2 con fecha; lo que falta
+decidir, en la sección 3. Lo hecho y probado se anota además en `HISTORIAL.md` (sección 4).
+
+Rama git: `pipeline`. Carpeta: `py/pipeline/`. Creado: 06/12/2026.
+
+---
+
+## 1. Qué pide la cátedra y cómo lo cubrimos
+
+**Consigna** (`py/Consigna pipeline.txt`) y la clase de presentación (`pipeline-competencia-2.html`):
+
+- Estrategias y modelos definidos **solo con 201901–201912** (201912 no tiene clase). Se puede reentrenar mes a mes
+  dentro del límite de tiempo.
+- Entrada: `input/<yyyymm>.csv`, separador coma, con encabezado, sin clase. **Cada archivo se procesa una sola vez.**
+- Al menos **dos modelos o estrategias**; se entrega **una sola recomendación** por cliente; las demás se comparan en
+  el reporte.
+- **15 minutos por mes**, desde que se copia el archivo hasta que están **la salida y el reporte actualizado**.
+- Salida: `output/churn_<yyyymm>.csv` con `numero_de_cliente`, `probabilidad`, `enviar` (1/0) + campos opcionales.
+- Reporte acumulativo que se actualiza con cada mes.
+- Antes de la clase: probado con 202001 a 202006 y repo en GitHub con README. En clase: 202007, 202008, 202009.
+- La clase propone dos pipelines: **entrenamiento** (offline, puede tardar horas: "fábrica de modelos") y
+  **producción** (≤ 15 min, rápido, repetible, "no sorprender"). Todo lo pesado va en entrenamiento.
+
+**Cómo nos evalúan (40 % de la competencia 2) y qué mostramos para cada criterio** (KSZ, 06/12):
+
+| Criterio | Qué miran | Qué mostramos |
+|---|---|---|
+| Calidad de los scores | Curvas de ganancia y recomendaciones de 202007–09 | Ganancia y AUC reales de cada estrategia por mes (cuando se conoce la clase, a M−2), curva de ganancia, estabilidad entre meses |
+| Exploración | Originalidad de las estrategias y su justificación | Tres estrategias con una pregunta cada una (sección 5) y la historia de lo probado (auto-research) |
+| Medición | Calidad del reporte y de sus métricas | Tablero con los meses anteriores: al cargar julio se ve cómo dio mayo; ventana de los últimos 6 meses (sección 8) |
+| Industrialización | Proceso claro, fácil de reemplazar una parte, que todo el equipo lo opere | Un comando, pasos con nombre, configuración en un archivo, README, reanudación, alertas (secciones 4 y 9) |
+
+**Dónde nos apartamos de lo que sugiere la clase (aviso):**
+- La clase sugiere entrenar 201901–10, validar la búsqueda en 201911 y comparar estrategias en 201912. Con los datos
+  que tenemos eso no se puede: la clase de 201911 necesita 202001 y la de 201912 necesita 202002. Nosotros elegimos con
+  julio, agosto y septiembre 2019 (juez de 3 meses, 10 semillas pareadas) y dejamos octubre 2019 reservado.
+- En producción **reentrenamos** cada mes (S1 y S3). La clase dice "producción no optimiza": no optimizamos (los
+  hiperparámetros están fijos desde 2019), solo reentrenamos con la ventana móvil, que la consigna permite.
+
+---
+
+## 2. Decisiones tomadas
+
+| Fecha | Decisión | Por qué |
+|---|---|---|
+| 06/12 | Se usa la **estructura del pipeline de Jaqui** (`pipeline_c2`: orquestador, pasos que se reanudan, chequeos, respaldo, reloj por semilla) con **nuestras estrategias** | Su ingeniería está más completa; nuestro modelo está mejor probado (`COMPARACION_PIPELINE_JAQUI.md`) |
+| 06/12 | **Tres estrategias**: S1 principal (4m + R1 reentrenado), S2 (4m + R1 congelado), S3 sombra (baseline + R1 + ÷ mediana) | Sección 5 |
+| 06/12 | **Sin** respaldo "modelo del mes anterior" | A KSZ no le gusta; S2 cumple ese rol |
+| 06/12 | La sombra también repara las rotas (R1) | KSZ: "la sombra tiene que arreglar los rotos también" |
+| 06/12 | Re-ajustar la sombra con 4 meses queda para **después** de probar la productiva | KSZ |
+| 06/12 | La historia se carga **de a un mes desde 201901**, por el mismo camino que un mes de producción, hasta 201912 sin clase; cada mes guarda sus variables | KSZ: así se prueba de a poco y la historia se arma igual que en producción |
+| 06/12 | Este documento es la fuente única del diseño | KSZ |
+
+---
+
+## 3. Decisiones abiertas (las decide KSZ)
+
+Recomendación primero. Cuando se decida, pasa a la sección 2.
+
+1. **Corte.** Recomendado: **N fijo 4.100** para las tres estrategias (medido con el 4m en 2019, jul–sep; 3.900 empata,
+   −0,36 M). La alarma (N óptimo fuera de 1.950–7.800 dos meses seguidos) **solo avisa** en el reporte, no cambia el
+   corte. En 2020 (exploratorio) la mediana de los últimos 3 óptimos perdió −2,8 % contra el fijo. Alternativa: 3.900.
+2. **Ensamble rodante.** Recomendado: afuera (empató, +0,2 M; con S2 ya no hace falta como respaldo).
+3. **Meses de S2.** Recomendado: **201906–201909**, así octubre 2019 queda limpio y S2 puede ser la medición única del
+   modelo final en octubre. Alternativa: 201907–201910 (más reciente, pero gasta octubre).
+4. **Si S1 no llega a 10 semillas en el tiempo.** Recomendado: con ≥ 5 semillas predice con las que tenga y avisa;
+   con < 5, la salida la escribe S2.
+5. **Herramientas.** Recomendado: pandas + pyarrow (nuestro código ya verificado) y reporte en CSV + HTML generado
+   dentro de los 15 min. Alternativa: DuckDB + Streamlit como Jaqui (no están en el `.venv`; Windows puede bloquear sus
+   `.pyd`, como pasó con sqlalchemy; habría que probarlo primero).
+6. **S3 dentro del reloj.** Recomendado: corre después de escribir la salida y dentro de los 15 min; si un mes no
+   entra, se saltea con alerta (la salida nunca espera a la sombra). Se aparta un poco de "la sombra siempre corre".
+7. **Qué se hace al cargar los meses de 2019** (nuevo, 06/12). Recomendado: 201901–201912 solo cargan, chequean,
+   calculan clases y variables (≈ 30 s por mes); **no predicen**, salvo el backtest de 201911 y 201912 (para tener
+   ganancia real desde que llega 202001). Con la ventana de 4 meses, S1 podría predecir desde 201908, pero eso
+   incluye octubre (reservado) y agosto–septiembre (el juez con el que elegimos): no informa nada nuevo.
+   Alternativa: predecir 201908–201912 para que el tablero arranque con más meses (avisando que agosto y septiembre
+   no son independientes y que se gasta octubre).
+
+---
+
+## 4. Arquitectura (de Jaqui, adaptada)
+
+```
+pipeline/
+├── main.py                  un comando: carga | entrenar | correr | reporte | pasos
+├── orquestador.py           qué pasos tiene cada flujo y qué pasa si uno falla
+├── config/                  configuración (rutas relativas; se pisan con JSON o variables de entorno)
+├── ingesta/                 leer el CSV, controlarlo, guardarlo en la historia, calcular clases
+├── calidad/                 columnas, tipos, rotas (detector de perfil), vacíos, PSI
+├── variables/               receta de variables de cada estrategia (la MISMA función en 2019 y en producción)
+├── estrategias/             S1, S2, S3: meses de train, hiperparámetros, semillas, corte
+├── evaluacion/              ganancia, AUC, curvas, métricas cuando se conoce la clase
+├── reporte/                 reporte acumulativo (CSV + HTML)
+├── almacen/                 escrituras atómicas, base SQLite (corridas, alertas, métricas)
+└── DISENO_PIPELINE.md       este documento
+```
+Los datos (`store/`, `input/`, `output/`) quedan **fuera de git**.
+
+**Flujos:**
+- `cargar <yyyymm>.csv`: un mes de 2019 (sin predecir; ver decisión abierta 7). Mismos pasos de ingesta y
+  variables que producción.
+- `entrenar` (offline, una vez): entrena S2 y hace el backtest de 201911 y 201912. Sin Optuna: los hiperparámetros ya
+  están fijados (4m y baseline).
+- `correr` (producción, cada mes): los pasos de la sección 7.
+
+**Qué pasa si algo falla** (como Jaqui): un chequeo grave **detiene** el mes y lo dice; una estrategia que falla no
+detiene la corrida (si es S1, la salida la escribe S2); cualquier otro error deja el mes en "error" con el detalle.
+Cada paso guarda lo que produce: relanzar sigue desde donde quedó. Toda escritura es atómica (temporal + renombre).
+
+---
+
+## 5. Estrategias
+
+Comunes: LightGBM binary, positivas = BAJA+1 y BAJA+2, undersampling por árbol r = 0,1, **10 semillas 100–109**
+(promedio de probabilidades), deterministic.
+
+| | **S1 · principal** | **S2 · congelada** | **S3 · sombra** |
+|---|---|---|---|
+| Pregunta que responde | Nuestra mejor receta | ¿Sirve reentrenar cada mes? | ¿Una receta distinta (base + inflación) aguanta mejor 2020? |
+| Variables | 602: 152 + lag 1 y 2 + delta 1 y 2 relativos de los 73 montos | Igual que S1 | 760: 152 + lag 1 y 2 + delta 1 y 2 absolutos; montos ÷ mediana del mes |
+| Rotas | R1 | R1 | R1 (antes de dividir por la mediana) |
+| Hiperparámetros | 4m: 163 hojas, lr 0,0227, min_data 183, ff 0,487, bf 0,907, 275 árboles | Igual que S1 | Baseline: 24 hojas, lr 0,0140, min_data 45, ff 0,634, bf 0,768, 505 árboles |
+| Peso BAJA+2 | 2 | 2 | 1 |
+| Entrena con | m−5 … m−2 (4 meses, móvil) | Una sola vez con 2019 (decisión abierta 3) | m−5 … m−2 |
+| Rol | Escribe la salida | Respaldo de S1; predice en segundos | Comparación en el reporte |
+| Tiempo por mes (PC de KSZ) | ≈ 4,6 min | segundos | ≈ 3,5 min |
+
+---
+
+## 6. Historia, variables y variables rotas
+
+**Carga de a un mes** (decisión del 06/12): 201901, 201902, …, 201912 entran uno por uno por `input/`, igual que un
+mes de 2020. Cada mes:
+1. Se lee y controla el CSV (sección 9) y se guarda **crudo** en `store/historia/crudo/<m>.parquet`. El crudo no se
+   modifica nunca.
+2. Se recalculan las clases por presencia: con el mes m queda completa la de m−2.
+3. Se calcula el **perfil** del mes (% de clientes con valor ≠ 0 por variable) y se guarda.
+4. Se detectan las **rotas** de m (detector de perfil, abajo) y se arma la capa **reparada** de m.
+5. Se arman y **guardan las variables** de m de cada receta: `store/variables/<receta>/<m>.parquet`. Para m solo
+   hacen falta las capas reparadas de m−1 y m−2, que ya están guardadas. Cada mes se calcula **una sola vez**.
+
+Si cambia la receta de una estrategia, el pipeline se detiene en vez de mezclar variables viejas y nuevas (guarda la
+receta junto a los archivos, como Jaqui).
+
+**Detector de rotas (congelado, calibrado con 2019)**: una variable está rota en m si su % de clientes con valor ≠ 0
+cae a menos del **2 %** de su nivel normal (mediana de los últimos 6 meses sanos anteriores a m) y ese nivel equivale a
+≥ 1.000 clientes. Solo mira meses anteriores, así que funciona igual cargando de a un mes. No confunde los cierres de
+trimestre (`Visa_delinquency`) ni los cambios permanentes (`pagodeservicios` en 201906).
+
+**Reparación R1**: cada rota toma el valor del mismo cliente en el mes anterior (ya reparado), hasta 4 meses
+encadenados; sin mes anterior, vacío. Se aplica antes de lags, deltas y la división por la mediana, así los dos meses
+siguientes leen el valor reparado en sus lags.
+
+**Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
+clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
+idea de Jaqui), y la tabla mes × variable de las rotas de toda la historia.
+
+---
+
+## 7. Un mes en producción (`correr`)
+
+Reloj: desde que se lanza hasta salida + reporte. Orden:
+
+1. Leer y controlar el archivo (sección 9). Si algo grave falla, se detiene con el motivo.
+2. Guardar el mes en la historia y recalcular clases (se completa m−2).
+3. **Medir** lo que cada estrategia mandó para m−2 (ganancia, AUC, curva), ahora que se conoce la clase.
+4. Perfil, rotas y variables del mes (sección 6).
+5. **S1** entrena y predice con reloj por semilla (no empieza una semilla si al terminar quedarían menos de 2 min de
+   margen). Si falla o no llega (decisión abierta 4), predice S2.
+6. **Escribir `output/churn_<m>.csv`** y controlar su formato.
+7. **S2** predice (segundos). **S3** entrena y predice (decisión abierta 6).
+8. Actualizar el **reporte**. Fin del reloj.
+
+---
+
+## 8. Reporte y tablero
+
+Pedido de KSZ (06/12): **ver los meses anteriores**. Al cargar julio se ve cómo dio mayo (la clase de mayo se conoce
+con julio). Mostrar **los últimos 6 meses**.
+
+**Lo que se sabe el día que llega el mes (sin clase):** cuántos se contactan, suma de probabilidades (alarma: saltó
+×2,6 en 202006 con rotas), rotas y reparadas, columnas faltantes o sobrantes, vacíos raros, PSI, coincidencia entre
+las listas de S1, S2 y S3, tiempo de cada paso y si entró en 15 min, quién escribió la salida.
+
+**Lo que se sabe dos meses después (con clase):** ganancia real de cada estrategia al corte usado, ganancia máxima de
+la curva y su N, % de la máxima que se logró, AUC, precisión y recall en la lista, BAJA+2 del mes, y la alarma de
+corte (N óptimo fuera de 1.950–7.800 dos meses seguidos).
+
+**Vista acumulada:** tabla mes × estrategia con todo lo anterior y una fila por mes; S1 contra S2 (¿sirve reentrenar?)
+y S1 contra S3 mes a mes.
+
+**Pendiente de diseño:** validación adversarial como alarma de drift.
+
+---
+
+## 9. Cuestiones productivas
+
+| Tema | Qué se hace |
+|---|---|
+| `numero_de_cliente` | Se lee como texto y se convierte por decimal (`4.8e+07` = 48000000); se controla que no haya vacíos, decimales ni repetidos y se pasa a int64. Si falla, se detiene. **No** se descartan filas en silencio (el código de Jaqui sí lo hace) |
+| Salida | `numero_de_cliente` como entero, nunca en notación científica; se relee y se controla después de escribirla |
+| Control del CSV | Nombre `<yyyymm>.csv`; archivo ya procesado (por su contenido); meses en orden; faltan m−1 o m−2; filas de otro mes; repetidos; columnas que faltan (se crean vacías, alerta) o sobran (se ignoran, alerta); valores no numéricos; vacíos inesperados; PSI |
+| Montos | Lista **fija** de los 73 montos de 2019 en un archivo (hoy se reconocen por el prefijo `m`, y una columna nueva entraría sola) |
+| Rutas | Relativas a la carpeta del pipeline; se cambian con JSON o variables de entorno. Ninguna ruta `C:/Users/keila`, ninguna importación de `auto_research/` |
+| Código de variables | Se copian nuestras funciones al pipeline y una prueba compara el resultado con el código de investigación |
+| Tiempo | ≈ 9–10 min en la PC de KSZ con las tres. En una VM no está medido |
+| Windows / VM | Debe correr en los dos (pathlib, nada que dependa de bash) |
+
+---
+
+## 10. Pruebas
+
+1. **Prueba rápida del circuito** (2 semillas, pocos árboles; minutos): que todo el camino funcione.
+2. **Carga de 2019 de a un mes** (201901–201912) y control de las variables contra el código de investigación.
+3. **Simulacros de fallas**: variable rota, columna que falta, dos meses en un archivo, id en notación científica.
+4. **Punta a punta 202001–202006** con 10 semillas (≈ 1 h; la lanza KSZ).
+
+---
+
+## 11. Registro de cambios de este documento
+
+- 06/12/2026: primera versión (revisión de cuestiones productivas, pedidos de KSZ del 06/12).
