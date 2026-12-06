@@ -43,6 +43,10 @@ def ensure_schema(ctx) -> bool:
 
 def prepare_store(ctx) -> Outcome:
     copied = ensure_schema(ctx)
+    # Las carpetas de entrada y salida también se crean acá (si se configuran fuera de la carpeta del pipeline,
+    # por ejemplo en config/pc_ksz.json, no existen de antemano).
+    ctx.settings.input_path.mkdir(parents=True, exist_ok=True)
+    ctx.settings.output_path.mkdir(parents=True, exist_ok=True)
     schema = ctx.store.read_schema()
     n = len(schema['columns'])
     return Outcome(f'Esquema {"copiado al almacén" if copied else "ya estaba en el almacén"}: {n} columnas, '
