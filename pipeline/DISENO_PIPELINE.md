@@ -197,6 +197,17 @@ código es `MAX_CHAINED` en `features/build.py`.)
   con una rota importante, porque reparar con el mes anterior puede tapar la señal de baja de los clientes que justo
   ese mes dejaron de usar algo (se les copia el valor de cuando todavía lo usaban). Costo: un modelo más por mes
   (~4–5 min); decidir si entra en el tiempo después de medir 202001–06 (febrero tardó 12,2 min).
+  Cambio de modelo en el mismo mes por calidad del dato (KSZ, 06/12: "que justo sea mucho mejor el otro porque
+  rompieron muchas cosas"). Regla a evaluar: si ese mes vienen rotas varias variables del top 20 de S1 (umbral a
+  calibrar, por ejemplo ≥3), la lista la manda un modelo reentrenado ese mes sin las rotas (segunda opción: la sombra).
+  Ventaja frente a esperar el resultado: se decide con el dato del mes, sin los 2 meses de demora de la clase.
+  S2 no protege, porque predice con los mismos datos rotos. Calibración: romper a propósito 1, 3 y 5 variables top en
+  2019 (juez jul–sep, semillas pareadas) y medir desde cuántas rotas conviene cambiar.
+- **Campeón y retador por desempeño medido** (opción, sin implementar; KSZ, 06/12). S1 manda por defecto. Un retador
+  (S2 o S3) pasa a mandar solo si le gana a S1 en 3 meses medidos seguidos por más de 1,9 M de media, y vuelve S1 si
+  el retador pierde 2 meses seguidos. El reporte muestra cada mes quién manda y por qué. Límites: se entera 2 meses
+  tarde y con 6 meses de 2020 probablemente no se active nunca. Por eso no reemplaza a la regla de calidad del dato,
+  que actúa el mismo mes.
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
