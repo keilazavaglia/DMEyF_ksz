@@ -1,0 +1,29 @@
+{
+ "s1_principal": {
+  "auc": 0.9224341188658799,
+  "ganancia_4100": 290950000.0,
+  "n_enviados": 4100,
+  "baja2_atrapadas": 367,
+  "baja2_total": 632,
+  "n_optimo": 4516,
+  "ganancia_optima": 296010000.0
+ },
+ "s2_congelada": {
+  "auc": 0.9215673765754572,
+  "ganancia_4100": 282150000.0,
+  "n_enviados": 4100,
+  "baja2_atrapadas": 359,
+  "baja2_total": 632,
+  "n_optimo": 4854,
+  "ganancia_optima": 291115000.0
+ },
+ "s3_sombra": {
+  "auc": 0.9242062576376603,
+  "ganancia_4100": 294250000.0,
+  "n_enviados": 4100,
+  "baja2_atrapadas": 370,
+  "baja2_total": 632,
+  "n_optimo": 3764,
+  "ganancia_optima": 300190000.0
+ }
+}

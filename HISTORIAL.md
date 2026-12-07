@@ -436,6 +436,14 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   completa el cuadro: ningún delta del resto mejora al 4m. → Se mantiene el 4m sin cambios. ~10 min.
   A corte 4.100 (el vigente; pedido de KSZ, mismas predicciones): +4,4 / −1,1 / +2,2 → media +1,83 M, pierde agosto:
   tampoco pasaría la regla. Control: a 3.900 reproduce el resultado original.
+
+- **07/12 — EXPLORATORIO, off the record: S1, S2 y S3 del pipeline en octubre 2019** (mes reservado; pedido de
+  KSZ; **no decide nada**). Código del pipeline tal cual sobre una copia del almacén
+  (`datos/pipeline/store_oct2019_offrecord`), 201910 como backtest, corte 4.100, 632 BAJA+2. S1 (201905–08):
+  **290,95 M**, AUC 0,9224 (máximo 296,0 M a N 4.516); S2 (congelada 201906–09): **282,15 M**, AUC 0,9216; S3
+  (sombra): **294,25 M**, AUC 0,9242 (máximo 300,2 M a N 3.764). La sombra le gana a S1 por 3,3 M en este mes; en
+  201911–202004 S1 ganó o empató todos los meses medidos. Un mes no cambia la estrategia principal.
+  Archivos: `auto_research/oct2019_offrecord/` (correr.py, resultado.json, log).
   Archivos: `auto_research/delta1_4m/` (plan, correr.py, resultado.json, log).
 
 ---

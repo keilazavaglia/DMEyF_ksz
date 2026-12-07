@@ -1,0 +1,7 @@
+﻿s1_principal predijo 201910 con 10 semillas (entrenadas con 201905–201908; 10 semillas entrenadas en 296 s); contacta 4,100 de 135,633; suma de probabilidades 4,869. (310 s)
+s2_congelada predijo 201910 con 10 semillas (entrenadas con 201906–201909; modelos ya guardados); contacta 4,100 de 135,633; suma de probabilidades 4,731. (14 s)
+s3_sombra predijo 201910 con 10 semillas (entrenadas con 201905–201908; 10 semillas entrenadas en 208 s); contacta 4,100 de 135,633; suma de probabilidades 6,131. (221 s)
+Medido: s1_principal 201910: 290.9 M, AUC 0.9224; s2_congelada 201910: 282.1 M, AUC 0.9216; s3_sombra 201910: 294.2 M, AUC 0.9242.
+s1_principal {'auc': 0.9224341188658799, 'ganancia_4100': 290950000.0, 'n_enviados': 4100, 'baja2_atrapadas': 367, 'baja2_total': 632, 'n_optimo': 4516, 'ganancia_optima': 296010000.0}
+s2_congelada {'auc': 0.9215673765754572, 'ganancia_4100': 282150000.0, 'n_enviados': 4100, 'baja2_atrapadas': 359, 'baja2_total': 632, 'n_optimo': 4854, 'ganancia_optima': 291115000.0}
+s3_sombra {'auc': 0.9242062576376603, 'ganancia_4100': 294250000.0, 'n_enviados': 4100, 'baja2_atrapadas': 370, 'baja2_total': 632, 'n_optimo': 3764, 'ganancia_optima': 300190000.0}
