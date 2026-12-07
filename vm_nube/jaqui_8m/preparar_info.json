@@ -1,0 +1,17 @@
+{
+ "train": [
+  201901,
+  201902,
+  201903,
+  201904,
+  201905,
+  201906,
+  201907,
+  201908
+ ],
+ "filas": 1017435,
+ "variables": 602,
+ "positivos": 10506,
+ "segundos_variables_pc": 16.5,
+ "segundos_dataset_pc": 8.8
+}

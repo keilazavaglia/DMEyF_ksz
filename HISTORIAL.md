@@ -554,6 +554,15 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   variables; sombra: 760; tampoco foto_mes ni clase). Clientes con ≤ 3 meses de antigüedad en 2019: 0,3–0,9 % por mes
   (373–1.258), 1 a 7 BAJA+2 por mes, tasa parecida al resto (0,1–1,0 % contra 0,4–0,6 %) → sacarlos no cambiaría nada.
   Tabla: `auto_research/rotura_50_4m/clientes_nuevos_2019.csv`.
+- **07/12 — Primera VM en Google Cloud: tiempo de la receta de Jaqui con 8 meses** (hilo de la VM; pedido de KSZ).
+  VM desde la plantilla de la cátedra `to-096ram-12vcpu` (e2, 12 vCPU, 92 GB, spot; Jupyter en `IP:8888`, guía
+  GoogleCloud_UBA2026.pdf pág. 17–25). Receta del 4m con hiperparámetros de Jaqui (252 hojas, 1.054 árboles), train
+  201901–08 (1,02 M filas), 10 semillas, sin sombra; solo tiempo. Variables 17 s y dataset 9 s (PC); **171 s por
+  semilla en la VM (167–173), 10 semillas 28,5 min**. Un mes ≈ 1 min fijo + 2,85 min por semilla: 4 semillas ≈ 12,5 min
+  (justo), 5 ya no entran, y no queda lugar para la segunda estrategia. → **No conviene: sigue el 4m** (KSZ: no ve
+  diferencia de ganancia con el 4m hasta abril 2020). Comparación en la PC salteada. El 4m (vigente) sigue sin medir en
+  la VM. Regla de KSZ: lo de la VM va aparte, en `vm_nube/` (datos en `C:/Users/keila/datos/vm_nube_*`).
+  Archivos: `vm_nube/jaqui_8m/` (resultado.md, log_vm.txt, scripts).
 
 ---
 

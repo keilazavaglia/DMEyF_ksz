@@ -1,0 +1,13 @@
+máquina: to-096ram-12vcpu-20261207-164842 | núcleos lógicos: 12 | lightgbm 4.7.0
+carga del train: 1 s | 1,017,435 filas x 602 variables
+semilla 100: 173 s | 1 semillas: 2.9 min acumulados
+semilla 101: 172 s | 2 semillas: 5.8 min acumulados
+semilla 102: 173 s | 3 semillas: 8.7 min acumulados
+semilla 103: 171 s | 4 semillas: 11.5 min acumulados
+semilla 104: 171 s | 5 semillas: 14.3 min acumulados
+semilla 105: 173 s | 6 semillas: 17.2 min acumulados
+semilla 106: 169 s | 7 semillas: 20.0 min acumulados
+semilla 107: 170 s | 8 semillas: 22.9 min acumulados
+semilla 108: 167 s | 9 semillas: 25.7 min acumulados
+semilla 109: 168 s | 10 semillas: 28.5 min acumulados
+LISTO | media por semilla 171 s | 10 semillas 28.5 min (sin armar variables)
