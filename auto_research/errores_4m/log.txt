@@ -1,0 +1,109 @@
+Grupos por mes: {
+ "201907": {
+  "TN": 125289,
+  "FP": 3313,
+  "BAJA+1 en lista": 401,
+  "TP": 386,
+  "FN": 270,
+  "otro": 194
+ },
+ "201908": {
+  "TN": 127233,
+  "FP": 3340,
+  "BAJA+1 en lista": 456,
+  "TP": 304,
+  "FN": 239,
+  "otro": 203
+ },
+ "201909": {
+  "TN": 128859,
+  "FP": 3397,
+  "BAJA+1 en lista": 371,
+  "TP": 332,
+  "FN": 283,
+  "otro": 177
+ }
+}
+Parte 1: FP contra TP ...
+                    variable  auc_juntos  auc_201907  auc_201908  auc_201909  mediana_FP   mediana_TP  vacio_%_FP  vacio_%_TP  fuerza  separa
+              mcuentas_saldo       0.663       0.669       0.666       0.652 -643.849976 -4267.330078       0.000       0.000   0.663    True
+           mcuenta_corriente       0.662       0.664       0.673       0.650 -550.309998 -3845.209961       0.000       0.000   0.662    True
+         mcuentas_saldo_lag1       0.632       0.639       0.632       0.625 -452.154999 -3504.669922       1.194       0.098   0.632    True
+      mcuenta_corriente_lag1       0.632       0.632       0.643       0.621 -437.195007 -2999.520020       1.194       0.098   0.632    True
+      mcuenta_corriente_lag2       0.602       0.611       0.603       0.592 -308.720001 -2035.785034       1.542       0.196   0.602    True
+  cprestamos_personales_lag2       0.399       0.382       0.401       0.415    0.000000     0.000000       1.542       0.196   0.601    True
+                mcaja_ahorro       0.601       0.599       0.599       0.603    0.185000     0.000000       0.000       0.000   0.601    True
+  mprestamos_personales_lag2       0.401       0.383       0.405       0.416    0.000000     0.000000       1.542       0.196   0.599   False
+mprestamos_personales_delta2       0.401       0.382       0.406       0.419   -0.090000    -0.040000      74.627      56.360   0.599   False
+  cprestamos_personales_lag1       0.404       0.385       0.408       0.420    0.000000     0.000000       1.194       0.098   0.596   False
+  mprestamos_personales_lag1       0.406       0.386       0.412       0.422    0.000000     0.000000       1.194       0.098   0.594   False
+         mcaja_ahorro_delta1       0.594       0.581       0.611       0.590   -0.416000    -0.696000      45.891      62.427   0.594   False
+         mcuentas_saldo_lag2       0.594       0.606       0.585       0.587  -81.269997 -1981.390015       1.542       0.196   0.594   False
+mprestamos_personales_delta1       0.408       0.387       0.413       0.428   -0.026000     0.000000      76.189      58.806   0.592   False
+           ctrx_quarter_lag2       0.410       0.407       0.422       0.401   15.000000    23.000000       1.542       0.196   0.590   False
+    cdescubierto_preacordado       0.588       0.603       0.566       0.591    1.000000     1.000000       0.000       0.000   0.588   False
+   mrentabilidad_annual_lag1       0.416       0.398       0.428       0.424 9048.599609 11438.400391       1.194       0.098   0.584   False
+        mrentabilidad_annual       0.418       0.399       0.426       0.430 8952.250000 11083.265625       0.000       0.000   0.582   False
+       Visa_Finiciomora_lag1       0.418       0.415       0.426       0.416   22.000000    22.000000      92.527      76.223   0.582   False
+            Visa_Finiciomora       0.421       0.415       0.416       0.430   22.000000    50.000000      91.532      76.321   0.579   False
+       cprestamos_personales       0.423       0.408       0.416       0.445    0.000000     0.000000       0.000       0.000   0.577   False
+           mcaja_ahorro_lag1       0.576       0.576       0.578       0.570    8.660000     0.000000       1.194       0.098   0.576   False
+     Visa_mpagominimo_delta2       0.424       0.410       0.428       0.435    0.000000     1.289000      70.448      59.295   0.576   False
+               ctarjeta_visa       0.576       0.590       0.567       0.569    1.000000     1.000000       0.000       0.000   0.576   False
+     Visa_mpagominimo_delta1       0.425       0.410       0.432       0.436    0.000000     0.578000      72.378      60.274   0.575   False
+Parte 2: FN contra TN y FN contra TP ...
+                        variable  auc_juntos  auc_201907  auc_201908  auc_201909  mediana_FN   mediana_TN  vacio_%_FN  vacio_%_TN  fuerza  separa
+                    ctrx_quarter       0.288       0.299       0.274       0.288   45.000000   103.000000       0.000       0.000   0.712    True
+                    mcaja_ahorro       0.300       0.307       0.290       0.303 2267.820068 13963.554688       0.000       0.000   0.700    True
+               ctrx_quarter_lag1       0.310       0.322       0.296       0.310   49.000000   103.000000       1.136       1.808   0.690    True
+     ctarjeta_visa_transacciones       0.313       0.321       0.317       0.300    2.000000     9.000000       0.000       0.000   0.687    True
+                 mpasivos_margen       0.314       0.323       0.302       0.317  302.785004   939.294983       0.000       0.000   0.686    True
+           mtarjeta_visa_consumo       0.321       0.322       0.329       0.314 2324.939941 11646.404297       0.000       0.000   0.679    True
+               mcaja_ahorro_lag1       0.326       0.348       0.303       0.326 2926.370117 14195.700195       1.136       1.808   0.674    True
+               ctrx_quarter_lag2       0.326       0.335       0.312       0.330   51.000000   103.000000       3.409       3.592   0.674    True
+               mcaja_ahorro_lag2       0.331       0.348       0.317       0.327 2619.020020 13517.490234       3.409       3.592   0.669    True
+                   mautoservicio       0.336       0.328       0.330       0.349    0.000000  3312.060059       0.000       0.000   0.664    True
+   ctarjeta_debito_transacciones       0.337       0.331       0.330       0.348    0.000000     3.000000       0.000       0.000   0.663    True
+                    cpayroll_trx       0.338       0.337       0.333       0.342    0.000000     1.000000       0.000       0.000   0.662    True
+                  Visa_cconsumos       0.338       0.344       0.348       0.324    3.000000     6.000000      27.020      11.500   0.662    True
+               ccomisiones_otras       0.338       0.357       0.325       0.332    6.000000     8.000000       0.000       0.000   0.662    True
+                        mpayroll       0.339       0.345       0.337       0.336    0.000000  8211.000000       0.000       0.000   0.661    True
+            mpasivos_margen_lag1       0.340       0.349       0.321       0.345  398.369995  1094.979980       1.136       1.808   0.660    True
+ctarjeta_visa_transacciones_lag1       0.342       0.355       0.346       0.327    3.000000     9.000000       1.136       1.808   0.658    True
+      mtarjeta_visa_consumo_lag1       0.345       0.352       0.353       0.332 2826.469971 11423.959961       1.136       1.808   0.655    True
+                 mpayroll_delta1       0.346       0.356       0.339       0.345   -0.167000    -0.001000      78.409      50.145   0.654    True
+             Visa_mconsumospesos       0.346       0.347       0.358       0.335 3053.860107  7202.660156      27.020      11.500   0.654    True
+FP contra TP {'auc_modelo_chico': 0.7450669353817995, 'auc_puntaje_4m': 0.2335068298429574, 'n_FP': 10050, 'n_TP': 1022}
+                    variable  ganancia_pct
+              mcuentas_saldo          5.93
+    cdescubierto_preacordado          5.64
+mprestamos_personales_delta2          3.97
+            Visa_Finiciomora          3.11
+           mcuenta_corriente          3.04
+       mcuentas_saldo_delta1          2.56
+       mcuentas_saldo_delta2          1.84
+      mactivos_margen_delta1          1.65
+                mcaja_ahorro          1.60
+          Master_Finiciomora          1.42
+    mcuenta_corriente_delta2          1.32
+    mcuenta_corriente_delta1          1.29
+        mrentabilidad_delta1          1.17
+         mcuentas_saldo_lag1          1.09
+ mrentabilidad_annual_delta1          1.07
+FN contra TN {'auc_modelo_chico': 0.8117109427609428, 'auc_puntaje_4m': 0.8354824284511785, 'n_FN': 792, 'n_TN': 60000}
+                                 variable  ganancia_pct
+                             ctrx_quarter          6.07
+                             mcaja_ahorro          2.34
+                        ctrx_quarter_lag2          2.34
+                          mpayroll_delta1          1.75
+              ctarjeta_visa_transacciones          1.67
+                          mpayroll_delta2          1.64
+                         Visa_mpagominimo          1.55
+                    mcuentas_saldo_delta2          1.38
+                                 mpayroll          1.29
+                    mtarjeta_visa_consumo          1.24
+             mprestamos_personales_delta1          1.16
+                          mpasivos_margen          0.93
+                   mactivos_margen_delta1          0.90
+                      mcaja_ahorro_delta2          0.88
+mttarjeta_visa_debitos_automaticos_delta2          0.87

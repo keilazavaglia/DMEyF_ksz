@@ -456,6 +456,14 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   bajas por mes. Archivos: `auto_research/ticket_debitos_4m/`; descriptivos en `exploratorio_variables/`
   (`relaciones.md`, `tickets_bajas.py`, `debitos_bajas.py`).
 
+- **07/12 — EXPLORATORIO: análisis de errores del 4m** (hilo de variables; pedido de KSZ, "sí"; plan `6ed23e3`).
+  Jul/ago/sep 2019, lista de 4.100, predicciones guardadas del juez. Por mes ~300–390 TP, ~240–280 FN, ~3.300 FP.
+  FP contra TP: 7 variables separan (saldo, cuenta corriente, caja de ahorro, préstamo): la baja atrapada está
+  vaciada y en rojo. Modelo chico FP/TP AUC 0,745 contra 0,766 del puntaje del 4m; FN/TN 0,81 contra 0,835 → **no
+  hay patrón que agregar**. Las FN no son invisibles (prob. mediana 0,084 contra 0,005 de los CONTINUA) pero se van
+  todavía activas (45 transacciones en el trimestre contra 13 de las TP). → Sin cambios; argumento para la defensa.
+  Archivos: `auto_research/errores_4m/` (plan, correr.py, conclusiones.md, resultados/).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
