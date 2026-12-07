@@ -42,3 +42,20 @@ Métricas que no deciden: Δ a 3.900, Δ AUC pareado (DUDOSO si en los 3 meses s
 
 ## Tiempo
 Control ~5 min + variante ~10 min. Corre Claude, en serie, con la PC libre.
+
+## Resultado (07/12, después de correr)
+
+Control: diferencia 0,00 (reproduce el 4m). **Descartado: pierde los tres meses.**
+
+| | Julio | Agosto | Septiembre | Media |
+|---|---|---|---|---|
+| Δ meseta | −4,6 M | −9,3 M | −8,0 M | **−7,30 M** |
+| Δ a 3.900 | +1,1 M | −14,3 M | −6,6 M | −6,60 M |
+| Δ top-5000 BAJA+2 | −7 | −6 | −6 | −6,3 |
+| Δ AUC por semilla (desvío) | −0,0008 (0,0010) | −0,0025 (0,0011) | −0,0023 (0,0011) | −0,0016 |
+
+El AUC baja más de 2 desvíos en agosto y septiembre. Lectura: las 21 (sobre todo mora y estado de tarjetas)
+**sí aportan** y las demás variables no las sustituyen. Sacarlas "para siempre" cuesta ~7 M por mes. Sacarlas
+solo el mes que lleguen rotas costaría menos, pero no se puede suponer que sea gratis: sigue reparar (regla de
+Jaqui, que las cubre si llegan con un solo valor). Si se quiere el caso real, queda la prueba reparar vs sacar con
+rotura inducida. Tiempo: ~11 min.

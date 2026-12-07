@@ -1,0 +1,8 @@
+﻿Hiperparámetros del modelo 4m: {'num_leaves': 163, 'learning_rate': 0.022734971736982447, 'min_data_in_leaf': 183, 'feature_fraction': 0.4866749523949905, 'bagging_fraction': 0.9073875504575317} árboles 275
+Variables que se sacan: Visa_Finiciomora, Visa_status, Master_Finiciomora, Visa_delinquency, Master_status, Master_delinquency, mcheques_emitidos_rechazados, ccheques_emitidos_rechazados, Visa_madelantopesos, cliente_vip, Master_madelantopesos, Visa_cadelantosefectivo, Visa_madelantodolares, mcheques_depositados_rechazados, Master_cadelantosefectivo, ccheques_depositados_rechazados, Master_madelantodolares, mcuenta_corriente_adicional, mplazo_fijo_pesos, mpayroll2, cpayroll2_trx
+referencia julio (201902-201905): 39 s, 602 variables
+referencia ago_sep (201903-201906): 38 s, 602 variables
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+sin_punto_ciego julio (201902-201905): 264 s, 521 variables
+sin_punto_ciego ago_sep (201903-201906): 323 s, 521 variables
+sin_punto_ciego: descartado | Δ meseta media -7.30 M (-4.6, -9.3, -8.0) | Δ 3.900 media -6.60 M | Δ AUC media -0.0016

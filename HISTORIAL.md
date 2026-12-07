@@ -534,6 +534,13 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   KSZ: unir detectores (R1 o Jaqui), "% no vacío" para variables código, o dejarlo como riesgo. Archivos:
   `auto_research/punto_ciego_r1/` (plan, correr.py, resultado.csv, conclusiones.md, log).
   Lista congelada de 21 (las 20 + Visa_delinquency, del borde, sumada por KSZ): `lista_punto_ciego.txt`.
+- **07/12 — Modelo 4m sin las 21 del punto ciego** (idea de KSZ: si llegan rotas, sacarlas del entrenamiento en vez
+  de repararlas; esta prueba es el peor caso, no tenerlas nunca; plan `2bed7f2` fijado antes). Juez jul/ago/sep,
+  10 semillas pareadas, control diferencia 0. Δ meseta −4,6 / −9,3 / −8,0 → **media −7,30 M: descartado** (pierde los
+  3 meses); Δ top-5000 −6,3; Δ AUC −0,0016 (más de 2 desvíos en ago y sep). → Las 21 aportan (mora y estado de
+  tarjetas) y nada las sustituye: no se sacan; sigue reparar con la regla de Jaqui (las cubre si llegan con un solo
+  valor). Pendiente opcional: reparar vs sacar solo el mes roto, con rotura inducida. Archivos:
+  `auto_research/sin_punto_ciego_4m/` (plan con resultado, correr.py, resultado.json, log).
 
 ---
 
