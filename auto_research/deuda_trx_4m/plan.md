@@ -59,3 +59,21 @@ Control: el 4m con este script, semilla 100, reproduce el guardado.
 ## Tiempo estimado
 
 Control \~5 min + variante \~10 min. Total \~15 min. Corre Claude, en serie, con la PC libre.
+
+## Resultado (07/12, agregado después de correr)
+
+Control: el modelo 4m con este script, semilla 100, reproduce el guardado (diferencia 0).
+
+| | Julio | Agosto | Septiembre | Media |
+| --- | --- | --- | --- | --- |
+| Δ meseta | −0,8 M | +1,5 M | −0,6 M | **+0,01 M** |
+| Δ a 3.900 | +4,4 M | +4,4 M | +1,1 M | +3,30 M |
+| Δ top-5000 BAJA+2 | −1 | 0 | +3 | +0,7 |
+| AUC (ref) | 0,9130 (0,9132) | 0,9139 (0,9143) | 0,9124 (0,9123) | Δ −0,0001 |
+
+**Veredicto: empate** (|media| < 1,9 M; pierde julio y septiembre en la meseta). Se mantiene el 4m. A corte 3.900
+gana los 3 meses (+3,30 M), pero la regla se decide con la meseta, que es la medida estable: a un N fijo, mover
+1 o 2 BAJA+2 de lugar cambia 1,1 M. Es la tercera prueba de deuda; la idea queda cerrada.
+
+Aparte (pregunta de KSZ, `errores_4m/deuda_lista.py`): dentro de la lista, el 85 % de las bajas atrapadas y el 71 %
+de las falsas alarmas están en rojo en la cuenta corriente, contra el 44 % de los CONTINUA fuera de la lista.

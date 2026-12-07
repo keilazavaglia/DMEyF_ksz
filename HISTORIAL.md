@@ -479,6 +479,15 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   Δ AUC −0,0002. → Se mantiene el 4m. Con la deuda total (+0,93 M), la idea "deuda" queda cerrada.
   Archivos: `auto_research/saldo_deuda_4m/`.
 
+- **07/12 — Modelo 4m + deuda por transacción** (hilo de variables; idea de KSZ, "deuda con trx"; plan `f4003d1`
+  fijado antes). deuda_trx = (cuenta corriente en rojo + saldos Visa y Master) ÷ (ctrx_quarter + 1), lag 1 y 2,
+  deltas relativos 1 y 2 (607 variables). En el borde de la lista separa casi igual que la deuda sola (0,673 contra
+  0,669): bajas atrapadas y falsas alarmas tienen las mismas transacciones (13 contra 12). Juez jul/ago/sep, control
+  diferencia 0. Δ meseta −0,8 / +1,5 / −0,6 → **media +0,01 M: empate**; Δ a 3.900 +3,30 M (gana los 3 meses a N
+  fijo, pero la regla va por meseta). → Se mantiene el 4m. Con deuda total y proporción de deuda, tres empates:
+  la idea "deuda" queda cerrada. Aparte: 85 % de las TP y 71 % de las FP están en rojo, contra 44 % de los
+  CONTINUA fuera (`errores_4m/deuda_lista.py`). Archivos: `auto_research/deuda_trx_4m/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
