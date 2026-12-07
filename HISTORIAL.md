@@ -464,6 +464,13 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   todavía activas (45 transacciones en el trimestre contra 13 de las TP). → Sin cambios; argumento para la defensa.
   Archivos: `auto_research/errores_4m/` (plan, correr.py, conclusiones.md, resultados/).
 
+- **07/12 — Modelo 4m + deuda total** (hilo de variables; pedido de KSZ, "ok probá"; plan `c185efe` fijado antes).
+  Idea del análisis de errores: dentro de la lista, estar en rojo separa a las bajas verdaderas de las falsas alarmas
+  (AUC 0,66). Una modificación: + deuda_total = rojo del saldo total + saldo Visa + saldo Master, su lag 1 y 2, deltas
+  relativos 1 y 2, y deuda ÷ sueldo (608 variables). Juez jul/ago/sep, 10 semillas pareadas, control diferencia 0.
+  Δ meseta +1,6 / −0,4 / +1,6 → **media +0,93 M: empate** (pierde agosto); Δ a 3.900 +2,93 M; Δ AUC +0,0001.
+  → Se mantiene el 4m. Archivos: `auto_research/deuda_total_4m/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

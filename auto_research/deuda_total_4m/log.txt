@@ -1,0 +1,7 @@
+Hiperparámetros del modelo 4m: {'num_leaves': 163, 'learning_rate': 0.022734971736982447, 'min_data_in_leaf': 183, 'feature_fraction': 0.4866749523949905, 'bagging_fraction': 0.9073875504575317} árboles 275
+referencia julio (201902-201905): 34 s, 602 variables
+referencia ago_sep (201903-201906): 36 s, 602 variables
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+deuda_total julio (201902-201905): 270 s, 608 variables
+deuda_total ago_sep (201903-201906): 276 s, 608 variables
+deuda_total: empate | Δ meseta media +0.93 M (+1.6, -0.4, +1.6) | Δ 3.900 media +2.93 M | Δ AUC media +0.0001
