@@ -429,6 +429,13 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   para medir tiempos y decidir el mínimo de semillas. Archivos: `pipeline/DISENO_PIPELINE.md` (diseño y decisiones),
   `pipeline/README.md`. Commits: `ff0e955`, `c2d936e`.
 
+- **07/12 — Modelo 4m + delta 1 del resto** (pedido de KSZ, "Hacelo"; plan `5bcbe03` fijado antes). Una
+  modificación contra el 4m: + delta 1 absoluto de las variables que no son montos (681 variables); juez jul/ago/sep,
+  10 semillas pareadas, control diferencia 0. Δ meseta +4,5 / −3,5 / +0,1 → **media +0,33 M: empate**; Δ a 3.900
+  +2,57 M; Δ AUC +0,0004 (dentro del ruido entre semillas, no DUDOSO). Con "deltas 1 y 2 de todas" (−1,57 M, 05/12)
+  completa el cuadro: ningún delta del resto mejora al 4m. → Se mantiene el 4m sin cambios. ~10 min.
+  Archivos: `auto_research/delta1_4m/` (plan, correr.py, resultado.json, log).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
