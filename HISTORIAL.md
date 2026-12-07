@@ -515,6 +515,10 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   3,5 %, cajeros 45 % → 32 %, más transferencias y venta de dólares). Idea abierta: delta del cliente − delta mediano
   del mes, pensada para 2020. Archivo: `exploratorio_2020/shock_actividad/resultados.md`.
 
+- **07/12 — Rojo ÷ deuda y tarjeta ÷ límite en 2020: cancelada** por KSZ a los pocos segundos ("igual es trampa,
+  debería descartarlas y ya"): empataron en el juez de 2019 y 2020 no las puede rescatar. Sin resultado. Script en
+  `exploratorio_2020/rojo_limite_2020/` por si se retoma.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
