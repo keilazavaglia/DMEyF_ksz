@@ -45,6 +45,12 @@ Métricas que no deciden: Δ a 3.900, AUC por mes, Δ AUC pareado (DUDOSO si en 
 - Delta 1 solo de las 20 variables más importantes: menos columnas, pero elegir por importancia con el mismo juez
   introduce sesgo de selección.
 
+## Agregado después del resultado (07/12, pedido de KSZ)
+
+Δ a corte fijo 4.100 (el vigente del pipeline) con las mismas predicciones, sin reentrenar (`corte4100.py`,
+`resultado_corte4100.json`): julio +4,4 M, agosto −1,1 M, septiembre +2,2 M, **media +1,83 M**. Pierde agosto y
+queda debajo de 1,9 M: aun juzgada a 4.100 no se adoptaría. Control: a 3.900 da lo mismo que `resultado.json`.
+
 ## Tiempo estimado
 
 Control ~5 min + variante ~10 min (dos ventanas de ~5 min). Total ~15 min. Corre Claude, en serie, con la PC

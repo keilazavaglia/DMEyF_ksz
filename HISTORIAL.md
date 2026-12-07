@@ -434,6 +434,8 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   10 semillas pareadas, control diferencia 0. Δ meseta +4,5 / −3,5 / +0,1 → **media +0,33 M: empate**; Δ a 3.900
   +2,57 M; Δ AUC +0,0004 (dentro del ruido entre semillas, no DUDOSO). Con "deltas 1 y 2 de todas" (−1,57 M, 05/12)
   completa el cuadro: ningún delta del resto mejora al 4m. → Se mantiene el 4m sin cambios. ~10 min.
+  A corte 4.100 (el vigente; pedido de KSZ, mismas predicciones): +4,4 / −1,1 / +2,2 → media +1,83 M, pierde agosto:
+  tampoco pasaría la regla. Control: a 3.900 reproduce el resultado original.
   Archivos: `auto_research/delta1_4m/` (plan, correr.py, resultado.json, log).
 
 ---
