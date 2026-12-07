@@ -52,3 +52,8 @@ Control: el 4m con este script, semilla 100, reproduce el guardado.
 ## Tiempo estimado
 
 Control \~5 min + variante \~10 min. Total \~15 min. Corre Claude, en serie, con la PC libre.
+
+## Cancelada (07/12)
+
+KSZ la canceló ("entonces no") al ver que repite información que el modelo ya tiene (casi el saldo de la Visa;
+correlación 0,90). Se frenó a los pocos segundos de arrancar, durante el control; no hay resultado.

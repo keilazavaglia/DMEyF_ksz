@@ -488,6 +488,11 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   la idea "deuda" queda cerrada. Aparte: 85 % de las TP y 71 % de las FP están en rojo, contra 44 % de los
   CONTINUA fuera (`errores_4m/deuda_lista.py`). Archivos: `auto_research/deuda_trx_4m/`.
 
+- **07/12 — Deuda menos cuenta corriente: CANCELADA antes de tener resultado** (idea de KSZ; plan `d406c4d`).
+  Tarjetas − cuenta corriente con signo, más lags y deltas. El control en 201906 mostró que ordena casi igual que
+  `Visa_msaldototal` (Spearman 0,90), que el modelo ya tiene; KSZ la canceló ("entonces no"). Sin resultado.
+  Archivos: `auto_research/deuda_menos_cc_4m/` (plan y script).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
