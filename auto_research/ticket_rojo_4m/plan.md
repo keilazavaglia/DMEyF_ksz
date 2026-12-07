@@ -17,3 +17,10 @@ confirmarla en otro mes.
 árboles ya combinan monto y cantidad en ramas. Alternativa no elegida: tickets con lags y deltas (100 columnas).
 
 Tiempo: control \~5 min + \~12 min cada una = \~30 min. Sin octubre ni 2020; el pipeline no se toca.
+
+## Resultado (07/12)
+
+Control: diferencia 0.
+- **tickets: empate**, +0,56 M (+1,5 / −1,7 / +1,9); a 3.900 +3,67 M; Δ AUC +0,0001; top-5000 −0,3.
+- **rojo_deuda: empate**, +0,29 M (+1,7 / −0,5 / −0,3); a 3.900 +3,30 M; Δ AUC +0,0001; top-5000 +1,3.
+Se mantiene el 4m.

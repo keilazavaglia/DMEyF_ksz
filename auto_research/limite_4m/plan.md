@@ -14,3 +14,8 @@ primera competencia entró en un paquete de \~20 variables (z013, −2,7 M) y qu
 - **Alternativa no elegida:** solo el mes (4 columnas); se suman lag y diferencias porque la idea es el cambio de uso.
 
 Tiempo: control \~5 min + variante \~12 min. Corre después de tickets y rojo ÷ deuda, en serie. Sin octubre ni 2020.
+
+## Resultado (07/12)
+
+Control: diferencia 0. **Empate**, +0,30 M (+0,7 / +0,4 / −0,2); a 3.900 +0,37 M; Δ AUC −0,0001; top-5000 +0,7.
+Gana julio y agosto por poco y pierde septiembre. Se mantiene el 4m.

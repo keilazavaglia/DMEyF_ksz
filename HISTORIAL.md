@@ -506,6 +506,15 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   descartado** (a 4.100: −9,5 M). Tarda 25,5 min por mes en la PC (10 semillas, sin sombra): no entra en 15.
   Decisión: no se lleva a la VM; sigue el 4m. Archivo: `auto_research/jaqui_v6_4m/`.
 
+- **07/12 — Tickets, rojo ÷ deuda y tarjeta ÷ límite sobre el 4m** (ideas de KSZ). Tickets de 20 productos (monto ÷
+  cantidad): **empate** +0,56 M. Rojo ÷ deuda total con lags y diferencias: **empate** +0,29 M. Saldo y consumo ÷
+  límite (Visa y Master, con lags y diferencias): **empate** +0,30 M. Se mantiene el 4m. Archivos:
+  `auto_research/ticket_rojo_4m/`, `auto_research/limite_4m/`.
+- **07/12 — Shock de actividad (descriptivo, exploratorio)** (pregunta de KSZ: ¿la devaluación cambió la actividad?).
+  En agosto 2019 los que se quedan casi no cambian (solo el saldo en dólares); en la cuarentena 2020 sí (cajas 25 % →
+  3,5 %, cajeros 45 % → 32 %, más transferencias y venta de dólares). Idea abierta: delta del cliente − delta mediano
+  del mes, pensada para 2020. Archivo: `exploratorio_2020/shock_actividad/resultados.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

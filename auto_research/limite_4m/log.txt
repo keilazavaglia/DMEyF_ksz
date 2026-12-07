@@ -1,0 +1,6 @@
+referencia julio (201902-201905): 44 s, 602 variables
+referencia ago_sep (201903-201906): 48 s, 602 variables
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+limite julio (201902-201905): 340 s, 622 variables
+limite ago_sep (201903-201906): 313 s, 622 variables
+limite: empate | Δ meseta media +0.30 M (+0.7, +0.4, -0.2) | Δ 3.900 media +0.37 M | Δ AUC media -0.0001 | top5k +0.7

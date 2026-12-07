@@ -1,0 +1,9 @@
+referencia julio (201902-201905): 34 s, 602 variables
+referencia ago_sep (201903-201906): 36 s, 602 variables
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+tickets julio (201902-201905): 278 s, 622 variables
+tickets ago_sep (201903-201906): 284 s, 622 variables
+tickets: empate | Δ meseta media +0.56 M (+1.5, -1.7, +1.9) | Δ 3.900 media +3.67 M | Δ AUC media +0.0001 | top5k -0.3
+rojo_deuda julio (201902-201905): 279 s, 607 variables
+rojo_deuda ago_sep (201903-201906): 279 s, 607 variables
+rojo_deuda: empate | Δ meseta media +0.29 M (+1.7, -0.5, -0.3) | Δ 3.900 media +3.30 M | Δ AUC media +0.0001 | top5k +1.3
