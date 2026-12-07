@@ -446,6 +446,16 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   Archivos: `auto_research/oct2019_offrecord/` (correr.py, resultado.json, log).
   Archivos: `auto_research/delta1_4m/` (plan, correr.py, resultado.json, log).
 
+- **07/12 — Modelo 4m + ticket de débitos automáticos** (hilo de variables; pedido de KSZ, "probá ticket promedio
+  de débitos"; plan `06c1fa8` fijado antes). Idea del mapa de relaciones y de mirar las bajas: la mediana del monto
+  por débito de los BAJA+2 es 75–216 $ en 201903–06 (y 111/431 en ago/sep) contra ~1.000 de los CONTINUA; solo el
+  20 % de las bajas tiene débitos en la cuenta. Una modificación: + ticket (mcuenta ÷ ccuenta_debitos_automaticos),
+  su lag 1 y 2 y deltas relativos 1 y 2 (607 variables). Juez jul/ago/sep, 10 semillas pareadas, control diferencia 0.
+  Δ meseta −1,8 / +1,3 / +0,0 → **media −0,18 M: empate**; Δ a 3.900 +1,47 M; Δ AUC −0,0003. → Se mantiene el 4m.
+  Lectura: la señal fuerte (dejó de tener débitos) el modelo ya la ve con la cantidad; el ticket afecta a ~120
+  bajas por mes. Archivos: `auto_research/ticket_debitos_4m/`; descriptivos en `exploratorio_variables/`
+  (`relaciones.md`, `tickets_bajas.py`, `debitos_bajas.py`).
+
 ---
 
 ## 5. Plantilla para nuevas entradas

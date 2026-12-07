@@ -63,3 +63,17 @@ Métricas que no deciden: Δ a 3.900, AUC por mes, Δ AUC pareado (DUDOSO si en 
 ## Tiempo estimado
 
 Control \~5 min + variante \~10 min. Total \~15 min. Corre Claude, en serie, con la PC libre.
+
+## Resultado (07/12, agregado después de correr)
+
+Control: el modelo 4m con este script, semilla 100, reproduce el guardado (diferencia 0).
+
+| | Julio | Agosto | Septiembre | Media |
+| --- | --- | --- | --- | --- |
+| Δ meseta | −1,8 M | +1,3 M | +0,0 M | **−0,18 M** |
+| Δ a 3.900 | −1,1 M | +1,1 M | +4,4 M | +1,47 M |
+| Δ top-5000 BAJA+2 | −3 | −1 | +3 | −0,3 |
+| AUC (ref) | 0,9131 (0,9132) | 0,9139 (0,9143) | 0,9121 (0,9123) | Δ −0,0003 |
+
+**Veredicto: empate** (|media| < 1,9 M). Se mantiene el 4m. Lo esperado en la autocrítica: el ticket afecta a pocas
+bajas (~120 por mes) y la señal fuerte, que dejó de tener débitos, el modelo ya la ve con la cantidad.
