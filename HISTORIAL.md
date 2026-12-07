@@ -493,6 +493,14 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   `Visa_msaldototal` (Spearman 0,90), que el modelo ya tiene; KSZ la canceló ("entonces no"). Sin resultado.
   Archivos: `auto_research/deuda_menos_cc_4m/` (plan y script).
 
+- **07/12 — Regresión logística sola y mezclada con el 4m** (pedido de KSZ). Logística L2 con las 50 variables más
+  importantes del 4m por ventana (imputación + indicador de vacío, recorte 1–99, log con signo en montos,
+  estandarizado; C por validación interna). Sola: **descartado** (−53,2 M, AUC −0,031). Mezcla por rangos 90/10:
+  **descartado** (−5,5 M, pierde los 3 meses); 80/20: **descartado** (−9,3 M). Solapamiento de listas 64–65 %; la
+  logística atrapa ~20 BAJA+2 que el 4m no ve contra ~65 al revés. Leverage sin clientes dominantes; el 1 % de mayor
+  Cook concentra el 91,6 % de la influencia y son 84,5 % bajas. Decisión: se mantiene el 4m; la idea de ensamble con un
+  modelo lineal queda cerrada. Archivo: `auto_research/logistica_4m/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

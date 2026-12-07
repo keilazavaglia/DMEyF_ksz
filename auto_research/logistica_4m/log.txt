@@ -1,0 +1,80 @@
+julio: C = 0.1, 79 s
+ago_sep: C = 0.01, 79 s
+logistica: descartado | Δ meseta media -53.15 M (-55.8, -52.2, -51.5) | Δ 3.900 media -46.57 M | Δ AUC media -0.0307
+mezcla_90_10: descartado | Δ meseta media -5.46 M (-4.4, -5.2, -6.8) | Δ 3.900 media -5.13 M | Δ AUC media -0.0009
+mezcla_80_20: descartado | Δ meseta media -9.29 M (-9.5, -7.6, -10.8) | Δ 3.900 media -6.97 M | Δ AUC media -0.0024
+{
+ "leverage_cook_julio": {
+  "clientes": 503521,
+  "parametros": 87,
+  "leverage_medio": 0.00013703730901697565,
+  "leverage_p99": 0.0020767098842454723,
+  "leverage_max": 0.03697831489562066,
+  "pct_cook_en_top_1pct": 91.6,
+  "pct_baja_en_top_1pct_cook": 84.5,
+  "pct_baja_en_total": 1.08,
+  "variables_extremas_top_1pct": [
+   [
+    "cdescubierto_preacordado",
+    1.75
+   ],
+   [
+    "ctarjeta_visa",
+    1.71
+   ],
+   [
+    "mcaja_ahorro",
+    1.63
+   ],
+   [
+    "mcaja_ahorro_lag1",
+    1.58
+   ],
+   [
+    "mtarjeta_visa_consumo",
+    1.58
+   ],
+   [
+    "mpasivos_margen",
+    1.3
+   ],
+   [
+    "Visa_delinquency",
+    1.26
+   ],
+   [
+    "mcuentas_saldo_lag1",
+    1.24
+   ],
+   [
+    "mcuentas_saldo",
+    1.22
+   ],
+   [
+    "Visa_mpagospesos",
+    1.19
+   ]
+  ]
+ },
+ "parecido_201907": {
+  "spearman_logistica_4m": 0.783,
+  "solapamiento_listas_4100_pct": 65.1,
+  "baja2_solo_logistica": 23,
+  "baja2_solo_4m": 69,
+  "baja2_en_las_dos": 317
+ },
+ "parecido_201908": {
+  "spearman_logistica_4m": 0.763,
+  "solapamiento_listas_4100_pct": 64.8,
+  "baja2_solo_logistica": 16,
+  "baja2_solo_4m": 63,
+  "baja2_en_las_dos": 241
+ },
+ "parecido_201909": {
+  "spearman_logistica_4m": 0.761,
+  "solapamiento_listas_4100_pct": 63.6,
+  "baja2_solo_logistica": 22,
+  "baja2_solo_4m": 62,
+  "baja2_en_las_dos": 270
+ }
+}

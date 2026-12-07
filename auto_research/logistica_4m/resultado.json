@@ -1,0 +1,641 @@
+{
+ "detalle": {
+  "julio": {
+   "train": [
+    201902,
+    201903,
+    201904,
+    201905
+   ],
+   "C_elegido": 0.1,
+   "grilla_validacion": {
+    "0.001": {
+     "meseta": 248402291,
+     "auc": 0.901315
+    },
+    "0.01": {
+     "meseta": 258867587,
+     "auc": 0.907755
+    },
+    "0.1": {
+     "meseta": 260491984,
+     "auc": 0.910004
+    },
+    "1.0": {
+     "meseta": 260490898,
+     "auc": 0.91008
+    }
+   },
+   "variables": [
+    "ctrx_quarter",
+    "mcaja_ahorro",
+    "ctarjeta_visa",
+    "mtarjeta_visa_consumo",
+    "Visa_Finiciomora_lag1",
+    "mcaja_ahorro_delta1",
+    "Visa_Finiciomora",
+    "mcuentas_saldo",
+    "mprestamos_personales_delta1",
+    "mcuenta_corriente",
+    "ctarjeta_visa_transacciones",
+    "cdescubierto_preacordado",
+    "mtarjeta_visa_consumo_delta1",
+    "mpayroll",
+    "Visa_mpagominimo",
+    "cpayroll_trx",
+    "mcuentas_saldo_delta1",
+    "mcaja_ahorro_lag1",
+    "mpayroll_delta1",
+    "mactivos_margen",
+    "Visa_status",
+    "mcuenta_corriente_delta1",
+    "cproductos",
+    "mprestamos_personales_delta2",
+    "mrentabilidad_annual_lag1",
+    "mrentabilidad_annual",
+    "Visa_mpagospesos",
+    "Master_Fvencimiento_lag1",
+    "Visa_mpagospesos_delta1",
+    "mcuentas_saldo_delta2",
+    "mactivos_margen_delta1",
+    "Visa_Fvencimiento",
+    "mprestamos_personales",
+    "mcuentas_saldo_lag1",
+    "mrentabilidad_annual_delta1",
+    "Master_fechaalta",
+    "cliente_antiguedad",
+    "Visa_msaldopesos_lag1",
+    "mcuenta_corriente_lag1",
+    "Visa_mpagominimo_lag1",
+    "ctrx_quarter_lag1",
+    "Visa_delinquency",
+    "mactivos_margen_lag1",
+    "Visa_mpagominimo_delta1",
+    "cliente_edad_lag1",
+    "mpasivos_margen",
+    "mrentabilidad_lag1",
+    "cliente_edad",
+    "mrentabilidad",
+    "mttarjeta_visa_debitos_automaticos_lag1"
+   ],
+   "coeficientes_mayores": [
+    [
+     "vacio_Visa_Finiciomora",
+     -2.051
+    ],
+    [
+     "ctrx_quarter",
+     -1.604
+    ],
+    [
+     "ctrx_quarter_lag1",
+     1.284
+    ],
+    [
+     "mpayroll",
+     -0.872
+    ],
+    [
+     "vacio_Visa_Finiciomora_lag1",
+     -0.821
+    ],
+    [
+     "vacio_mpayroll_delta1",
+     -0.667
+    ],
+    [
+     "vacio_mcuentas_saldo_delta1",
+     -0.659
+    ],
+    [
+     "mprestamos_personales",
+     -0.582
+    ],
+    [
+     "vacio_mprestamos_personales_delta1",
+     -0.522
+    ],
+    [
+     "vacio_mtarjeta_visa_consumo_delta1",
+     -0.438
+    ],
+    [
+     "vacio_Visa_mpagospesos",
+     0.394
+    ],
+    [
+     "vacio_mcaja_ahorro_delta1",
+     0.349
+    ],
+    [
+     "mtarjeta_visa_consumo",
+     -0.325
+    ],
+    [
+     "mcuentas_saldo",
+     -0.263
+    ],
+    [
+     "mcaja_ahorro",
+     -0.237
+    ]
+   ]
+  },
+  "leverage_cook_julio": {
+   "clientes": 503521,
+   "parametros": 87,
+   "leverage_medio": 0.00013703730901697565,
+   "leverage_p99": 0.0020767098842454723,
+   "leverage_max": 0.03697831489562066,
+   "pct_cook_en_top_1pct": 91.6,
+   "pct_baja_en_top_1pct_cook": 84.5,
+   "pct_baja_en_total": 1.08,
+   "variables_extremas_top_1pct": [
+    [
+     "cdescubierto_preacordado",
+     1.75
+    ],
+    [
+     "ctarjeta_visa",
+     1.71
+    ],
+    [
+     "mcaja_ahorro",
+     1.63
+    ],
+    [
+     "mcaja_ahorro_lag1",
+     1.58
+    ],
+    [
+     "mtarjeta_visa_consumo",
+     1.58
+    ],
+    [
+     "mpasivos_margen",
+     1.3
+    ],
+    [
+     "Visa_delinquency",
+     1.26
+    ],
+    [
+     "mcuentas_saldo_lag1",
+     1.24
+    ],
+    [
+     "mcuentas_saldo",
+     1.22
+    ],
+    [
+     "Visa_mpagospesos",
+     1.19
+    ]
+   ]
+  },
+  "ago_sep": {
+   "train": [
+    201903,
+    201904,
+    201905,
+    201906
+   ],
+   "C_elegido": 0.01,
+   "grilla_validacion": {
+    "0.001": {
+     "meseta": 190307435,
+     "auc": 0.884625
+    },
+    "0.01": {
+     "meseta": 196571649,
+     "auc": 0.888391
+    },
+    "0.1": {
+     "meseta": 195842934,
+     "auc": 0.888542
+    },
+    "1.0": {
+     "meseta": 196308523,
+     "auc": 0.888769
+    }
+   },
+   "variables": [
+    "ctrx_quarter",
+    "mcaja_ahorro",
+    "Visa_Finiciomora",
+    "ctarjeta_visa",
+    "mtarjeta_visa_consumo",
+    "mcaja_ahorro_delta1",
+    "ctarjeta_visa_transacciones",
+    "mcuentas_saldo",
+    "mprestamos_personales_delta2",
+    "mpayroll",
+    "mcuenta_corriente_delta2",
+    "mprestamos_personales_delta1",
+    "mcuenta_corriente",
+    "cdescubierto_preacordado",
+    "mtarjeta_visa_consumo_delta1",
+    "mcaja_ahorro_delta2",
+    "mcuentas_saldo_delta2",
+    "Visa_mpagominimo",
+    "mactivos_margen",
+    "Visa_mpagospesos",
+    "Visa_mpagospesos_delta2",
+    "mcuentas_saldo_delta1",
+    "cpayroll_trx",
+    "mcaja_ahorro_lag1",
+    "cproductos",
+    "mcuenta_corriente_lag2",
+    "Visa_status",
+    "mactivos_margen_delta2",
+    "ctrx_quarter_lag2",
+    "mtarjeta_visa_consumo_delta2",
+    "Visa_Fvencimiento_lag1",
+    "mrentabilidad_annual_delta2",
+    "mrentabilidad_annual_lag2",
+    "Visa_msaldototal",
+    "mpayroll_lag2",
+    "Visa_Fvencimiento",
+    "mpasivos_margen_lag2",
+    "Visa_mpagominimo_lag1",
+    "mcomisiones_delta2",
+    "mrentabilidad_annual",
+    "mcuentas_saldo_lag1",
+    "mpayroll_delta1",
+    "mactivos_margen_lag2",
+    "mcuenta_corriente_delta1",
+    "mrentabilidad",
+    "mpasivos_margen_delta2",
+    "Visa_mpagospesos_delta1",
+    "mpayroll_delta2",
+    "mttarjeta_visa_debitos_automaticos_lag2",
+    "mcuenta_corriente_lag1"
+   ],
+   "coeficientes_mayores": [
+    [
+     "ctrx_quarter",
+     -0.937
+    ],
+    [
+     "vacio_Visa_Finiciomora",
+     -0.724
+    ],
+    [
+     "mpayroll",
+     -0.676
+    ],
+    [
+     "ctrx_quarter_lag2",
+     0.674
+    ],
+    [
+     "mtarjeta_visa_consumo",
+     -0.43
+    ],
+    [
+     "vacio_Visa_mpagospesos",
+     0.417
+    ],
+    [
+     "vacio_mprestamos_personales_delta1",
+     0.391
+    ],
+    [
+     "vacio_mtarjeta_visa_consumo_delta1",
+     -0.367
+    ],
+    [
+     "vacio_mprestamos_personales_delta2",
+     0.323
+    ],
+    [
+     "vacio_Visa_mpagospesos_delta1",
+     0.307
+    ],
+    [
+     "mcaja_ahorro",
+     -0.295
+    ],
+    [
+     "vacio_mpayroll_delta2",
+     -0.291
+    ],
+    [
+     "vacio_mcuentas_saldo_delta2",
+     -0.279
+    ],
+    [
+     "Visa_mpagospesos",
+     0.263
+    ],
+    [
+     "mprestamos_personales_delta2",
+     -0.23
+    ]
+   ]
+  },
+  "parecido_201907": {
+   "spearman_logistica_4m": 0.783,
+   "solapamiento_listas_4100_pct": 65.1,
+   "baja2_solo_logistica": 23,
+   "baja2_solo_4m": 69,
+   "baja2_en_las_dos": 317
+  },
+  "parecido_201908": {
+   "spearman_logistica_4m": 0.763,
+   "solapamiento_listas_4100_pct": 64.8,
+   "baja2_solo_logistica": 16,
+   "baja2_solo_4m": 63,
+   "baja2_en_las_dos": 241
+  },
+  "parecido_201909": {
+   "spearman_logistica_4m": 0.761,
+   "solapamiento_listas_4100_pct": 63.6,
+   "baja2_solo_logistica": 22,
+   "baja2_solo_4m": 62,
+   "baja2_en_las_dos": 270
+  }
+ },
+ "logistica": {
+  "prueba": "logistica contra modelo 4m",
+  "meses_juez": [
+   201907,
+   201908,
+   201909
+  ],
+  "delta_201907": -55794669,
+  "delta_3900_201907": -42900000,
+  "delta_top5k_201907": -60,
+  "auc_201907": 0.883485,
+  "auc_ref_201907": 0.9132,
+  "delta_201908": -52192911,
+  "delta_3900_201908": -50600000,
+  "delta_top5k_201908": -55,
+  "auc_201908": 0.879913,
+  "auc_ref_201908": 0.914292,
+  "delta_201909": -51452899,
+  "delta_3900_201909": -46200000,
+  "delta_top5k_201909": -41,
+  "auc_201909": 0.884306,
+  "auc_ref_201909": 0.912271,
+  "delta_media": -53146826.333333336,
+  "delta_3900_media": -46566666.666666664,
+  "delta_top5k_media": -52.0,
+  "resultado": "descartado",
+  "metricas": {
+   "201907": {
+    "baja2_mes": 656,
+    "ganancia_3900_nuevo": 263450000,
+    "meseta_nuevo": 256901990,
+    "ganancia_max_nuevo": 264522500,
+    "pct_de_la_maxima_3900_nuevo": 0.374,
+    "auc_nuevo": 0.883485,
+    "recall_3900_nuevo": 0.514,
+    "precision_3900_nuevo": 0.086,
+    "ganancia_3900_ref": 306350000,
+    "meseta_ref": 312696659,
+    "ganancia_max_ref": 318972500,
+    "pct_de_la_maxima_3900_ref": 0.435,
+    "auc_ref": 0.9132,
+    "recall_3900_ref": 0.573,
+    "precision_3900_ref": 0.096,
+    "delta_ganancia_max": -54450000,
+    "delta_auc": -0.02972,
+    "delta_auc_por_semilla_media": -0.0282,
+    "delta_auc_desvio_semillas": 0.00097
+   },
+   "201908": {
+    "baja2_mes": 543,
+    "ganancia_3900_nuevo": 173250000,
+    "meseta_nuevo": 170422901,
+    "ganancia_max_nuevo": 175587500,
+    "pct_de_la_maxima_3900_nuevo": 0.297,
+    "auc_nuevo": 0.879913,
+    "recall_3900_nuevo": 0.47,
+    "precision_3900_nuevo": 0.065,
+    "ganancia_3900_ref": 223850000,
+    "meseta_ref": 222615812,
+    "ganancia_max_ref": 226682500,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.914292,
+    "recall_3900_ref": 0.554,
+    "precision_3900_ref": 0.077,
+    "delta_ganancia_max": -51095000,
+    "delta_auc": -0.03438,
+    "delta_auc_por_semilla_media": -0.0326,
+    "delta_auc_desvio_semillas": 0.0012
+   },
+   "201909": {
+    "baja2_mes": 615,
+    "ganancia_3900_nuevo": 207350000,
+    "meseta_nuevo": 205290056,
+    "ganancia_max_nuevo": 209742500,
+    "pct_de_la_maxima_3900_nuevo": 0.314,
+    "auc_nuevo": 0.884306,
+    "recall_3900_nuevo": 0.465,
+    "precision_3900_nuevo": 0.073,
+    "ganancia_3900_ref": 253550000,
+    "meseta_ref": 256742955,
+    "ganancia_max_ref": 262680000,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.912271,
+    "recall_3900_ref": 0.533,
+    "precision_3900_ref": 0.084,
+    "delta_ganancia_max": -52937500,
+    "delta_auc": -0.02797,
+    "delta_auc_por_semilla_media": -0.02624,
+    "delta_auc_desvio_semillas": 0.00055
+   }
+  },
+  "delta_auc_media": -0.03069,
+  "delta_ganancia_max_media": -52827500.0
+ },
+ "mezcla_90_10": {
+  "prueba": "mezcla_90_10 contra modelo 4m",
+  "meses_juez": [
+   201907,
+   201908,
+   201909
+  ],
+  "delta_201907": -4350813,
+  "delta_3900_201907": -1100000,
+  "delta_top5k_201907": -5,
+  "auc_201907": 0.911911,
+  "auc_ref_201907": 0.9132,
+  "delta_201908": -5196785,
+  "delta_3900_201908": -8800000,
+  "delta_top5k_201908": -5,
+  "auc_201908": 0.913256,
+  "auc_ref_201908": 0.914292,
+  "delta_201909": -6824838,
+  "delta_3900_201909": -5500000,
+  "delta_top5k_201909": 0,
+  "auc_201909": 0.911807,
+  "auc_ref_201909": 0.912271,
+  "delta_media": -5457478.666666667,
+  "delta_3900_media": -5133333.333333333,
+  "delta_top5k_media": -3.3333333333333335,
+  "resultado": "descartado",
+  "metricas": {
+   "201907": {
+    "baja2_mes": 656,
+    "ganancia_3900_nuevo": 305250000,
+    "meseta_nuevo": 308345846,
+    "ganancia_max_nuevo": 312290000,
+    "pct_de_la_maxima_3900_nuevo": 0.434,
+    "auc_nuevo": 0.911911,
+    "recall_3900_nuevo": 0.572,
+    "precision_3900_nuevo": 0.096,
+    "ganancia_3900_ref": 306350000,
+    "meseta_ref": 312696659,
+    "ganancia_max_ref": 318972500,
+    "pct_de_la_maxima_3900_ref": 0.435,
+    "auc_ref": 0.9132,
+    "recall_3900_ref": 0.573,
+    "precision_3900_ref": 0.096,
+    "delta_ganancia_max": -6682500,
+    "delta_auc": -0.00129,
+    "delta_auc_por_semilla_media": -0.00093,
+    "delta_auc_desvio_semillas": 9e-05
+   },
+   "201908": {
+    "baja2_mes": 543,
+    "ganancia_3900_nuevo": 215050000,
+    "meseta_nuevo": 217419027,
+    "ganancia_max_nuevo": 222640000,
+    "pct_de_la_maxima_3900_nuevo": 0.369,
+    "auc_nuevo": 0.913256,
+    "recall_3900_nuevo": 0.54,
+    "precision_3900_nuevo": 0.075,
+    "ganancia_3900_ref": 223850000,
+    "meseta_ref": 222615812,
+    "ganancia_max_ref": 226682500,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.914292,
+    "recall_3900_ref": 0.554,
+    "precision_3900_ref": 0.077,
+    "delta_ganancia_max": -4042500,
+    "delta_auc": -0.00104,
+    "delta_auc_por_semilla_media": -0.00077,
+    "delta_auc_desvio_semillas": 0.00013
+   },
+   "201909": {
+    "baja2_mes": 615,
+    "ganancia_3900_nuevo": 248050000,
+    "meseta_nuevo": 249918117,
+    "ganancia_max_nuevo": 254237500,
+    "pct_de_la_maxima_3900_nuevo": 0.376,
+    "auc_nuevo": 0.911807,
+    "recall_3900_nuevo": 0.525,
+    "precision_3900_nuevo": 0.083,
+    "ganancia_3900_ref": 253550000,
+    "meseta_ref": 256742955,
+    "ganancia_max_ref": 262680000,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.912271,
+    "recall_3900_ref": 0.533,
+    "precision_3900_ref": 0.084,
+    "delta_ganancia_max": -8442500,
+    "delta_auc": -0.00046,
+    "delta_auc_por_semilla_media": -0.00014,
+    "delta_auc_desvio_semillas": 7e-05
+   }
+  },
+  "delta_auc_media": -0.00093,
+  "delta_ganancia_max_media": -6389166.666666667
+ },
+ "mezcla_80_20": {
+  "prueba": "mezcla_80_20 contra modelo 4m",
+  "meses_juez": [
+   201907,
+   201908,
+   201909
+  ],
+  "delta_201907": -9492708,
+  "delta_3900_201907": -4400000,
+  "delta_top5k_201907": -14,
+  "auc_201907": 0.910189,
+  "auc_ref_201907": 0.9132,
+  "delta_201908": -7620908,
+  "delta_3900_201908": -7700000,
+  "delta_top5k_201908": -11,
+  "auc_201908": 0.911531,
+  "auc_ref_201908": 0.914292,
+  "delta_201909": -10761612,
+  "delta_3900_201909": -8800000,
+  "delta_top5k_201909": -4,
+  "auc_201909": 0.91073,
+  "auc_ref_201909": 0.912271,
+  "delta_media": -9291742.666666666,
+  "delta_3900_media": -6966666.666666667,
+  "delta_top5k_media": -9.666666666666666,
+  "resultado": "descartado",
+  "metricas": {
+   "201907": {
+    "baja2_mes": 656,
+    "ganancia_3900_nuevo": 301950000,
+    "meseta_nuevo": 303203951,
+    "ganancia_max_nuevo": 307477500,
+    "pct_de_la_maxima_3900_nuevo": 0.429,
+    "auc_nuevo": 0.910189,
+    "recall_3900_nuevo": 0.567,
+    "precision_3900_nuevo": 0.095,
+    "ganancia_3900_ref": 306350000,
+    "meseta_ref": 312696659,
+    "ganancia_max_ref": 318972500,
+    "pct_de_la_maxima_3900_ref": 0.435,
+    "auc_ref": 0.9132,
+    "recall_3900_ref": 0.573,
+    "precision_3900_ref": 0.096,
+    "delta_ganancia_max": -11495000,
+    "delta_auc": -0.00301,
+    "delta_auc_por_semilla_media": -0.00241,
+    "delta_auc_desvio_semillas": 0.00017
+   },
+   "201908": {
+    "baja2_mes": 543,
+    "ganancia_3900_nuevo": 216150000,
+    "meseta_nuevo": 214994904,
+    "ganancia_max_nuevo": 219835000,
+    "pct_de_la_maxima_3900_nuevo": 0.371,
+    "auc_nuevo": 0.911531,
+    "recall_3900_nuevo": 0.541,
+    "precision_3900_nuevo": 0.075,
+    "ganancia_3900_ref": 223850000,
+    "meseta_ref": 222615812,
+    "ganancia_max_ref": 226682500,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.914292,
+    "recall_3900_ref": 0.554,
+    "precision_3900_ref": 0.077,
+    "delta_ganancia_max": -6847500,
+    "delta_auc": -0.00276,
+    "delta_auc_por_semilla_media": -0.0022,
+    "delta_auc_desvio_semillas": 0.00024
+   },
+   "201909": {
+    "baja2_mes": 615,
+    "ganancia_3900_nuevo": 244750000,
+    "meseta_nuevo": 245981343,
+    "ganancia_max_nuevo": 249810000,
+    "pct_de_la_maxima_3900_nuevo": 0.371,
+    "auc_nuevo": 0.91073,
+    "recall_3900_nuevo": 0.52,
+    "precision_3900_nuevo": 0.082,
+    "ganancia_3900_ref": 253550000,
+    "meseta_ref": 256742955,
+    "ganancia_max_ref": 262680000,
+    "pct_de_la_maxima_3900_ref": 0.384,
+    "auc_ref": 0.912271,
+    "recall_3900_ref": 0.533,
+    "precision_3900_ref": 0.084,
+    "delta_ganancia_max": -12870000,
+    "delta_auc": -0.00154,
+    "delta_auc_por_semilla_media": -0.00095,
+    "delta_auc_desvio_semillas": 0.00013
+   }
+  },
+  "delta_auc_media": -0.00244,
+  "delta_ganancia_max_media": -10404166.666666666
+ }
+}

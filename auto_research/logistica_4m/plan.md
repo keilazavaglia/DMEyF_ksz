@@ -77,3 +77,31 @@ influencia total concentra el 1 % más influyente y en qué variables son extrem
 
 \~10 a 15 min (dos ventanas: armar variables, 1 semilla del 4m para elegir las 50, 5 logísticas por ventana). No
 hace falta el control de reproducción: la referencia es el 4m guardado y no se reentrena.
+
+## Resultado (07/12, agregado después de correr)
+
+C elegido en validación interna: 0,1 en julio (meseta 260,5 M) y 0,01 en agosto/septiembre (196,6 M).
+
+| | Julio | Agosto | Septiembre | Media | Δ 3.900 media | Δ AUC media | Δ top-5000 | Veredicto |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| logistica | −55,8 M | −52,2 M | −51,5 M | −53,15 M | −46,57 M | −0,0307 | −52 | **descartado** |
+| mezcla_90_10 | −4,4 M | −5,2 M | −6,8 M | −5,46 M | −5,13 M | −0,0009 | −3,3 | **descartado** |
+| mezcla_80_20 | −9,5 M | −7,6 M | −10,8 M | −9,29 M | −6,97 M | −0,0024 | −9,7 | **descartado** |
+
+**Parecido con el 4m** (lista de 4.100): correlación de rangos 0,78 / 0,76 / 0,76; listas compartidas 65 / 65 / 64 %.
+BAJA+2 que atrapa solo la logística: 23 / 16 / 22; solo el 4m: 69 / 63 / 62; las dos: 317 / 241 / 270. La logística
+aporta pocas bajas nuevas y pierde tres veces más: al mezclar, entra más ruido que señal.
+
+**Coeficientes mayores** (julio, variables estandarizadas): Visa_Finiciomora vacío −2,05 (no tener fecha de mora =
+tener Visa sin mora → menos chance), ctrx_quarter −1,60 con su lag1 +1,28 (lo que pesa es la **caída** de
+transacciones respecto del mes anterior), mpayroll −0,87 (cobrar el sueldo en el banco retiene).
+
+**Leverage y Cook** (julio, 503.521 filas, 87 parámetros): leverage medio 0,00014 (= 87 / 503.521, lo teórico), p99
+0,0021, máximo 0,037: ningún cliente domina por ser raro (los recortes 1–99 y el log lo evitan). La influencia sí
+está concentrada: el 1 % de clientes con mayor Cook acumula el **91,6 %** de la distancia de Cook total, y el 84,5 %
+de ellos son bajas (contra 1,08 % en el total): son las bajas que la logística no esperaba (residuo grande), extremas
+en ctarjeta_visa, mcaja_ahorro, consumo Visa, mpasivos_margen, Visa_delinquency y saldo. Para los árboles esto pesa
+poco (cortan por orden, no por distancia), así que no sugiere limpiar datos para el 4m.
+
+**Conclusión:** se confirma lo esperado. La logística sola no ve interacciones; mezclada, el 4m ya contiene casi todo
+lo que ella ve. Igual que la mezcla con la sombra (−6,2 M): un segundo modelo más débil y parecido resta.
