@@ -541,6 +541,19 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   tarjetas) y nada las sustituye: no se sacan; sigue reparar con la regla de Jaqui (las cubre si llegan con un solo
   valor). Pendiente opcional: reparar vs sacar solo el mes roto, con rotura inducida. Archivos:
   `auto_research/sin_punto_ciego_4m/` (plan con resultado, correr.py, resultado.json, log).
+- **07/12 — Rotura del 50 % y regla de KSZ** (diseño de KSZ; plan `ee8306a` fijado antes). Las 43 variables de
+  202006 (2020 solo para elegirlas, declarado) rotas en el 50 % de los clientes, con 0 o vacío, 1 mes (m) o 2 seguidos
+  (m−1 y m), en jul/ago/sep 2019; 4m entrenado una vez, 10 semillas. **Regla de KSZ:** solo variables con ≥ 80 % de
+  clientes con valor (12 de las 43, ~25 % del gain); rota si la cobertura cae a < 60 % de lo normal (en 2019 se mueven
+  < 1 punto por mes); se reparan solo los clientes sin valor que el mes anterior tenían valor. Control: el primer
+  intento frenó (julio 0,27; faltaba cargar 201904 para R1); corregido, diferencia 0. **Daño sin arreglar:** −18,5 /
+  −22,6 M (0; 1 mes / 2 seguidos) y −13,1 / −15,7 M (vacío). **Regla vs sin arreglar:** +11,6 (mantenido) / +11,6
+  (pierde septiembre por 2,4: no pasa) / +4,8 (mantenido) / +4,8 (mantenido); recupera 63 / 51 / 37 / 31 % del daño.
+  → La regla de KSZ conviene; el pipeline no se toca todavía (decisión de KSZ). Archivos: `auto_research/rotura_50_4m/`.
+- **07/12 — Lecturas cortas (pedido de KSZ):** `numero_de_cliente` **no** entra a ningún modelo del pipeline (4m: 602
+  variables; sombra: 760; tampoco foto_mes ni clase). Clientes con ≤ 3 meses de antigüedad en 2019: 0,3–0,9 % por mes
+  (373–1.258), 1 a 7 BAJA+2 por mes, tasa parecida al resto (0,1–1,0 % contra 0,4–0,6 %) → sacarlos no cambiaría nada.
+  Tabla: `auto_research/rotura_50_4m/clientes_nuevos_2019.csv`.
 
 ---
 

@@ -1,0 +1,15 @@
+﻿Elegibles para la regla (12): active_quarter, internet, mrentabilidad, mrentabilidad_annual, mcomisiones, mactivos_margen, mpasivos_margen, mcuentas_saldo, ctarjeta_visa_transacciones, mtarjeta_visa_consumo, ccomisiones_otras, mcomisiones_otras
+julio (201902-201905): 10 semillas en 305 s
+  201907: 9 versiones predichas
+ago_sep (201903-201906): 10 semillas en 258 s
+  201908: 9 versiones predichas
+  201909: 9 versiones predichas
+Regla: marcó las 12 elegibles en todos los meses rotos
+CONTROL sano vs 4m guardado (10 semillas): diferencia máxima 2.70e-01
+python.exe : El control no reproduce el 4m guardado: se frena antes de juzgar.
+En línea: 1 Carácter: 351
++ ... Desktop/py; & .venv/Scripts/python.exe -u auto_research/rotura_50_4m/ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (El control no r...ntes de juzgar.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

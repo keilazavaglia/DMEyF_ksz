@@ -49,3 +49,28 @@ las 12 elegibles en cada mes roto.
 
 ## Tiempo
 ~15 min (entrenar 10 semillas × 2 ventanas + 9 versiones de predicción por mes). Corre Claude, en serie.
+
+## Resultado (07/12, después de correr)
+
+Primera corrida: el control frenó (julio, diferencia 0,27): el script no cargaba 201904 y R1 dejaba vacías las rotas
+reales de 201905 en vez de repararlas. Se corrigió (carga m−3) y se repitió julio; agosto y septiembre (control 0)
+se reutilizaron. Control final: **diferencia 0**. La regla marcó las 12 elegibles en todos los meses rotos.
+Log del intento fallido: `log_control_fallido.txt`.
+
+Δ meseta en M (julio, agosto, septiembre → media):
+
+| Caso | Daño: sin arreglar vs sano | Regla KSZ vs sin arreglar | Regla KSZ vs sano | Recupera |
+|---|---|---|---|---|
+| 0, 1 mes | −30,7 / −23,1 / −1,7 → **−18,5** | +17,6 / +16,1 / +1,1 → **+11,6 (mantenido)** | −6,9 | 63 % |
+| 0, 2 seguidos | −34,3 / −23,7 / −9,9 → **−22,6** | +21,4 / +15,8 / −2,4 → **+11,6 (pierde sep: no pasa)** | −11,1 | 51 % |
+| vacío, 1 mes | −13,5 / −13,2 / −12,7 → **−13,1** | +0,8 / +4,8 / +8,8 → **+4,8 (mantenido)** | −8,3 | 37 % |
+| vacío, 2 seguidos | −17,3 / −13,5 / −16,3 → **−15,7** | +5,6 / +5,9 / +2,9 → **+4,8 (mantenido)** | −10,9 | 31 % |
+
+Δ top-5000 de la regla vs sin arreglar: +11 / +14,7 / +4 / +4. La marca DUDOSO (AUC sube > 2 desvíos) de "0, 2
+seguidos" es esperable acá (la reparación devuelve información real), no un artefacto.
+
+**Lectura.** (1) Una rotura del 50 % **sí daña** (−13 a −23 M por mes), más con 0 que con vacío y más con 2 meses.
+(2) La regla de KSZ **conviene** en 3 de 4 casos por la regla fijada; en "0, 2 seguidos" gana +11,6 M de media pero
+pierde septiembre por 2,4 M, así que no pasa la regla tal cual. (3) Recupera entre un tercio y dos tercios del daño:
+lo que queda viene de las 31 variables no elegibles (no se tocan) y de las bajas reales "reparadas" con el valor
+viejo. (4) Con 0 recupera más que con vacío: el 0 en saldo se parece a una baja y la regla lo saca.

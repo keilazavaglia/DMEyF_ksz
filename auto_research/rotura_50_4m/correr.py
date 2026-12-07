@@ -95,6 +95,9 @@ def main():
     versiones = ['sano'] + [f'{f}_{p}_{a}' for f in FORMAS for p in PATRONES for a in ARREGLOS]
     marcas = {}
     for ventana, (train, meses) in ts.VENTANAS.items():
+        if all((SALIDA / v / f'semillas_{m}.npy').exists() for v in versiones for m in meses):
+            print(f'{ventana}: ya predicho, se reutiliza', flush=True)
+            continue
         t = time.perf_counter()
         X, y, w, nombres, _ = rc.leer('referencia', train, [], clases, rotas)
         ds = lgb.Dataset(X, label=y, weight=w, feature_name=nombres, params=o4.DSP, free_raw_data=True).construct()
@@ -104,8 +107,12 @@ def main():
               flush=True)
         for m in meses:
             m1, m2 = rp.mes_mas(m, -1), rp.mes_mas(m, -2)
-            base = {x: pd.read_parquet(rp.HISTORIA / f'{x}.parquet').set_index('numero_de_cliente') for x in (m2, m1, m)}
+            # Arreglo tras el control fallido (07/12): se carga también m-3 para que R1 repare m-2 con su mes
+            # anterior (201905 está roto y se repara con 201904), igual que en el 4m guardado.
+            m3 = rp.mes_mas(m, -3)
+            base = {x: pd.read_parquet(rp.HISTORIA / f'{x}.parquet').set_index('numero_de_cliente') for x in (m3, m2, m1, m)}
             rp.reparar(base, rotas, 'R1')
+            del base[m3]
             for v in versiones:
                 md = dict(base)
                 if v != 'sano':
