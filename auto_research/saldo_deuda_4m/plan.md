@@ -64,3 +64,18 @@ reproduce el guardado.
 ## Tiempo estimado
 
 Control \~5 min + variante \~10 min. Total \~15 min. Corre Claude, en serie, con la PC libre.
+
+## Resultado (07/12, agregado después de correr)
+
+Control: el modelo 4m con este script, semilla 100, reproduce el guardado (diferencia 0).
+
+| | Julio | Agosto | Septiembre | Media |
+| --- | --- | --- | --- | --- |
+| Δ meseta | −0,9 M | +0,1 M | +0,4 M | **−0,12 M** |
+| Δ a 3.900 | 0,0 M | −2,2 M | +1,1 M | −0,37 M |
+| Δ top-5000 BAJA+2 | +1 | 0 | −2 | −0,3 |
+| AUC (ref) | 0,9135 (0,9132) | 0,9135 (0,9143) | 0,9122 (0,9123) | Δ −0,0002 |
+
+**Veredicto: empate** (|media| < 1,9 M). Se mantiene el 4m. Aunque sola separa muy bien (mediana 0,98 en BAJA+2
+contra 0,33 en CONTINUA), no le agrega nada al modelo: ya separa a esos clientes combinando caja de ahorro,
+cuenta corriente y tarjetas.

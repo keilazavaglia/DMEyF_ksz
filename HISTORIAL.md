@@ -471,6 +471,14 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   Δ meseta +1,6 / −0,4 / +1,6 → **media +0,93 M: empate** (pierde agosto); Δ a 3.900 +2,93 M; Δ AUC +0,0001.
   → Se mantiene el 4m. Archivos: `auto_research/deuda_total_4m/`.
 
+- **07/12 — Modelo 4m + proporción de deuda ("saldo sobre deuda")** (hilo de variables; idea de KSZ; plan `2253a37`
+  fijado antes). prop_deuda = deuda ÷ (plata + deuda), con plata = caja de ahorro + dólares + cuenta corriente
+  positiva y deuda = cuenta corriente en rojo + saldos Visa y Master; más lag 1 y 2 y deltas absolutos 1 y 2 (607
+  variables). Sola separa mucho en 201906 (mediana 0,98 BAJA+2 contra 0,33 CONTINUA). Juez jul/ago/sep, 10 semillas
+  pareadas, control diferencia 0. Δ meseta −0,9 / +0,1 / +0,4 → **media −0,12 M: empate**; Δ a 3.900 −0,37 M;
+  Δ AUC −0,0002. → Se mantiene el 4m. Con la deuda total (+0,93 M), la idea "deuda" queda cerrada.
+  Archivos: `auto_research/saldo_deuda_4m/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
