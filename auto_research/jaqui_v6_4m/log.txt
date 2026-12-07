@@ -1,0 +1,7 @@
+CONTROL modelo 4m semilla 100: diferencia máxima 0.00e+00
+Hiperparámetros de Jaqui: {'num_leaves': 252, 'learning_rate': 0.01463454808006292, 'min_data_in_leaf': 42, 'feature_fraction': 0.6489050356246199, 'bagging_fraction': 0.8642280090307868} árboles 1054
+ventana6 julio (201901-201905): 1325 s, 602 variables
+julio: 22.1 min (armado de datos + 10 semillas)
+ventana6 ago_sep (201901-201906): 1529 s, 602 variables
+ago_sep: 25.5 min (armado de datos + 10 semillas)
+jaqui_v6: descartado | Δ meseta media -8.59 M (-2.7, -16.6, -6.5) | Δ 4.100 (-4.6, -18.7, -5.2) | Δ 3.900 media -6.60 M | Δ AUC media -0.0019 | tiempos {'julio': {'train': [201901, 201902, 201903, 201904, 201905], 'meses_train': 5, 'minutos': 22.1}, 'ago_sep': {'train': [201901, 201902, 201903, 201904, 201905, 201906], 'meses_train': 6, 'minutos': 25.5}}

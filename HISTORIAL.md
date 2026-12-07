@@ -501,6 +501,11 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   Cook concentra el 91,6 % de la influencia y son 84,5 % bajas. Decisión: se mantiene el 4m; la idea de ensamble con un
   modelo lineal queda cerrada. Archivo: `auto_research/logistica_4m/`.
 
+- **07/12 — Receta con hiperparámetros de Jaqui y ventana de 6 meses contra el 4m** (pedido de KSZ, para decidir si
+  probarla en la VM). 252 hojas, 1.054 árboles, train 201901–05/06. Juez: −2,7 / −16,6 / −6,5 M → **media −8,6 M,
+  descartado** (a 4.100: −9,5 M). Tarda 25,5 min por mes en la PC (10 semillas, sin sombra): no entra en 15.
+  Decisión: no se lleva a la VM; sigue el 4m. Archivo: `auto_research/jaqui_v6_4m/`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

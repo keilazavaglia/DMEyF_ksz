@@ -54,3 +54,17 @@ contando la sombra. Si gana pero no entra, la decisión de bajar semillas o saca
 
 Control \~5 min + julio \~17 min + agosto/septiembre \~20 min = **\~45 min a 1 hora**. Corre Claude, en serie, con la
 PC libre.
+
+## Resultado (07/12, agregado después de correr)
+
+Control: diferencia 0. **Descartado.**
+
+| | Julio | Agosto | Septiembre | Media |
+| --- | --- | --- | --- | --- |
+| Δ meseta | −2,7 M | −16,6 M | −6,5 M | **−8,59 M** |
+| Δ a 4.100 | −4,6 M | −18,7 M | −5,2 M | −9,5 M |
+| Δ top-5000 BAJA+2 | −4 | −15 | 0 | −6,3 |
+| AUC (4m) | 0,9083 (0,9132) | 0,9134 (0,9143) | 0,9123 (0,9123) | Δ −0,0019 |
+
+Tiempo real (armado de datos + 10 semillas): julio (5 meses) 22,1 min; agosto/septiembre (6 meses) **25,5 min**.
+No entra en 15 min. Pierde los 3 meses: con 6 meses el modelo grande no rinde; no vale la pena llevarlo a la VM.

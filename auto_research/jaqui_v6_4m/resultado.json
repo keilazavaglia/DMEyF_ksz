@@ -1,0 +1,136 @@
+{
+ "prueba": "receta Jaqui con 6 meses contra modelo 4m",
+ "meses_juez": [
+  201907,
+  201908,
+  201909
+ ],
+ "delta_201907": -2703259,
+ "delta_3900_201907": 0,
+ "delta_top5k_201907": -4,
+ "auc_201907": 0.908305,
+ "auc_ref_201907": 0.9132,
+ "delta_201908": -16625159,
+ "delta_3900_201908": -16500000,
+ "delta_top5k_201908": -15,
+ "auc_201908": 0.913361,
+ "auc_ref_201908": 0.914292,
+ "delta_201909": -6450750,
+ "delta_3900_201909": -3300000,
+ "delta_top5k_201909": 0,
+ "auc_201909": 0.91226,
+ "auc_ref_201909": 0.912271,
+ "delta_media": -8593056.0,
+ "delta_3900_media": -6600000.0,
+ "delta_top5k_media": -6.333333333333333,
+ "resultado": "descartado",
+ "metricas": {
+  "201907": {
+   "baja2_mes": 656,
+   "ganancia_3900_nuevo": 306350000,
+   "meseta_nuevo": 309993400,
+   "ganancia_max_nuevo": 314957500,
+   "pct_de_la_maxima_3900_nuevo": 0.435,
+   "auc_nuevo": 0.908305,
+   "recall_3900_nuevo": 0.573,
+   "precision_3900_nuevo": 0.096,
+   "ganancia_3900_ref": 306350000,
+   "meseta_ref": 312696659,
+   "ganancia_max_ref": 318972500,
+   "pct_de_la_maxima_3900_ref": 0.435,
+   "auc_ref": 0.9132,
+   "recall_3900_ref": 0.573,
+   "precision_3900_ref": 0.096,
+   "delta_ganancia_max": -4015000,
+   "delta_auc": -0.00489,
+   "delta_auc_por_semilla_media": -0.00545,
+   "delta_auc_desvio_semillas": 0.0014
+  },
+  "201908": {
+   "baja2_mes": 543,
+   "ganancia_3900_nuevo": 207350000,
+   "meseta_nuevo": 205990653,
+   "ganancia_max_nuevo": 212712500,
+   "pct_de_la_maxima_3900_nuevo": 0.356,
+   "auc_nuevo": 0.913361,
+   "recall_3900_nuevo": 0.527,
+   "precision_3900_nuevo": 0.073,
+   "ganancia_3900_ref": 223850000,
+   "meseta_ref": 222615812,
+   "ganancia_max_ref": 226682500,
+   "pct_de_la_maxima_3900_ref": 0.384,
+   "auc_ref": 0.914292,
+   "recall_3900_ref": 0.554,
+   "precision_3900_ref": 0.077,
+   "delta_ganancia_max": -13970000,
+   "delta_auc": -0.00093,
+   "delta_auc_por_semilla_media": -0.00173,
+   "delta_auc_desvio_semillas": 0.00142
+  },
+  "201909": {
+   "baja2_mes": 615,
+   "ganancia_3900_nuevo": 250250000,
+   "meseta_nuevo": 250292205,
+   "ganancia_max_nuevo": 253220000,
+   "pct_de_la_maxima_3900_nuevo": 0.379,
+   "auc_nuevo": 0.91226,
+   "recall_3900_nuevo": 0.528,
+   "precision_3900_nuevo": 0.083,
+   "ganancia_3900_ref": 253550000,
+   "meseta_ref": 256742955,
+   "ganancia_max_ref": 262680000,
+   "pct_de_la_maxima_3900_ref": 0.384,
+   "auc_ref": 0.912271,
+   "recall_3900_ref": 0.533,
+   "precision_3900_ref": 0.084,
+   "delta_ganancia_max": -9460000,
+   "delta_auc": -1e-05,
+   "delta_auc_por_semilla_media": -0.00056,
+   "delta_auc_desvio_semillas": 0.00112
+  }
+ },
+ "delta_auc_media": -0.00194,
+ "delta_ganancia_max_media": -9148333.333333334,
+ "delta_4100": {
+  "201907": {
+   "media": -4620000.0,
+   "desvio": 5753746.605473689,
+   "gana_semillas": 2
+  },
+  "201908": {
+   "media": -18700000.0,
+   "desvio": 7043436.661176134,
+   "gana_semillas": 0
+  },
+  "201909": {
+   "media": -5170000.0,
+   "desvio": 7428869.36215734,
+   "gana_semillas": 3
+  }
+ },
+ "tiempos": {
+  "julio": {
+   "train": [
+    201901,
+    201902,
+    201903,
+    201904,
+    201905
+   ],
+   "meses_train": 5,
+   "minutos": 22.1
+  },
+  "ago_sep": {
+   "train": [
+    201901,
+    201902,
+    201903,
+    201904,
+    201905,
+    201906
+   ],
+   "meses_train": 6,
+   "minutos": 25.5
+  }
+ }
+}
