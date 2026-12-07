@@ -519,6 +519,21 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   debería descartarlas y ya"): empataron en el juez de 2019 y 2020 no las puede rescatar. Sin resultado. Script en
   `exploratorio_2020/rojo_limite_2020/` por si se retoma.
 
+- **07/12 — Rotas en el pipeline: por ahora sigue la regla de Jaqui** (hilo "Pipeline rotas"; KSZ: "por ahora quedamos
+  con regla de jaqui en pipeline, pero necesito probar cosas"). Detector de Jaqui (un solo valor para todos) y su
+  reparación (mes anterior sin tope) en S1, S2 y sombra; R1 sigue en puntos a revisar. Tope de 4 meses de R1: KSZ
+  "tope descartado" como tema (nunca se activó en 2020). Aclarado: R1 no marca todo lo que marca Jaqui (una variable
+  rota a un valor constante ≠ 0 no la ve); cada detector ve algo que el otro no.
+- **07/12 — Punto ciego del detector R1 (descriptivo, 2019)** (pedido de KSZ; plan `31b70e3` fijado antes). Variables
+  con nivel normal < 1.000 clientes con valor ≠ 0 (últimos 6 meses, 201904–09), que R1 nunca puede marcar, y su gain en
+  el 4m congelado (10 semillas). **20 variables, 5,4 % del gain** → por la regla (≥ 1 %) R1 solo no alcanza.
+  Candidatas: **Visa_Finiciomora** (2,5 %, puesto 11), **Visa_status** (1,7 %, 16), **Master_Finiciomora** (0,4 %, 49);
+  cerca Master_status y Master_delinquency. Son mora y estado de tarjetas: el 0 es un código (Visa_status 0 = abierta,
+  96 %), así que "% ≠ 0" no sirve para ellas. Cambio declarado tras la primera pasada: el nivel con 9 meses daba por
+  ciegas a transferencias recibidas y mobile app (≈0 hasta 201905–06, > 50 % después), que R1 sí ve. Opciones para
+  KSZ: unir detectores (R1 o Jaqui), "% no vacío" para variables código, o dejarlo como riesgo. Archivos:
+  `auto_research/punto_ciego_r1/` (plan, correr.py, resultado.csv, conclusiones.md, log).
+
 ---
 
 ## 5. Plantilla para nuevas entradas

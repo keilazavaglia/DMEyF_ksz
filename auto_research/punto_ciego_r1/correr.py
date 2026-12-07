@@ -29,7 +29,12 @@ tabla = pd.DataFrame({
     'pct_min': frac.min(axis=1) * 100,
     'pct_max': frac.max(axis=1) * 100,
 })
-tabla['clientes_con_valor'] = (frac.median(axis=1) * n_med).round().astype(int)
+# Cambio después de la primera pasada (ver conclusiones.md): transferencias recibidas y mobile app valen ~0
+# en 201901-05 y >50 % desde 201906-07. La mediana de 9 meses las daba por ciegas, pero R1 mira los últimos
+# 6 meses sanos, así que el grupo se arma con 201904-201909 (lo que R1 vería al entrar a 2020 está aún más arriba).
+tabla['pct_9m'] = tabla['pct_con_valor']
+tabla['pct_con_valor'] = frac[MESES[-6:]].median(axis=1) * 100
+tabla['clientes_con_valor'] = (frac[MESES[-6:]].median(axis=1) * n_med).round().astype(int)
 tabla['grupo'] = np.select(
     [tabla['clientes_con_valor'] == 0, tabla['clientes_con_valor'] < MIN_CLIENTES,
      tabla['clientes_con_valor'] < BORDE],
@@ -65,6 +70,6 @@ print('\nClientes por mes (mediana):', int(n_med))
 print(res.round(3).to_string())
 for gname in ['punto ciego', 'borde', 'siempre cero']:
     print(f'\n== {gname}')
-    print(tabla[tabla.grupo == gname][['pct_con_valor', 'pct_min', 'pct_max', 'clientes_con_valor',
+    print(tabla[tabla.grupo == gname][['pct_con_valor', 'pct_9m', 'pct_min', 'pct_max', 'clientes_con_valor',
                                        'gain_pct', 'puesto']].round(3).to_string())
 print('\nGain de columnas sin variable cruda:', round(float(gain.loc['(otras)'].mean()) if '(otras)' in gain.index else 0, 3))

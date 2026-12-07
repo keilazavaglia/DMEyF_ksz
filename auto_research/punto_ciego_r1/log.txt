@@ -1,0 +1,61 @@
+﻿201901 123916 clientes
+201902 125020 clientes
+201903 125622 clientes
+201904 126116 clientes
+201905 126763 clientes
+201906 128370 clientes
+201907 129853 clientes
+201908 131775 clientes
+201909 133419 clientes
+semillas: 10
+
+Clientes por mes (mediana): 126763
+             variables  gain_total  mejor_puesto
+grupo                                           
+borde               11       0.569            58
+punto ciego         20       5.363            11
+visible            121      94.069             1
+
+== punto ciego
+                                 pct_con_valor  pct_9m  pct_min  pct_max  clientes_con_valor  gain_pct  puesto
+Visa_Finiciomora                         0.693   0.789    0.525    1.061                 879     2.517      11
+Visa_status                              0.419   0.540    0.365    0.672                 531     1.723      16
+Master_Finiciomora                       0.468   0.480    0.308    0.623                 594     0.403      49
+Master_status                            0.331   0.417    0.290    0.508                 419     0.357      54
+Master_delinquency                       0.470   0.480    0.310    0.623                 596     0.226      64
+mcheques_emitidos_rechazados             0.330   0.322    0.289    0.709                 419     0.082      88
+ccheques_emitidos_rechazados             0.330   0.322    0.289    0.709                 419     0.022     117
+Visa_madelantopesos                      0.785   0.787    0.729    0.893                 995     0.008     131
+cliente_vip                              0.718   0.727    0.711    0.735                 910     0.007     132
+Master_madelantopesos                    0.373   0.392    0.337    0.430                 472     0.006     133
+Visa_cadelantosefectivo                  0.785   0.787    0.729    0.893                 995     0.004     135
+Visa_madelantodolares                    0.075   0.080    0.062    0.098                  95     0.002     138
+mcheques_depositados_rechazados          0.446   0.425    0.381    0.814                 565     0.002     140
+Master_cadelantosefectivo                0.373   0.392    0.337    0.430                 472     0.002     141
+ccheques_depositados_rechazados          0.446   0.425    0.381    0.814                 565     0.000     146
+Master_madelantodolares                  0.013   0.013    0.010    0.015                  17     0.000     147
+mcuenta_corriente_adicional              0.068   0.070    0.064    0.074                  86     0.000     148
+mplazo_fijo_pesos                        0.626   0.638    0.447    0.680                 794     0.000     148
+mpayroll2                                0.319   0.312    0.015    0.349                 405     0.000     148
+cpayroll2_trx                            0.319   0.312    0.015    0.350                 405     0.000     148
+
+== borde
+                            pct_con_valor  pct_9m  pct_min  pct_max  clientes_con_valor  gain_pct  puesto
+Visa_delinquency                    0.807   0.833    0.525    5.088                1023     0.318      58
+mprestamos_prendarios               1.470   1.519    1.362    1.600                1864     0.160      71
+mpagodeservicios                    2.341  18.444    1.950   19.686                2967     0.027     113
+mcaja_ahorro_adicional              2.128   2.097    2.034    2.202                2697     0.021     118
+cpagodeservicios                    2.341  18.444    1.950   19.686                2967     0.019     121
+mprestamos_hipotecarios             1.445   1.463    1.394    1.487                1831     0.015     124
+mtarjeta_master_descuentos          2.238   1.897    1.428    3.187                2837     0.004     136
+cseguro_auto                        2.142   2.154    2.128    2.160                2715     0.002     137
+cprestamos_hipotecarios             1.445   1.463    1.394    1.487                1831     0.002     139
+cprestamos_prendarios               1.478   1.527    1.370    1.627                1874     0.001     144
+minversion1_dolares                 0.988   0.990    0.696    1.077                1253     0.000     145
+
+== siempre cero
+Empty DataFrame
+Columns: [pct_con_valor, pct_9m, pct_min, pct_max, clientes_con_valor, gain_pct, puesto]
+Index: []
+
+Gain de columnas sin variable cruda: 0
