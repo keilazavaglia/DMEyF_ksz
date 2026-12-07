@@ -533,6 +533,7 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   ciegas a transferencias recibidas y mobile app (≈0 hasta 201905–06, > 50 % después), que R1 sí ve. Opciones para
   KSZ: unir detectores (R1 o Jaqui), "% no vacío" para variables código, o dejarlo como riesgo. Archivos:
   `auto_research/punto_ciego_r1/` (plan, correr.py, resultado.csv, conclusiones.md, log).
+  Lista congelada de 21 (las 20 + Visa_delinquency, del borde, sumada por KSZ): `lista_punto_ciego.txt`.
 
 ---
 

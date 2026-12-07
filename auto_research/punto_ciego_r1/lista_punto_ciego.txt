@@ -1,0 +1,24 @@
+# Variables fuera del alcance del detector R1 (punto ciego), lista congelada con 2019 (201904-09), 07/12/2026.
+# 20 con nivel normal < 1.000 clientes con valor != 0, + Visa_delinquency (borde, 1.023; la sumó KSZ).
+# Orden: importancia (gain) en el 4m congelado. Detalle: resultado.csv y conclusiones.md.
+Visa_Finiciomora
+Visa_status
+Master_Finiciomora
+Visa_delinquency
+Master_status
+Master_delinquency
+mcheques_emitidos_rechazados
+ccheques_emitidos_rechazados
+Visa_madelantopesos
+cliente_vip
+Master_madelantopesos
+Visa_cadelantosefectivo
+Visa_madelantodolares
+mcheques_depositados_rechazados
+Master_cadelantosefectivo
+ccheques_depositados_rechazados
+Master_madelantodolares
+mcuenta_corriente_adicional
+mplazo_fijo_pesos
+mpayroll2
+cpayroll2_trx
