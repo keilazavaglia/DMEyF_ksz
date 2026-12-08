@@ -586,6 +586,15 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   C (menores) propuestos, **pendientes de OK de KSZ**; el pipeline no se tocó.
   Archivos: `pipeline_caos/` (RESULTADOS.md, cambios_propuestos.md, plan.md, caos.py, ganancia_exploratoria.py,
   resultados.jsonl).
+- **08/12 — Lecturas exploratorias de 2020 (clase real del crudo; no deciden nada):** julio 2020 con S1 a 4.100 =
+  190,8 M (33 % del máximo de 580 M; óptimo exacto 4.636 → 197,0; meseta 192,9): el corte no es el problema. Junio:
+  S1 274,4 M (42 %), S2 264,6, S3 255,8. Julio cae para los tres modelos (S2 congelada 29 %; AUC 0,915 contra
+  0,93–0,94), así que es el mes y no el reentreno; las 113 BAJA+2 que S1 deja debajo del puesto 20.000 son clientes
+  activos y estables (sin caída desde mayo), sin sueldo en el banco: no hay señal que el modelo pueda ver.
+  **Corte con dos meses de atraso** (N óptimo de M−2) contra fijo, con las listas guardadas del ensayo 2020 (modelo
+  73), marzo–septiembre: fijo 4.100 1.240,2 M; fijo 3.900 1.255,7; atraso pico 1.186,1; atraso meseta 1.185,3; techo
+  1.289,8. El atraso pierde sobre todo en abril (copia el N de febrero, cuarentena: −47 M) y sin abril igual pierde
+  (−7 M). → Sigue el N fijo (sin cambios). Cálculos en el hilo; sin archivos nuevos.
 
 ---
 
