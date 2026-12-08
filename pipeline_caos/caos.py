@@ -33,7 +33,7 @@ CAOS = Path('C:/Users/keila/datos/pipeline/caos')
 BASE, TRABAJO = CAOS / 'base', CAOS / 'trabajo'
 INPUT, OUTPUT = CAOS / 'input', CAOS / 'output'
 MANIFIESTO = CAOS / 'manifiesto_base.json'
-RESULTADOS = AQUI / 'resultados.jsonl'
+RESULTADOS = AQUI / os.environ.get('CAOS_RESULTADOS', 'resultados.jsonl')   # otro archivo para repetir casos
 M = 202007
 N_SEND = 4100
 
@@ -132,6 +132,12 @@ def armar(caso, destino: Path):
     """Escribe el archivo del caso en destino (input/202007.csv salvo excepciones). Devuelve una nota."""
     rnd = random.Random(int(caso.lstrip('C').rstrip('ab') or 0) + 1000)
     src = JULIO
+    if caso in ('66', '66b'):                            # extra (pregunta del 08/12): sin referencia de calidad
+        (TRABAJO / 'referencia' / 'calidad.json').unlink()
+        if caso == '66':
+            shutil.copy2(src, destino)
+            return 'julio sano, sin store/referencia/calidad.json'
+        caso = '48'                                      # + ctrx_quarter vacía: ¿se detecta la rotura sin referencia?
     if caso in ('C0a', 'C0b', '23', '64x'):
         shutil.copy2(src, destino)
         return 'julio sano'
@@ -248,6 +254,12 @@ def armar(caso, destino: Path):
     elif caso == '59':
         cambiar_columna(header, filas, 'foto_mes', lambda x: '202006')
         nota = 'foto_mes = 202006'
+    elif caso == '60':                                   # extra (pregunta de KSZ del 08/12)
+        cambiar_columna(header, filas, 'foto_mes', lambda x: '202007.0')
+        nota = 'foto_mes = 202007.0'
+    elif caso == '61':                                   # extra (pregunta de KSZ del 08/12)
+        cambiar_columna(header, filas, 'foto_mes', lambda x: '2020-07')
+        nota = 'foto_mes = 2020-07'
     elif caso == '63':
         n = 0
         for r in filas:
@@ -269,7 +281,7 @@ def armar(caso, destino: Path):
 
 # ------------------------------------------------------------------------------------------------
 CASOS = ['C0a', 'C0b', '1', '3', '5', '9', '10', '11', '18', '20', '23', '24', '28', '32', '33', '34', '37', '41',
-         '43', '44', '46', '48', '49', '51', '53', '57', '59', '63', '64']
+         '43', '44', '46', '48', '49', '51', '53', '57', '59', '60', '61', '63', '64', '66', '66b']
 REENTRENA = {'C0b', '11', '51', '57', '63'}         # cambian la población de julio -> clases de mayo -> S1 reentrena
 
 
@@ -379,6 +391,9 @@ def correr(casos):
             codigo, out, seg = lanzar(['run', str(destino)])
             salida.append(out)
         df = lista(OUTPUT / f'churn_{M}.csv')
+        if df is not None:                                # se guarda la lista del caso (para medir ganancia después)
+            (CAOS / 'listas').mkdir(exist_ok=True)
+            shutil.copy2(OUTPUT / f'churn_{M}.csv', CAOS / 'listas' / f'{caso}.csv')
         r = {'caso': caso, 'nota': nota, 'codigo_salida': codigo, 'segundos': round(seg, 1),
              'armado_segundos': round(t_armado, 1), 'reentrena': caso in REENTRENA,
              'salida': validar(df), 'clientes_salida': None if df is None else len(df),

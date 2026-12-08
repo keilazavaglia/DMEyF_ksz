@@ -564,6 +564,29 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   la VM. Regla de KSZ: lo de la VM va aparte, en `vm_nube/` (datos en `C:/Users/keila/datos/vm_nube_*`).
   Archivos: `vm_nube/jaqui_8m/` (resultado.md, log_vm.txt, scripts).
 
+### 08/12 — Prueba de caos del pipeline con julio 2020 defectuoso
+
+- **08/12 — Prueba de caos: 31 julios "algo mal"** (hilo "Probar el pipeline con julio defectuoso"; pedido de KSZ
+  del 07/12, eligió las 27 ★ de 65, más 4 extra: foto_mes `202007.0` y `2020-07`, sin referencia de calidad, y sin
+  referencia + `ctrx_quarter` vacía). Plan, predicciones y criterios en `a7c2d9c`. Una falla por archivo sobre el
+  202007 real sin clase, en una copia aislada del almacén (estado de junio, `datos/pipeline/caos/`); el pipeline real
+  no se tocó. Control: el julio sano en la copia da **exactamente** la lista real de julio (100 %, ruido 0).
+  Resultado: **se frena en 8** (separador `;`, sin encabezado, una fila con un campo de más, archivo cortado, `.gz`
+  sin ninguna alerta, junio reenviado, foto_mes 202006 y `2020-07`); todos son frenos de Jaqui que no cambiamos, y
+  dos (fila mal formada, archivo cortado) son un error de lectura, no un freno pensado. **Silenciosos en 11**: la
+  lista cambia sin alerta grave (ids renumerados 0 % en común, datos corridos 16 %, mitad de clientes 31 %, montos
+  ÷ 1.000 34 %, 10× filas 47 %, vacíos en las top 74 %, foto_mes vacío 79 %, columnas intercambiadas 92 %,
+  Visa_status recodificada 93 %, coma decimal 93 %, rotura sin referencia 92 %); los que cambian la población además
+  contaminan la ganancia medida de mayo (241 M → hasta 4.039 M). **Bien en 11** (ids repetidos, columna faltante o
+  vacía reparada con R1 al 95,8 %, clase que sobra, BOM, `.0`, `Inf`, corte y relanzamiento). 10× filas entra en
+  15 min (salida a los 9,7). Ganancia exploratoria (clase real de julio del crudo): romper `ctrx_quarter` no la baja
+  (real 190,9 M; reparada 197,5; sin detectar 193,1: ruido de 2–6 BAJA+2). → **Decisión de KSZ:** volver a frenar si
+  falta la referencia de calidad (sin ella no se detectan ni reparan rotas). Arreglos A (no frenar por formato),
+  B (alertas de cantidad de clientes, % que estaban el mes anterior, escala de montos, estabilidad por cliente) y
+  C (menores) propuestos, **pendientes de OK de KSZ**; el pipeline no se tocó.
+  Archivos: `pipeline_caos/` (RESULTADOS.md, cambios_propuestos.md, plan.md, caos.py, ganancia_exploratoria.py,
+  resultados.jsonl).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
