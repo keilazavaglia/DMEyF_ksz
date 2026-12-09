@@ -620,6 +620,18 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   para medir el ruido del mes (no corrido). Regla nueva de KSZ: no instalar ni actualizar librerías sin permiso.
   Archivos: `auto_research/cinco_pruebas/` (`decisiones.md`, `plan.md`, `resultado.json`, `revision_auc.md`).
 
+- **09/12, 13:17–14:11 — Percentil del mes agregado al nominal, en 2020 (exploratorio)** (hilo "Probar percentil
+  agregado en 2020"; plan y regla `73cec1a`). Prueba 6 de la tanda de hoy llevada a 202001–07: modelo 4m + R1 +
+  73 columnas `_pct`, reentrenado mes a mes (ventana 4, 10 semillas), contra la misma receta sin las columnas
+  (referencia pareada: ene–abr guardada, may–jul calculada; control abril diferencia 1e-16). Regla: gana con media
+  ≥ +2,7 M por mes a 4.100 y ≥ 5 de 7 meses. Resultado a 4.100 (ref / percentil, M): ene 261,3 / 265,7; feb 30,3 /
+  28,1; mar 163,4 / 162,3; abr 186,5 / 187,6; may 249,2 / 247,0; jun 276,7 / 276,7; jul 193,1 / 193,1. **Media
+  +0,00 M por mes, gana 2 de 7 → no gana (empate exacto en la suma, 1.360,2 M los dos).** En el máximo de la curva
+  −0,3 M por mes. Dato aparte: el S1 del pipeline suma 1.345,9 M en esos meses (−14 M contra la misma receta
+  corrida con el código de las pruebas, casi todo en mayo, −7,7 M): no es bit a bit la misma receta. → Confirma el
+  empate de 2019: el percentil no entra; pipeline y `MODELO_VIGENTE` sin cambios. ~5,1 min por mes con percentil
+  (4,5 sin). Archivos: `exploratorio_2020/percentil_2020/` (`plan.md`, `resultados.csv`, `log.txt`).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
