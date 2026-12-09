@@ -139,6 +139,19 @@ las it. 6 y 16 (que usaron una semilla y cortaban por el máximo canarito, y per
 - **Limitación:** variables muy correlacionadas se reparten la importancia por permutación (mezclar una no baja
   el AUC porque la otra la reemplaza) y pueden salir las dos.
 
+## Prueba 6 (agregada el 09/12, 12:11, antes de correrla) — Percentil del mes SIN sacar el nominal
+
+Pedido de KSZ ("Agregalo"), pendiente de la lista de ideas de otros grupos.
+- **Hipótesis:** el percentil del mes (puesto del cliente entre 0 y 1 en cada monto) es inmune a la inflación y a
+  la devaluación; junto al nominal, el modelo puede elegir cuál usar en cada corte.
+- **Diseño (un cambio):** modelo 4m + 73 columnas nuevas = percentil dentro del mes de cada monto del mes actual
+  (después de R1; vacío queda vacío; sin lags ni deltas del percentil). Todo lo demás igual. Regla de siempre.
+- **Antecedente:** el percentil **reemplazando** al nominal perdió −6,6 M (2019, sobre el 69) y −9,7 M por mes
+  (2020 exploratorio). Acá no se saca nada: si empata, el percentil no agrega información nueva a los árboles
+  (que ya cortan por orden dentro del mes); donde podría servir es al juntar meses de la ventana.
+- **Limitación:** dentro de un mes el percentil ordena igual que el nominal, así que para un árbol es casi
+  redundante; lo único nuevo es la comparación entre meses. Esperable: empate.
+
 ## Orden y tiempos estimados (en serie)
 
 | # | Qué | Tiempo aprox. |

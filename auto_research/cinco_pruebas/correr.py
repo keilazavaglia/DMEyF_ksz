@@ -9,6 +9,7 @@ Cada variante cambia UNA cosa contra el modelo 4m (predicciones guardadas en dat
   canaritos2  : solo las variables por encima del MEJOR canarito (2 de 3 semillas)
   rf          : solo las variables que el RF dice útiles (importancia por permutación)
   dart        : boosting dart, drop_rate 0,1, skip_drop 0,5, 550 árboles
+  percentil   : + percentil del mes (0 a 1) de cada monto, sin sacar el nominal (prueba 6, pedido de KSZ)
   optuna10    : hiperparámetros de una búsqueda de 10 dimensiones (5 del 4m + λ1, λ2, min_gain,
                 min_sum_hessian, max_delta_step)
 Juez de siempre (julio, agosto, septiembre 2019; 10 semillas pareadas) con optuna_4meses.correr.informe.
@@ -48,7 +49,7 @@ REFERENCIA = o4.SALIDA / 'modelo_4m'
 HP4M = json.loads((RAIZ / 'optuna_4meses' / 'hiperparametros.json').read_text())
 HP = {k: HP4M[k] for k in o4.ESPACIO}
 ARBOLES = int(HP4M['arboles'])
-ORDEN = ['dolares', 'reciente08', 'reciente09', 'canaritos1', 'canaritos2', 'rf', 'dart', 'optuna10']
+ORDEN = ['dolares', 'reciente08', 'reciente09', 'canaritos1', 'canaritos2', 'rf', 'dart', 'optuna10', 'percentil']
 
 # Dólar blue (venta), valor del último día de cada mes (Bluelytics). Pedido de KSZ: blue, no el oficial. Ver plan.md.
 TC = pd.read_csv(AQUI / 'cotizacion_2019.csv').set_index('mes')['blue_fin'].to_dict()
@@ -76,6 +77,11 @@ def leer(variante, train, meses, clases, rotas, columnas=None):
 
     def armar(x):
         X = mod.armar_variables(meses_df, x)
+        if variante == 'percentil':     # prueba 6: + percentil del mes de cada monto (el nominal se queda)
+            df = meses_df[x]
+            cols = montos([c for c in df.columns if c not in mod.NO_VARIABLES])
+            pct = df[cols].astype('float64').rank(pct=True).astype('float32').add_suffix('_pct')
+            X = pd.concat([X, pct.reindex(X.index)], axis=1)
         return X if columnas is None else X[columnas]
 
     X_tr, y_tr, w_tr = [], [], []
@@ -210,7 +216,8 @@ def seleccion_rf(clases, rotas):
         del X
         p = {'objective': 'binary', 'boosting': 'rf', 'verbosity': -1, 'seed': 300, 'deterministic': True,
              'force_col_wise': True, 'num_leaves': 255, 'min_data_in_leaf': 100, 'feature_fraction_bynode': 0.2,
-             'bagging_freq': 1, 'pos_bagging_fraction': 0.632, 'neg_bagging_fraction': 0.0632}
+             'bagging_freq': 1, 'bagging_fraction': 0.632,     # rf exige bagging_fraction < 1 (con pos/neg manda el balanceado)
+             'pos_bagging_fraction': 0.632, 'neg_bagging_fraction': 0.0632}
         rf = lgb.train(p, ds, num_boost_round=300)
         ids, Xv = X_m[train[3]]
         cl = clases[clases.foto_mes == train[3]].set_index('numero_de_cliente')['clase_ternaria'].reindex(ids)
@@ -322,7 +329,7 @@ def optuna10(clases, rotas):
 def correr_variante(v, clases, rotas):
     salida = SALIDA / v
     t = time.perf_counter()
-    if v in ('dolares', 'reciente08', 'reciente09'):
+    if v in ('dolares', 'reciente08', 'reciente09', 'percentil'):
         entrenar(v, clases, rotas, salida)
     elif v in ('canaritos1', 'canaritos2'):
         sel = seleccion_canaritos(clases, rotas)
