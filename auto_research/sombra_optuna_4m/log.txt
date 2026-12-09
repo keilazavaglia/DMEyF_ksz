@@ -1,0 +1,227 @@
+juez julio (control_sombra_s100): 32 s
+juez ago_sep (control_sombra_s100): 35 s
+CONTROL sombra semilla 100: diferencia máxima 0.00e+00
+datos de búsqueda: 760 variables
+[I 2026-12-08 23:24:34,241] A new study created in memory with name: no-name-79968842-988d-48bb-83a4-3f3b605a072f
+intento 0: {'num_leaves': 200, 'learning_rate': 0.02933087750425852, 'min_data_in_leaf': 54, 'feature_fraction': 0.28410425069773576, 'bagging_fraction': 0.6541800232653494} árboles 144 -> meseta 228.1 M (23 s)
+[I 2026-12-08 23:24:57,227] Trial 0 finished with value: 228104240.0 and parameters: {'num_leaves': 200, 'learning_rate': 0.02933087750425852, 'min_data_in_leaf': 54, 'feature_fraction': 0.28410425069773576, 'bagging_fraction': 0.6541800232653494}. Best is trial 0 with value: 228104240.0.
+intento 1: {'num_leaves': 61, 'learning_rate': 0.2658917715447055, 'min_data_in_leaf': 730, 'feature_fraction': 0.7740159737805207, 'bagging_fraction': 0.7228558966813883} árboles 1 -> meseta 124.5 M (7 s)
+[I 2026-12-08 23:25:04,386] Trial 1 finished with value: 124482550.0 and parameters: {'num_leaves': 61, 'learning_rate': 0.2658917715447055, 'min_data_in_leaf': 730, 'feature_fraction': 0.7740159737805207, 'bagging_fraction': 0.7228558966813883}. Best is trial 0 with value: 228104240.0.
+intento 2: {'num_leaves': 105, 'learning_rate': 0.2630065789013997, 'min_data_in_leaf': 20, 'feature_fraction': 0.1957999390279474, 'bagging_fraction': 0.43896297101550524} árboles 1 -> meseta 144.8 M (4 s)
+[I 2026-12-08 23:25:08,608] Trial 2 finished with value: 144762474.0 and parameters: {'num_leaves': 105, 'learning_rate': 0.2630065789013997, 'min_data_in_leaf': 20, 'feature_fraction': 0.1957999390279474, 'bagging_fraction': 0.43896297101550524}. Best is trial 0 with value: 228104240.0.
+intento 3: {'num_leaves': 76, 'learning_rate': 0.15710547991195878, 'min_data_in_leaf': 2461, 'feature_fraction': 0.9681828376347371, 'bagging_fraction': 0.7789482775359629} árboles 138 -> meseta 216.4 M (12 s)
+[I 2026-12-08 23:25:20,970] Trial 3 finished with value: 216358098.0 and parameters: {'num_leaves': 76, 'learning_rate': 0.15710547991195878, 'min_data_in_leaf': 2461, 'feature_fraction': 0.9681828376347371, 'bagging_fraction': 0.7789482775359629}. Best is trial 0 with value: 228104240.0.
+intento 4: {'num_leaves': 73, 'learning_rate': 0.11475351377047018, 'min_data_in_leaf': 261, 'feature_fraction': 0.39302620978544, 'bagging_fraction': 0.5517156847078476} árboles 131 -> meseta 198.0 M (16 s)
+[I 2026-12-08 23:25:36,789] Trial 4 finished with value: 197969930.0 and parameters: {'num_leaves': 73, 'learning_rate': 0.11475351377047018, 'min_data_in_leaf': 261, 'feature_fraction': 0.39302620978544, 'bagging_fraction': 0.5517156847078476}. Best is trial 0 with value: 228104240.0.
+intento 5: {'num_leaves': 99, 'learning_rate': 0.2939544724958332, 'min_data_in_leaf': 833, 'feature_fraction': 0.8117402660630098, 'bagging_fraction': 0.33673140623394754} árboles 155 -> meseta 152.6 M (10 s)
+[I 2026-12-08 23:25:46,352] Trial 5 finished with value: 152582355.0 and parameters: {'num_leaves': 99, 'learning_rate': 0.2939544724958332, 'min_data_in_leaf': 833, 'feature_fraction': 0.8117402660630098, 'bagging_fraction': 0.33673140623394754}. Best is trial 0 with value: 228104240.0.
+intento 6: {'num_leaves': 8, 'learning_rate': 0.1521401706136143, 'min_data_in_leaf': 2931, 'feature_fraction': 0.12220858938633875, 'bagging_fraction': 0.5933978547567087} árboles 528 -> meseta 215.2 M (18 s)
+[I 2026-12-08 23:26:04,406] Trial 6 finished with value: 215231148.0 and parameters: {'num_leaves': 8, 'learning_rate': 0.1521401706136143, 'min_data_in_leaf': 2931, 'feature_fraction': 0.12220858938633875, 'bagging_fraction': 0.5933978547567087}. Best is trial 0 with value: 228104240.0.
+intento 7: {'num_leaves': 48, 'learning_rate': 0.07601598188540329, 'min_data_in_leaf': 26, 'feature_fraction': 0.9055805752485291, 'bagging_fraction': 0.7826129442616938} árboles 45 -> meseta 201.0 M (11 s)
+[I 2026-12-08 23:26:15,204] Trial 7 finished with value: 200980637.0 and parameters: {'num_leaves': 48, 'learning_rate': 0.07601598188540329, 'min_data_in_leaf': 26, 'feature_fraction': 0.9055805752485291, 'bagging_fraction': 0.7826129442616938}. Best is trial 0 with value: 228104240.0.
+intento 8: {'num_leaves': 135, 'learning_rate': 0.05481376837866601, 'min_data_in_leaf': 1745, 'feature_fraction': 0.18637167317010994, 'bagging_fraction': 0.3751600349856748} árboles 602 -> meseta 212.9 M (23 s)
+[I 2026-12-08 23:26:38,286] Trial 8 finished with value: 212864100.0 and parameters: {'num_leaves': 135, 'learning_rate': 0.05481376837866601, 'min_data_in_leaf': 1745, 'feature_fraction': 0.18637167317010994, 'bagging_fraction': 0.3751600349856748}. Best is trial 0 with value: 228104240.0.
+intento 9: {'num_leaves': 19, 'learning_rate': 0.049141562214263405, 'min_data_in_leaf': 249, 'feature_fraction': 0.7385588021882611, 'bagging_fraction': 0.3424424047068305} árboles 106 -> meseta 212.5 M (8 s)
+[I 2026-12-08 23:26:45,934] Trial 9 finished with value: 212478592.0 and parameters: {'num_leaves': 19, 'learning_rate': 0.049141562214263405, 'min_data_in_leaf': 249, 'feature_fraction': 0.7385588021882611, 'bagging_fraction': 0.3424424047068305}. Best is trial 0 with value: 228104240.0.
+intento 10: {'num_leaves': 67, 'learning_rate': 0.020526015385204998, 'min_data_in_leaf': 24, 'feature_fraction': 0.23526492218919218, 'bagging_fraction': 0.7424605811821771} árboles 263 -> meseta 230.6 M (19 s)
+[I 2026-12-08 23:27:05,420] Trial 10 finished with value: 230582539.0 and parameters: {'num_leaves': 67, 'learning_rate': 0.020526015385204998, 'min_data_in_leaf': 24, 'feature_fraction': 0.23526492218919218, 'bagging_fraction': 0.7424605811821771}. Best is trial 10 with value: 230582539.0.
+intento 11: {'num_leaves': 110, 'learning_rate': 0.015948654478741685, 'min_data_in_leaf': 69, 'feature_fraction': 0.3419009516271938, 'bagging_fraction': 0.7043950666895181} árboles 435 -> meseta 244.3 M (41 s)
+[I 2026-12-08 23:27:46,581] Trial 11 finished with value: 244254808.0 and parameters: {'num_leaves': 110, 'learning_rate': 0.015948654478741685, 'min_data_in_leaf': 69, 'feature_fraction': 0.3419009516271938, 'bagging_fraction': 0.7043950666895181}. Best is trial 11 with value: 244254808.0.
+intento 12: {'num_leaves': 49, 'learning_rate': 0.013809604048163088, 'min_data_in_leaf': 82, 'feature_fraction': 0.2505792883500435, 'bagging_fraction': 0.5623853789732632} árboles 528 -> meseta 241.6 M (31 s)
+[I 2026-12-08 23:28:17,416] Trial 12 finished with value: 241646747.0 and parameters: {'num_leaves': 49, 'learning_rate': 0.013809604048163088, 'min_data_in_leaf': 82, 'feature_fraction': 0.2505792883500435, 'bagging_fraction': 0.5623853789732632}. Best is trial 11 with value: 244254808.0.
+intento 13: {'num_leaves': 34, 'learning_rate': 0.013760276502117386, 'min_data_in_leaf': 35, 'feature_fraction': 0.5023354314538928, 'bagging_fraction': 0.5429330046483326} árboles 352 -> meseta 229.5 M (26 s)
+[I 2026-12-08 23:28:43,732] Trial 13 finished with value: 229516732.0 and parameters: {'num_leaves': 34, 'learning_rate': 0.013760276502117386, 'min_data_in_leaf': 35, 'feature_fraction': 0.5023354314538928, 'bagging_fraction': 0.5429330046483326}. Best is trial 11 with value: 244254808.0.
+intento 14: {'num_leaves': 88, 'learning_rate': 0.012185970466611443, 'min_data_in_leaf': 196, 'feature_fraction': 0.31944580567821185, 'bagging_fraction': 0.5248934727094335} árboles 750 -> meseta 246.1 M (54 s)
+[I 2026-12-08 23:29:38,067] Trial 14 finished with value: 246128614.0 and parameters: {'num_leaves': 88, 'learning_rate': 0.012185970466611443, 'min_data_in_leaf': 196, 'feature_fraction': 0.31944580567821185, 'bagging_fraction': 0.5248934727094335}. Best is trial 14 with value: 246128614.0.
+intento 15: {'num_leaves': 92, 'learning_rate': 0.010290738774581558, 'min_data_in_leaf': 280, 'feature_fraction': 0.625418983150323, 'bagging_fraction': 0.6921567433645963} árboles 469 -> meseta 240.2 M (53 s)
+[I 2026-12-08 23:30:31,121] Trial 15 finished with value: 240180135.0 and parameters: {'num_leaves': 92, 'learning_rate': 0.010290738774581558, 'min_data_in_leaf': 280, 'feature_fraction': 0.625418983150323, 'bagging_fraction': 0.6921567433645963}. Best is trial 14 with value: 246128614.0.
+intento 16: {'num_leaves': 88, 'learning_rate': 0.010140547192408474, 'min_data_in_leaf': 1085, 'feature_fraction': 0.33850252202061776, 'bagging_fraction': 0.3802926717059584} árboles 924 -> meseta 213.1 M (52 s)
+[I 2026-12-08 23:31:23,258] Trial 16 finished with value: 213086794.0 and parameters: {'num_leaves': 88, 'learning_rate': 0.010140547192408474, 'min_data_in_leaf': 1085, 'feature_fraction': 0.33850252202061776, 'bagging_fraction': 0.3802926717059584}. Best is trial 14 with value: 246128614.0.
+intento 17: {'num_leaves': 164, 'learning_rate': 0.01759368856283293, 'min_data_in_leaf': 468, 'feature_fraction': 0.2294107689238904, 'bagging_fraction': 0.7820523889974889} árboles 435 -> meseta 235.4 M (40 s)
+[I 2026-12-08 23:32:03,305] Trial 17 finished with value: 235437285.0 and parameters: {'num_leaves': 164, 'learning_rate': 0.01759368856283293, 'min_data_in_leaf': 468, 'feature_fraction': 0.2294107689238904, 'bagging_fraction': 0.7820523889974889}. Best is trial 14 with value: 246128614.0.
+intento 18: {'num_leaves': 60, 'learning_rate': 0.013920704122310683, 'min_data_in_leaf': 96, 'feature_fraction': 0.22961577197964128, 'bagging_fraction': 0.8106729252578272} árboles 346 -> meseta 236.6 M (32 s)
+[I 2026-12-08 23:32:34,899] Trial 18 finished with value: 236593742.0 and parameters: {'num_leaves': 60, 'learning_rate': 0.013920704122310683, 'min_data_in_leaf': 96, 'feature_fraction': 0.22961577197964128, 'bagging_fraction': 0.8106729252578272}. Best is trial 14 with value: 246128614.0.
+intento 19: {'num_leaves': 97, 'learning_rate': 0.04071429285635064, 'min_data_in_leaf': 140, 'feature_fraction': 0.2835368199512037, 'bagging_fraction': 0.7543906581684409} árboles 161 -> meseta 237.1 M (23 s)
+[I 2026-12-08 23:32:57,979] Trial 19 finished with value: 237085828.0 and parameters: {'num_leaves': 97, 'learning_rate': 0.04071429285635064, 'min_data_in_leaf': 140, 'feature_fraction': 0.2835368199512037, 'bagging_fraction': 0.7543906581684409}. Best is trial 14 with value: 246128614.0.
+intento 20: {'num_leaves': 138, 'learning_rate': 0.038392736898433734, 'min_data_in_leaf': 150, 'feature_fraction': 0.4386990607361599, 'bagging_fraction': 0.6153137266746499} árboles 104 -> meseta 231.5 M (24 s)
+[I 2026-12-08 23:33:21,707] Trial 20 finished with value: 231538896.0 and parameters: {'num_leaves': 138, 'learning_rate': 0.038392736898433734, 'min_data_in_leaf': 150, 'feature_fraction': 0.4386990607361599, 'bagging_fraction': 0.6153137266746499}. Best is trial 14 with value: 246128614.0.
+intento 21: {'num_leaves': 50, 'learning_rate': 0.011900877996028972, 'min_data_in_leaf': 134, 'feature_fraction': 0.29474217956779125, 'bagging_fraction': 0.5194400472128029} árboles 321 -> meseta 233.8 M (30 s)
+[I 2026-12-08 23:33:51,384] Trial 21 finished with value: 233772924.0 and parameters: {'num_leaves': 50, 'learning_rate': 0.011900877996028972, 'min_data_in_leaf': 134, 'feature_fraction': 0.29474217956779125, 'bagging_fraction': 0.5194400472128029}. Best is trial 14 with value: 246128614.0.
+intento 22: {'num_leaves': 69, 'learning_rate': 0.023719942110546816, 'min_data_in_leaf': 301, 'feature_fraction': 0.20044957331852645, 'bagging_fraction': 0.6034827427545262} árboles 300 -> meseta 230.4 M (28 s)
+[I 2026-12-08 23:34:18,950] Trial 22 finished with value: 230432546.0 and parameters: {'num_leaves': 69, 'learning_rate': 0.023719942110546816, 'min_data_in_leaf': 301, 'feature_fraction': 0.20044957331852645, 'bagging_fraction': 0.6034827427545262}. Best is trial 14 with value: 246128614.0.
+intento 23: {'num_leaves': 169, 'learning_rate': 0.010810492109495163, 'min_data_in_leaf': 179, 'feature_fraction': 0.18768722340812152, 'bagging_fraction': 0.40070659429471317} árboles 491 -> meseta 232.1 M (40 s)
+[I 2026-12-08 23:34:58,866] Trial 23 finished with value: 232114760.0 and parameters: {'num_leaves': 169, 'learning_rate': 0.010810492109495163, 'min_data_in_leaf': 179, 'feature_fraction': 0.18768722340812152, 'bagging_fraction': 0.40070659429471317}. Best is trial 14 with value: 246128614.0.
+intento 24: {'num_leaves': 43, 'learning_rate': 0.021956433263580703, 'min_data_in_leaf': 53, 'feature_fraction': 0.2874755333689151, 'bagging_fraction': 0.38413445325912454} árboles 230 -> meseta 229.3 M (21 s)
+[I 2026-12-08 23:35:19,807] Trial 24 finished with value: 229332175.0 and parameters: {'num_leaves': 43, 'learning_rate': 0.021956433263580703, 'min_data_in_leaf': 53, 'feature_fraction': 0.2874755333689151, 'bagging_fraction': 0.38413445325912454}. Best is trial 14 with value: 246128614.0.
+intento 25: {'num_leaves': 52, 'learning_rate': 0.01131210654014702, 'min_data_in_leaf': 55, 'feature_fraction': 0.43699594541969516, 'bagging_fraction': 0.8001413653381657} árboles 362 -> meseta 241.8 M (42 s)
+[I 2026-12-08 23:36:02,182] Trial 25 finished with value: 241764044.0 and parameters: {'num_leaves': 52, 'learning_rate': 0.01131210654014702, 'min_data_in_leaf': 55, 'feature_fraction': 0.43699594541969516, 'bagging_fraction': 0.8001413653381657}. Best is trial 14 with value: 246128614.0.
+intento 26: {'num_leaves': 49, 'learning_rate': 0.020351376925552025, 'min_data_in_leaf': 57, 'feature_fraction': 0.41213107507199276, 'bagging_fraction': 0.8181722411079648} árboles 205 -> meseta 232.2 M (25 s)
+[I 2026-12-08 23:36:27,330] Trial 26 finished with value: 232213450.0 and parameters: {'num_leaves': 49, 'learning_rate': 0.020351376925552025, 'min_data_in_leaf': 57, 'feature_fraction': 0.41213107507199276, 'bagging_fraction': 0.8181722411079648}. Best is trial 14 with value: 246128614.0.
+intento 27: {'num_leaves': 115, 'learning_rate': 0.014567090216620285, 'min_data_in_leaf': 85, 'feature_fraction': 0.433511911463806, 'bagging_fraction': 0.7150860191078725} árboles 342 -> meseta 248.6 M (53 s)
+[I 2026-12-08 23:37:19,870] Trial 27 finished with value: 248644170.0 and parameters: {'num_leaves': 115, 'learning_rate': 0.014567090216620285, 'min_data_in_leaf': 85, 'feature_fraction': 0.433511911463806, 'bagging_fraction': 0.7150860191078725}. Best is trial 27 with value: 248644170.0.
+intento 28: {'num_leaves': 204, 'learning_rate': 0.015460230399124702, 'min_data_in_leaf': 301, 'feature_fraction': 0.2698324549277177, 'bagging_fraction': 0.5867255711617048} árboles 332 -> meseta 227.7 M (34 s)
+[I 2026-12-08 23:37:53,619] Trial 28 finished with value: 227695396.0 and parameters: {'num_leaves': 204, 'learning_rate': 0.015460230399124702, 'min_data_in_leaf': 301, 'feature_fraction': 0.2698324549277177, 'bagging_fraction': 0.5867255711617048}. Best is trial 27 with value: 248644170.0.
+intento 29: {'num_leaves': 141, 'learning_rate': 0.01811648489623397, 'min_data_in_leaf': 58, 'feature_fraction': 0.6210828079579738, 'bagging_fraction': 0.7951497921237575} árboles 290 -> meseta 238.1 M (53 s)
+[I 2026-12-08 23:38:46,493] Trial 29 finished with value: 238074633.0 and parameters: {'num_leaves': 141, 'learning_rate': 0.01811648489623397, 'min_data_in_leaf': 58, 'feature_fraction': 0.6210828079579738, 'bagging_fraction': 0.7951497921237575}. Best is trial 27 with value: 248644170.0.
+intento 30: {'num_leaves': 146, 'learning_rate': 0.012567879534656634, 'min_data_in_leaf': 38, 'feature_fraction': 0.23238641144420286, 'bagging_fraction': 0.7192686681364671} árboles 419 -> meseta 233.8 M (48 s)
+[I 2026-12-08 23:39:34,515] Trial 30 finished with value: 233802526.0 and parameters: {'num_leaves': 146, 'learning_rate': 0.012567879534656634, 'min_data_in_leaf': 38, 'feature_fraction': 0.23238641144420286, 'bagging_fraction': 0.7192686681364671}. Best is trial 27 with value: 248644170.0.
+intento 31: {'num_leaves': 138, 'learning_rate': 0.010366612516428118, 'min_data_in_leaf': 231, 'feature_fraction': 0.3599822012343239, 'bagging_fraction': 0.5451854280302547} árboles 527 -> meseta 236.5 M (58 s)
+[I 2026-12-08 23:40:32,157] Trial 31 finished with value: 236483426.0 and parameters: {'num_leaves': 138, 'learning_rate': 0.010366612516428118, 'min_data_in_leaf': 231, 'feature_fraction': 0.3599822012343239, 'bagging_fraction': 0.5451854280302547}. Best is trial 27 with value: 248644170.0.
+intento 32: {'num_leaves': 93, 'learning_rate': 0.025019466178299653, 'min_data_in_leaf': 44, 'feature_fraction': 0.39477116090388265, 'bagging_fraction': 0.8959461596550679} árboles 223 -> meseta 235.9 M (33 s)
+[I 2026-12-08 23:41:05,412] Trial 32 finished with value: 235850349.0 and parameters: {'num_leaves': 93, 'learning_rate': 0.025019466178299653, 'min_data_in_leaf': 44, 'feature_fraction': 0.39477116090388265, 'bagging_fraction': 0.8959461596550679}. Best is trial 27 with value: 248644170.0.
+intento 33: {'num_leaves': 35, 'learning_rate': 0.012325042952620921, 'min_data_in_leaf': 84, 'feature_fraction': 0.47925865990235916, 'bagging_fraction': 0.7948667470719598} árboles 387 -> meseta 236.4 M (39 s)
+[I 2026-12-08 23:41:44,503] Trial 33 finished with value: 236446072.0 and parameters: {'num_leaves': 35, 'learning_rate': 0.012325042952620921, 'min_data_in_leaf': 84, 'feature_fraction': 0.47925865990235916, 'bagging_fraction': 0.7948667470719598}. Best is trial 27 with value: 248644170.0.
+intento 34: {'num_leaves': 98, 'learning_rate': 0.012957829845385582, 'min_data_in_leaf': 97, 'feature_fraction': 0.4003242997175007, 'bagging_fraction': 0.723522799015585} árboles 347 -> meseta 240.9 M (46 s)
+[I 2026-12-08 23:42:30,956] Trial 34 finished with value: 240949338.0 and parameters: {'num_leaves': 98, 'learning_rate': 0.012957829845385582, 'min_data_in_leaf': 97, 'feature_fraction': 0.4003242997175007, 'bagging_fraction': 0.723522799015585}. Best is trial 27 with value: 248644170.0.
+intento 35: {'num_leaves': 65, 'learning_rate': 0.012915222742106353, 'min_data_in_leaf': 69, 'feature_fraction': 0.5225735491481434, 'bagging_fraction': 0.6815187356707021} árboles 356 -> meseta 245.3 M (47 s)
+[I 2026-12-08 23:43:17,654] Trial 35 finished with value: 245289679.0 and parameters: {'num_leaves': 65, 'learning_rate': 0.012915222742106353, 'min_data_in_leaf': 69, 'feature_fraction': 0.5225735491481434, 'bagging_fraction': 0.6815187356707021}. Best is trial 27 with value: 248644170.0.
+intento 36: {'num_leaves': 81, 'learning_rate': 0.030761114401487412, 'min_data_in_leaf': 140, 'feature_fraction': 0.3701085710685469, 'bagging_fraction': 0.6476729435549391} árboles 180 -> meseta 227.4 M (26 s)
+[I 2026-12-08 23:43:43,601] Trial 36 finished with value: 227353192.0 and parameters: {'num_leaves': 81, 'learning_rate': 0.030761114401487412, 'min_data_in_leaf': 140, 'feature_fraction': 0.3701085710685469, 'bagging_fraction': 0.6476729435549391}. Best is trial 27 with value: 248644170.0.
+intento 37: {'num_leaves': 183, 'learning_rate': 0.016931395014657496, 'min_data_in_leaf': 131, 'feature_fraction': 0.4283033471444925, 'bagging_fraction': 0.7084533310628157} árboles 253 -> meseta 235.8 M (46 s)
+[I 2026-12-08 23:44:29,886] Trial 37 finished with value: 235755164.0 and parameters: {'num_leaves': 183, 'learning_rate': 0.016931395014657496, 'min_data_in_leaf': 131, 'feature_fraction': 0.4283033471444925, 'bagging_fraction': 0.7084533310628157}. Best is trial 27 with value: 248644170.0.
+intento 38: {'num_leaves': 54, 'learning_rate': 0.014578559439508514, 'min_data_in_leaf': 142, 'feature_fraction': 0.46502314015694773, 'bagging_fraction': 0.7255473901121334} árboles 349 -> meseta 238.3 M (46 s)
+[I 2026-12-08 23:45:15,794] Trial 38 finished with value: 238312100.0 and parameters: {'num_leaves': 54, 'learning_rate': 0.014578559439508514, 'min_data_in_leaf': 142, 'feature_fraction': 0.46502314015694773, 'bagging_fraction': 0.7255473901121334}. Best is trial 27 with value: 248644170.0.
+intento 39: {'num_leaves': 196, 'learning_rate': 0.0238034485196655, 'min_data_in_leaf': 54, 'feature_fraction': 0.5313530454620194, 'bagging_fraction': 0.6196586941134711} árboles 153 -> meseta 241.8 M (39 s)
+[I 2026-12-08 23:45:55,260] Trial 39 finished with value: 241777018.0 and parameters: {'num_leaves': 196, 'learning_rate': 0.0238034485196655, 'min_data_in_leaf': 54, 'feature_fraction': 0.5313530454620194, 'bagging_fraction': 0.6196586941134711}. Best is trial 27 with value: 248644170.0.
+intento 40: {'num_leaves': 93, 'learning_rate': 0.010215723907352441, 'min_data_in_leaf': 193, 'feature_fraction': 0.19799374640565004, 'bagging_fraction': 0.565422881528503} árboles 631 -> meseta 233.3 M (53 s)
+[I 2026-12-08 23:46:48,616] Trial 40 finished with value: 233273869.0 and parameters: {'num_leaves': 93, 'learning_rate': 0.010215723907352441, 'min_data_in_leaf': 193, 'feature_fraction': 0.19799374640565004, 'bagging_fraction': 0.565422881528503}. Best is trial 27 with value: 248644170.0.
+intento 41: {'num_leaves': 97, 'learning_rate': 0.011223500563326659, 'min_data_in_leaf': 45, 'feature_fraction': 0.3881005905505771, 'bagging_fraction': 0.6314107826365983} árboles 588 -> meseta 242.8 M (68 s)
+[I 2026-12-08 23:47:56,489] Trial 41 finished with value: 242815572.0 and parameters: {'num_leaves': 97, 'learning_rate': 0.011223500563326659, 'min_data_in_leaf': 45, 'feature_fraction': 0.3881005905505771, 'bagging_fraction': 0.6314107826365983}. Best is trial 27 with value: 248644170.0.
+intento 42: {'num_leaves': 154, 'learning_rate': 0.019858894241621076, 'min_data_in_leaf': 37, 'feature_fraction': 0.3803800745891512, 'bagging_fraction': 0.6939568919311764} árboles 205 -> meseta 231.9 M (37 s)
+[I 2026-12-08 23:48:33,045] Trial 42 finished with value: 231921436.0 and parameters: {'num_leaves': 154, 'learning_rate': 0.019858894241621076, 'min_data_in_leaf': 37, 'feature_fraction': 0.3803800745891512, 'bagging_fraction': 0.6939568919311764}. Best is trial 27 with value: 248644170.0.
+intento 43: {'num_leaves': 140, 'learning_rate': 0.012178165338524657, 'min_data_in_leaf': 119, 'feature_fraction': 0.4314018028687514, 'bagging_fraction': 0.6206424038284949} árboles 376 -> meseta 248.6 M (61 s)
+[I 2026-12-08 23:49:34,475] Trial 43 finished with value: 248647208.0 and parameters: {'num_leaves': 140, 'learning_rate': 0.012178165338524657, 'min_data_in_leaf': 119, 'feature_fraction': 0.4314018028687514, 'bagging_fraction': 0.6206424038284949}. Best is trial 43 with value: 248647208.0.
+intento 44: {'num_leaves': 72, 'learning_rate': 0.010618786874780985, 'min_data_in_leaf': 99, 'feature_fraction': 0.3530852456377196, 'bagging_fraction': 0.5609815879617186} árboles 529 -> meseta 232.8 M (53 s)
+[I 2026-12-08 23:50:27,512] Trial 44 finished with value: 232832426.0 and parameters: {'num_leaves': 72, 'learning_rate': 0.010618786874780985, 'min_data_in_leaf': 99, 'feature_fraction': 0.3530852456377196, 'bagging_fraction': 0.5609815879617186}. Best is trial 43 with value: 248647208.0.
+intento 45: {'num_leaves': 136, 'learning_rate': 0.012938334574580749, 'min_data_in_leaf': 161, 'feature_fraction': 0.4918672805822848, 'bagging_fraction': 0.568252538121982} árboles 344 -> meseta 240.5 M (53 s)
+[I 2026-12-08 23:51:20,893] Trial 45 finished with value: 240494303.0 and parameters: {'num_leaves': 136, 'learning_rate': 0.012938334574580749, 'min_data_in_leaf': 161, 'feature_fraction': 0.4918672805822848, 'bagging_fraction': 0.568252538121982}. Best is trial 43 with value: 248647208.0.
+intento 46: {'num_leaves': 133, 'learning_rate': 0.013752997154308699, 'min_data_in_leaf': 187, 'feature_fraction': 0.34841494786691896, 'bagging_fraction': 0.6302730549873543} árboles 345 -> meseta 240.6 M (45 s)
+[I 2026-12-08 23:52:05,938] Trial 46 finished with value: 240637795.0 and parameters: {'num_leaves': 133, 'learning_rate': 0.013752997154308699, 'min_data_in_leaf': 187, 'feature_fraction': 0.34841494786691896, 'bagging_fraction': 0.6302730549873543}. Best is trial 43 with value: 248647208.0.
+intento 47: {'num_leaves': 172, 'learning_rate': 0.014947851772395531, 'min_data_in_leaf': 92, 'feature_fraction': 0.4269903158339338, 'bagging_fraction': 0.5743137043697939} árboles 375 -> meseta 237.3 M (59 s)
+[I 2026-12-08 23:53:04,824] Trial 47 finished with value: 237267155.0 and parameters: {'num_leaves': 172, 'learning_rate': 0.014947851772395531, 'min_data_in_leaf': 92, 'feature_fraction': 0.4269903158339338, 'bagging_fraction': 0.5743137043697939}. Best is trial 43 with value: 248647208.0.
+intento 48: {'num_leaves': 99, 'learning_rate': 0.01789029659701658, 'min_data_in_leaf': 173, 'feature_fraction': 0.3464166823255827, 'bagging_fraction': 0.7490306044899716} árboles 281 -> meseta 237.2 M (39 s)
+[I 2026-12-08 23:53:43,879] Trial 48 finished with value: 237170857.0 and parameters: {'num_leaves': 99, 'learning_rate': 0.01789029659701658, 'min_data_in_leaf': 173, 'feature_fraction': 0.3464166823255827, 'bagging_fraction': 0.7490306044899716}. Best is trial 43 with value: 248647208.0.
+intento 49: {'num_leaves': 90, 'learning_rate': 0.015828037831086696, 'min_data_in_leaf': 62, 'feature_fraction': 0.32703154172134746, 'bagging_fraction': 0.7864863153876419} árboles 281 -> meseta 238.1 M (35 s)
+[I 2026-12-08 23:54:19,080] Trial 49 finished with value: 238099769.0 and parameters: {'num_leaves': 90, 'learning_rate': 0.015828037831086696, 'min_data_in_leaf': 62, 'feature_fraction': 0.32703154172134746, 'bagging_fraction': 0.7864863153876419}. Best is trial 43 with value: 248647208.0.
+buscar: 1785 s
+remedir: {'intento': 43, 'num_leaves': 140, 'learning_rate': 0.012178165338524657, 'min_data_in_leaf': 119, 'feature_fraction': 0.4314018028687514, 'bagging_fraction': 0.6206424038284949, 'arboles': 376, 'meseta_1semilla': 248647208.0, 'meseta_5semillas': 244183027, 'auc_5semillas': 0.922784, 'segundos': 199.4}
+remedir: {'intento': 27, 'num_leaves': 115, 'learning_rate': 0.014567090216620285, 'min_data_in_leaf': 85, 'feature_fraction': 0.433511911463806, 'bagging_fraction': 0.7150860191078725, 'arboles': 342, 'meseta_1semilla': 248644170.0, 'meseta_5semillas': 249762669, 'auc_5semillas': 0.9227, 'segundos': 151.8}
+remedir: {'intento': 14, 'num_leaves': 88, 'learning_rate': 0.012185970466611443, 'min_data_in_leaf': 196, 'feature_fraction': 0.31944580567821185, 'bagging_fraction': 0.5248934727094335, 'arboles': 750, 'meseta_1semilla': 246128614.0, 'meseta_5semillas': 241320361, 'auc_5semillas': 0.921002, 'segundos': 217.2}
+remedir: {'intento': 35, 'num_leaves': 65, 'learning_rate': 0.012915222742106353, 'min_data_in_leaf': 69, 'feature_fraction': 0.5225735491481434, 'bagging_fraction': 0.6815187356707021, 'arboles': 356, 'meseta_1semilla': 245289679.0, 'meseta_5semillas': 240491582, 'auc_5semillas': 0.92241, 'segundos': 129.1}
+remedir: {'intento': 11, 'num_leaves': 110, 'learning_rate': 0.015948654478741685, 'min_data_in_leaf': 69, 'feature_fraction': 0.3419009516271938, 'bagging_fraction': 0.7043950666895181, 'arboles': 435, 'meseta_1semilla': 244254808.0, 'meseta_5semillas': 247346462, 'auc_5semillas': 0.92265, 'segundos': 157.1}
+Elegido (sombra 4m): {'num_leaves': 115, 'learning_rate': 0.014567090216620285, 'min_data_in_leaf': 85, 'feature_fraction': 0.433511911463806, 'bagging_fraction': 0.7150860191078725, 'arboles': 342, 'intento': 27, 'lr_x_arboles': 4.98}
+juez julio (sombra_4m): 382 s
+juez ago_sep (sombra_4m): 448 s
+{
+ "prueba": "sombra 4m: Optuna 4 meses (201901-04 -> 201906)",
+ "meses_juez": [
+  201907,
+  201908,
+  201909
+ ],
+ "delta_201907": 10777416,
+ "delta_3900_201907": 11000000,
+ "delta_top5k_201907": 7,
+ "auc_201907": 0.911046,
+ "auc_ref_201907": 0.908906,
+ "delta_201908": 6591342,
+ "delta_3900_201908": 3300000,
+ "delta_top5k_201908": 12,
+ "auc_201908": 0.912061,
+ "auc_ref_201908": 0.910478,
+ "delta_201909": 1854058,
+ "delta_3900_201909": 0,
+ "delta_top5k_201909": -6,
+ "auc_201909": 0.911896,
+ "auc_ref_201909": 0.912294,
+ "delta_media": 6407605.333333333,
+ "delta_3900_media": 4766666.666666667,
+ "delta_top5k_media": 4.333333333333333,
+ "resultado": "mantenido",
+ "metricas": {
+  "201907": {
+   "baja2_mes": 656,
+   "ganancia_3900_nuevo": 298650000,
+   "meseta_nuevo": 306076278,
+   "ganancia_max_nuevo": 310860000,
+   "pct_de_la_maxima_3900_nuevo": 0.424,
+   "auc_nuevo": 0.911046,
+   "recall_3900_nuevo": 0.562,
+   "precision_3900_nuevo": 0.095,
+   "ganancia_3900_ref": 287650000,
+   "meseta_ref": 295298862,
+   "ganancia_max_ref": 301290000,
+   "pct_de_la_maxima_3900_ref": 0.409,
+   "auc_ref": 0.908906,
+   "recall_3900_ref": 0.547,
+   "precision_3900_ref": 0.092,
+   "delta_ganancia_max": 9570000,
+   "delta_auc": 0.00214,
+   "delta_auc_por_semilla_media": 0.00145,
+   "delta_auc_desvio_semillas": 0.00082
+  },
+  "201908": {
+   "baja2_mes": 543,
+   "ganancia_3900_nuevo": 208450000,
+   "meseta_nuevo": 211064644,
+   "ganancia_max_nuevo": 218185000,
+   "pct_de_la_maxima_3900_nuevo": 0.358,
+   "auc_nuevo": 0.912061,
+   "recall_3900_nuevo": 0.529,
+   "precision_3900_nuevo": 0.074,
+   "ganancia_3900_ref": 205150000,
+   "meseta_ref": 204473302,
+   "ganancia_max_ref": 209687500,
+   "pct_de_la_maxima_3900_ref": 0.352,
+   "auc_ref": 0.910478,
+   "recall_3900_ref": 0.523,
+   "precision_3900_ref": 0.073,
+   "delta_ganancia_max": 8497500,
+   "delta_auc": 0.00158,
+   "delta_auc_por_semilla_media": 0.00046,
+   "delta_auc_desvio_semillas": 0.00078
+  },
+  "201909": {
+   "baja2_mes": 615,
+   "ganancia_3900_nuevo": 250250000,
+   "meseta_nuevo": 253420567,
+   "ganancia_max_nuevo": 259132500,
+   "pct_de_la_maxima_3900_nuevo": 0.379,
+   "auc_nuevo": 0.911896,
+   "recall_3900_nuevo": 0.528,
+   "precision_3900_nuevo": 0.083,
+   "ganancia_3900_ref": 250250000,
+   "meseta_ref": 251566509,
+   "ganancia_max_ref": 255997500,
+   "pct_de_la_maxima_3900_ref": 0.379,
+   "auc_ref": 0.912294,
+   "recall_3900_ref": 0.528,
+   "precision_3900_ref": 0.083,
+   "delta_ganancia_max": 3135000,
+   "delta_auc": -0.0004,
+   "delta_auc_por_semilla_media": -0.00132,
+   "delta_auc_desvio_semillas": 0.00103
+  }
+ },
+ "delta_auc_media": 0.00111,
+ "delta_ganancia_max_media": 7067500.0,
+ "hp_sombra_4m": {
+  "num_leaves": 115,
+  "learning_rate": 0.014567090216620285,
+  "min_data_in_leaf": 85,
+  "feature_fraction": 0.433511911463806,
+  "bagging_fraction": 0.7150860191078725,
+  "arboles": 342,
+  "intento": 27,
+  "lr_x_arboles": 4.98
+ },
+ "hp_sombra_actual": {
+  "num_leaves": 24,
+  "learning_rate": 0.013963343978690333,
+  "min_data_in_leaf": 45,
+  "feature_fraction": 0.6338386096546768,
+  "bagging_fraction": 0.7680963445427932,
+  "arboles": 505,
+  "lr_x_arboles": 7.05
+ }
+}
