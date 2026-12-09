@@ -1,0 +1,20 @@
+  base 201908 (train 201903-201906): 370 s, 602 variables, 506,871 filas
+CONTROL base 201908 contra el modelo 4m guardado (10 semillas): diferencia máxima 0.00e+00
+  base 201906 (train 201901-201904): 328 s, 602 variables, 500,674 filas
+  base 201907 (train 201902-201905): 360 s, 602 variables, 503,521 filas
+  rotación grupo 0: 157 s
+  rotación grupo 1: 301 s
+  rotación grupo 2: 452 s
+  rotación grupo 3: 598 s
+  rotación grupo 4: 746 s
+FASE 0 ESTUDIO LISTA
+  base 201909 (train 201904-201907): 336 s, 602 variables, 511,102 filas
+  base_s200 201908 (train 201903-201906): 329 s, 602 variables, 506,871 filas
+  base_s200 201909 (train 201904-201907): 332 s, 602 variables, 511,102 filas
+RUIDO 201908: base semillas 200-209 menos base 100-109 = +0.03 M
+RUIDO 201909: base semillas 200-209 menos base 100-109 = +0.15 M
+RUIDO media de los 2 meses: +0.09 M (margen fijado 2.33 M)
+  base 201910 (train 201905-201908): 351 s, 602 variables, 516,761 filas
+  base 201911 (train 201906-201909): 429 s, 602 variables, 523,417 filas
+  base 201912 (train 201907-201910): 444 s, 602 variables, 530,680 filas
+FASE 0 COMPLETA: 67 min

@@ -35,3 +35,17 @@ Fase 1: débil (productos cerrados 0,536 en C3, no pasa). Espero: empate.
 rojo, meses y racha con caja de ahorro vacía, meses sin consumo de tarjeta, meses sin sueldo), sobre 6 meses.
 Mecanismo: distinguir "apagado hace mucho" (FP) de "apagado recién" (TP). Señal en la Fase 1: nula en C1 (justo la
 comparación para la que se pensó); solo en C2. Espero: empate.
+Resultado it01: **empate** (Δ meseta +0,35 M: agosto −1,72, septiembre +2,42; Δ 3.900 +1,65 M; Δ AUC +0,0004).
+Mismo patrón que en el estudio: un mes gana, el otro pierde.
+
+Resultado it02: **empate** (Δ meseta −0,79 M: agosto +0,79, septiembre −2,37; Δ 3.900 −0,55 M; Δ AUC −0,0001).
+
+Resultado it03: **empate** (Δ meseta +0,02 M: agosto −0,68, septiembre +0,71; Δ 3.900 −2,20 M; Δ AUC −0,0004).
+
+Resultado it04: **empate** (Δ meseta −0,58 M: agosto −1,81, septiembre +0,65; Δ 3.900 −0,55 M; Δ AUC −0,0006).
+
+Resultado it05: **empate** (Δ meseta −0,82 M: agosto −0,29, septiembre −1,36; Δ 3.900 0,00 M; Δ AUC −0,0007).
+
+**Cierre de la Fase 2 (decisión propia, con la regla de PROMPT.md):** cinco empates sobre cinco, ninguno con signo
+consistente entre agosto y septiembre, y la Fase 1 sin señal. No agrego más iteraciones: las que quedaban (H6
+persistencia) se descartaron por el estudio, y probar ideas sin señal solo sube el riesgo de un falso positivo.

@@ -1,0 +1,6 @@
+iteracion	inicio	fin	hipotesis	vigente_antes	resultado	delta_201908_M	delta_201909_M	delta_media_M	delta_3900_media_M	delta_auc_media	minutos_2_meses
+1	2026-12-09 01:36	2026-12-09 01:54	H1_borde	base	empate	-1.72	2.42	0.35	1.65	0.00037	18.0
+2	2026-12-09 01:54	2026-12-09 02:06	H3_peso_fn	base	empate	0.79	-2.37	-0.79	-0.55	-6e-05	11.4
+3	2026-12-09 02:06	2026-12-09 02:18	H2_peso_fp	base	empate	-0.68	0.71	0.02	-2.2	-0.00038	11.5
+4	2026-12-09 02:18	2026-12-09 02:30	H4_productos	base	empate	-1.81	0.65	-0.58	-0.55	-0.00061	11.9
+5	2026-12-09 02:30	2026-12-09 02:41	H5_cronico	base	empate	-0.29	-1.36	-0.82	0.0	-0.00073	11.4

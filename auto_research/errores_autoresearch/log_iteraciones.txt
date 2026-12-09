@@ -1,0 +1,17 @@
+  OOF ventana de 201908 (201903-201906): 514 s
+  H1 borde 201908: 568 s, zona de train 60,000 filas (2111 BAJA+2)
+  OOF ventana de 201909 (201904-201907): 455 s
+  H1 borde 201909: 510 s, zona de train 60,000 filas (2018 BAJA+2)
+it01 H1_borde (sobre base): empate | Δ meseta media +0.35 M (-1.72, +2.42) | Δ 3.900 media +1.65 M | Δ AUC media +0.0004
+  it02_H3_peso_fn 201908 (train 201903-201906): 354 s, 602 variables, 506,871 filas
+  it02_H3_peso_fn 201909 (train 201904-201907): 333 s, 602 variables, 511,102 filas
+it02 H3_peso_fn (sobre base): empate | Δ meseta media -0.79 M (+0.79, -2.37) | Δ 3.900 media -0.55 M | Δ AUC media -0.0001
+  it03_H2_peso_fp 201908 (train 201903-201906): 357 s, 602 variables, 506,871 filas
+  it03_H2_peso_fp 201909 (train 201904-201907): 333 s, 602 variables, 511,102 filas
+it03 H2_peso_fp (sobre base): empate | Δ meseta media +0.02 M (-0.68, +0.71) | Δ 3.900 media -2.20 M | Δ AUC media -0.0004
+  it04_H4_productos 201908 (train 201903-201906): 361 s, 608 variables, 506,871 filas
+  it04_H4_productos 201909 (train 201904-201907): 353 s, 608 variables, 511,102 filas
+it04 H4_productos (sobre base): empate | Δ meseta media -0.58 M (-1.81, +0.65) | Δ 3.900 media -0.55 M | Δ AUC media -0.0006
+  it05_H5_cronico 201908 (train 201903-201906): 348 s, 609 variables, 506,871 filas
+  it05_H5_cronico 201909 (train 201904-201907): 336 s, 609 variables, 511,102 filas
+it05 H5_cronico (sobre base): empate | Δ meseta media -0.82 M (-0.29, -1.36) | Δ 3.900 media +0.00 M | Δ AUC media -0.0007
