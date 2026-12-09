@@ -152,6 +152,22 @@ Pedido de KSZ ("Agregalo"), pendiente de la lista de ideas de otros grupos.
 - **Limitación:** dentro de un mes el percentil ordena igual que el nominal, así que para un árbol es casi
   redundante; lo único nuevo es la comparación entre meses. Esperable: empate.
 
+## Prueba 7 (agregada el 09/12, 12:12, antes de correrla) — Delta en log de los montos, al lado del relativo
+
+Aprobada por KSZ ("Si").
+- **Hipótesis:** la variación porcentual medida en log ordena mejor los cambios bruscos que el delta relativo actual.
+- **Mecanismo:** el delta relativo (x − x_ant) ÷ |x_ant| queda **vacío cuando el mes anterior es 0** (empezar a
+  usar algo no se ve) y explota con bases chicas (de 1 a 1.000 = +99.900 %). El delta en log con signo,
+  slog(x) − slog(x_ant) con slog(x) = signo(x) · log(1 + |x|), existe con ceros y negativos (descubierto, saldos
+  negativos), es simétrico (vaciar la cuenta y volver a llenarla dan lo mismo con signo opuesto) y comprime lo
+  extremo. Así "pasar a 0" y "salir de 0" quedan con un valor medible.
+- **Diseño (un cambio):** modelo 4m + 146 columnas: delta en log a 1 y 2 meses de los 73 montos (después de R1).
+  Los deltas relativos actuales se quedan. Vacío si falta el mes anterior. Regla de siempre.
+- **Antecedentes:** deltas absolutos en pesos al lado del relativo (it. 32: −1,5 M, empate), forma simétrica de los
+  conteos (it. 46: −3,8 M). Es la misma familia: esperable empate.
+- **Limitación:** para un árbol, el delta en log y el relativo ordenan casi igual cuando el mes anterior no es 0;
+  lo nuevo está casi todo en los casos con 0 o negativos.
+
 ## Orden y tiempos estimados (en serie)
 
 | # | Qué | Tiempo aprox. |

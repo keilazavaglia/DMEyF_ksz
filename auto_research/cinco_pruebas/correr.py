@@ -10,6 +10,7 @@ Cada variante cambia UNA cosa contra el modelo 4m (predicciones guardadas en dat
   rf          : solo las variables que el RF dice útiles (importancia por permutación)
   dart        : boosting dart, drop_rate 0,1, skip_drop 0,5, 550 árboles
   percentil   : + percentil del mes (0 a 1) de cada monto, sin sacar el nominal (prueba 6, pedido de KSZ)
+  deltalog    : + delta en log con signo (1 y 2 meses) de cada monto, sin sacar el relativo (prueba 7)
   optuna10    : hiperparámetros de una búsqueda de 10 dimensiones (5 del 4m + λ1, λ2, min_gain,
                 min_sum_hessian, max_delta_step)
 Juez de siempre (julio, agosto, septiembre 2019; 10 semillas pareadas) con optuna_4meses.correr.informe.
@@ -49,7 +50,7 @@ REFERENCIA = o4.SALIDA / 'modelo_4m'
 HP4M = json.loads((RAIZ / 'optuna_4meses' / 'hiperparametros.json').read_text())
 HP = {k: HP4M[k] for k in o4.ESPACIO}
 ARBOLES = int(HP4M['arboles'])
-ORDEN = ['dolares', 'reciente08', 'reciente09', 'canaritos1', 'canaritos2', 'rf', 'dart', 'optuna10', 'percentil']
+ORDEN = ['dolares', 'reciente08', 'reciente09', 'canaritos1', 'canaritos2', 'rf', 'dart', 'optuna10', 'percentil', 'deltalog']
 
 # Dólar blue (venta), valor del último día de cada mes (Bluelytics). Pedido de KSZ: blue, no el oficial. Ver plan.md.
 TC = pd.read_csv(AQUI / 'cotizacion_2019.csv').set_index('mes')['blue_fin'].to_dict()
@@ -82,6 +83,18 @@ def leer(variante, train, meses, clases, rotas, columnas=None):
             cols = montos([c for c in df.columns if c not in mod.NO_VARIABLES])
             pct = df[cols].astype('float64').rank(pct=True).astype('float32').add_suffix('_pct')
             X = pd.concat([X, pct.reindex(X.index)], axis=1)
+        if variante == 'deltalog':      # prueba 7: + delta en log de los montos (el delta relativo se queda)
+            df = meses_df[x]
+            cols = montos([c for c in df.columns if c not in mod.NO_VARIABLES])
+            slog = lambda d: np.sign(d) * np.log1p(np.abs(d))      # log con signo: sirve para 0 y negativos
+            act = slog(df[cols].astype('float64'))
+            partes = []
+            for k in (1, 2):
+                ant = rp.mes_mas(x, -k)
+                a = (slog(meses_df[ant][cols].astype('float64')).reindex(act.index) if ant in meses_df
+                     else pd.DataFrame(np.nan, index=act.index, columns=cols))
+                partes.append((act - a).astype('float32').add_suffix(f'_dlog{k}'))
+            X = pd.concat([X] + [q.reindex(X.index) for q in partes], axis=1)
         return X if columnas is None else X[columnas]
 
     X_tr, y_tr, w_tr = [], [], []
@@ -329,7 +342,7 @@ def optuna10(clases, rotas):
 def correr_variante(v, clases, rotas):
     salida = SALIDA / v
     t = time.perf_counter()
-    if v in ('dolares', 'reciente08', 'reciente09', 'percentil'):
+    if v in ('dolares', 'reciente08', 'reciente09', 'percentil', 'deltalog'):
         entrenar(v, clases, rotas, salida)
     elif v in ('canaritos1', 'canaritos2'):
         sel = seleccion_canaritos(clases, rotas)
