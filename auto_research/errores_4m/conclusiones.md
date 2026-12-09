@@ -65,3 +65,13 @@ mediana entre los que lo usan. Lectura:
   que afecta a muy pocas bajas.
 - Cuidado: transferencias recibidas cambian de definición en 201906 (antes casi todo 0) y agosto 2019 tuvo la
   devaluación posterior a las PASO (sube la venta de dólares en todos los grupos).
+
+## Saldo de tarjeta + dólares vendidos (09/12, pedido de KSZ)
+
+Script `tarjeta_dolares.py`, log `log_tarjeta_dolares.txt`, tabla `resultados/tarjeta_dolares.csv`. Hipótesis de KSZ:
+en las bajas perdidas la suma va subiendo con los meses. Mediana de la suma entre los que tienen algo, k = −6 → 0:
+FN 11.473 → 8.977 (−22 %); TN 14.795 → 17.025 (+15 %); FP 4.994 → 1.709; TP 13.096 → 31.898. Por cliente, respecto
+de k = −6: FN subió el 43 % y bajó el 39 % (plano); TN subió el 59 %. Los dólares vendidos son montos chicos (promedio
+~150 contra ~30.000 de tarjeta): la suma es casi toda tarjeta. Venta de dólares: FN 7,9 % → 9,0 %, TN 12 % → 16 %.
+**No se confirma:** en las perdidas la suma no sube (baja en la mediana) y sube más en los CONTINUA de afuera. Descartada,
+no se prueba contra el 4m. Las que sí suben son las bajas atrapadas (dejan de pagar la tarjeta), que el modelo ya ve.

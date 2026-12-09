@@ -596,6 +596,12 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   1.289,8. El atraso pierde sobre todo en abril (copia el N de febrero, cuarentena: −47 M) y sin abril igual pierde
   (−7 M). → Sigue el N fijo (sin cambios). Cálculos en el hilo; sin archivos nuevos.
 
+- **09/12 — Saldo de tarjeta + dólares vendidos en las bajas perdidas (descriptivo)** (hipótesis de KSZ: en las
+  perdidas sube con los meses). Grupos del análisis de errores del 4m, jul/ago/sep 2019, k = −6..0. Mediana entre los
+  que tienen: perdidas 11.473 → 8.977 (−22 %), CONTINUA fuera 14.795 → 17.025 (+15 %); por cliente, en las perdidas
+  sube el 43 % y baja el 39 %. Los dólares vendidos son chicos al lado de la tarjeta. **No se confirma: descartada,
+  sin prueba contra el 4m.** Archivo: `auto_research/errores_4m/conclusiones.md`.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
