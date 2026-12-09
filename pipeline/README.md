@@ -63,6 +63,30 @@ python main.py dag
 - **Prueba rápida** del circuito (2 semillas, 20 árboles; los resultados no sirven para decidir), en carpetas aparte:
   `PIPELINE_QUICK_TEST=1 PIPELINE_STORE_DIR=store_prueba PIPELINE_INPUT_DIR=input_prueba PIPELINE_OUTPUT_DIR=output_prueba`.
 
+## Comandos de operación: qué hacer si un mes falla
+
+El pipeline marca un archivo como procesado recién en el último paso (`cerrar_mes`) y lo reconoce por su
+**contenido** (huella SHA-256), no por el nombre. Un archivo que falló nunca queda como procesado; uno corregido
+cuenta como nuevo aunque se llame igual. Qué hacer depende del paso en que falló (dashboard o log):
+
+| Dónde falló | Qué pasó | Qué hacer |
+|---|---|---|
+| `leer_archivo` (nombre, separador, columnas, faltan meses anteriores) | No se escribió nada | Sacar el archivo de `input/`, poner el corregido y correr `python main.py run` |
+| Después de `agregar_a_historia` (variables, entrenamiento, predicción) | El mes quedó en la historia (`store/historia/crudo/<mes>.parquet`) con el archivo viejo; sin `--force` frena a propósito ("El mes ya está en la historia, cargado desde otro archivo") | Poner el corregido y correr `python main.py run input/<mes>.csv --force`: borra variables, predicciones y métricas de ese mes y recalcula todo |
+| La corrida se cortó a mitad (se apagó la PC) | El mismo archivo quedó a medio procesar | Volver a correr el mismo archivo: `python main.py run` (sin `--force`); reutiliza lo cargado y sigue |
+
+```
+python main.py run                              # todos los archivos nuevos de input/, en orden de mes
+python main.py run input/202007.csv             # un archivo puntual
+python main.py run input/202007.csv --force     # reemplazar un mes ya cargado con un archivo corregido
+```
+
+**Dos cuidados:**
+- `run` sin nombre **frena en el primer archivo que falla** y no sigue con los siguientes.
+- **No se reescribe el pasado:** si ya se procesó un mes posterior, no se puede reemplazar uno anterior (frena con
+  "La historia ya tiene meses posteriores"). Arreglar el mes que falló antes de cargar el siguiente.
+- Borrar de `input/` un archivo ya procesado bien es seguro: el pipeline trabaja con la copia en `store/`.
+
 ## Configuración
 
 **En la PC de KSZ** se usa `--config config/pc_ksz.json`: deja el almacén, `input/` y `output/` en

@@ -228,6 +228,15 @@ código es `MAX_CHAINED` en `features/build.py`.)
     tope); en 2019 da casi lo mismo, pero conviene un control corto. Con 115 hojas (antes 24) la S3 tarda más:
     en el juez 2019 tardó ~1,5 veces lo de la vieja (830 s contra 554 s, 10 semillas); medir el mes completo contra el límite de 15 min.
 
+- **`--force` y archivos que fallan** (KSZ, 09/12: "anotame esto del force... lo voy a tener que tener a mano").
+  Comportamiento actual (código, sin cambios): el archivo se registra como procesado solo al cerrar el mes, por su
+  SHA-256; si falla en `leer_archivo` no queda nada y alcanza con reemplazarlo y correr `run`; si falla después de
+  `agregar_a_historia`, el mes queda en la historia con el archivo viejo y reemplazarlo pide `--force` (borra
+  variables, scores, predicciones, métricas, curvas e importancias del mes); reintentar el mismo archivo retoma sin
+  `--force`. `run` frena en el primer archivo que falla y nunca reescribe un mes si ya hay uno posterior. Revisar:
+  si conviene que el tablero muestre el comando exacto a correr cuando un mes falla, y si el freno por "mes
+  posterior" necesita una salida de emergencia. Machete de comandos: README, "Comandos de operación".
+
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
 idea de Jaqui), y la tabla mes × variable de las rotas de toda la historia.
@@ -304,3 +313,4 @@ y S1 contra S3 mes a mes.
 - 06/12/2026: segunda ronda de KSZ: 2019 con `setup` (no de a un mes; de a un mes es 2020), nada frena el mes por
   datos (ids a cuarentena), rotas y reparación de Jaqui, nuestro detector y los vacíos de golpe a puntos a revisar,
   sin Optuna. Decisión 7 resuelta.
+- 09/12/2026: punto a revisar sobre `--force` y archivos que fallan; machete de comandos en el README.
