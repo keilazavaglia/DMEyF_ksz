@@ -213,6 +213,20 @@ código es `MAX_CHAINED` en `features/build.py`.)
   sola (rango y desvío), además del promedio de las 10. Hoy se guarda solo el score promedio, pero los modelos de cada
   semilla quedan guardados (store/modelos), así que se puede calcular también para los meses ya corridos, prediciendo
   de nuevo con cada semilla y midiendo cuando llega la clase (m+2). Costo de cómputo chico (predecir, no entrenar).
+- **Nueva S3: sombra con hiperparámetros buscados con 4 meses** (KSZ, 09/12: "vamos a usarla como nueva s3"; se
+  aplica con la próxima tanda de cambios, el código todavía no cambió). Misma metodología que el Optuna de S1
+  (train 201901–04 → valida 201906, 50 intentos, 5 mejores re-medidos con 5 semillas), receta de la sombra sin
+  cambios. Detalle y script: `auto_research/sombra_optuna_4m/` (commits `445d75e`, `9cfea87`, `99b5b27`).
+  - Qué cambiar: `strategies/s3_sombra/params.json` (y el comentario de `recipe.py`): **num_leaves 115**
+    (antes 24), **learning_rate 0,01457** (0,01396), **min_data_in_leaf 85** (45), **feature_fraction 0,4335**
+    (0,6338), **bagging_fraction 0,7151** (0,7681), **num_rounds 342** (505). Valores exactos en
+    `auto_research/sombra_optuna_4m/hiperparametros.json`.
+  - Juez 2019 (10 semillas pareadas): contra la sombra vieja **+6,4 M de meseta por mes** (+10,8 / +6,6 / +1,9 M,
+    gana los 3 meses); contra S1 (4m + R1) **−7,2 M** de meseta y −8,1 M a 4.100 (la vieja: −13,6 M y −15,4 M).
+    Sigue siendo testigo: no le gana a S1 (semilla contra semilla, 3 de 30).
+  - Al aplicarlo: la búsqueda se hizo con R1 (reparación con tope de 4 meses) y el pipeline usa la de Jaqui (sin
+    tope); en 2019 da casi lo mismo, pero conviene un control corto. Con 115 hojas (antes 24) la S3 tarda más:
+    en el juez 2019 tardó ~1,5 veces lo de la vieja (830 s contra 554 s, 10 semillas); medir el mes completo contra el límite de 15 min.
 
 **Cómo se ven las rotas** (pedido de KSZ, 06/12): en el reporte de cada mes, la lista de rotas del mes, cuántos
 clientes se repararon, si alguna está entre las 20 variables más importantes de S1 (en ese caso la alerta es grave,
