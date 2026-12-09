@@ -97,7 +97,8 @@ def leer_meses(meses_objetivo, hist):
 # ----------------------------------------------------------------------------------------------------------
 # Componentes (hipótesis). Se registran en variantes.py; acá solo la interfaz.
 #   comp.extra(meses_df, x, index) -> DataFrame (columnas nuevas) o None
-#   comp.peso(cl, X) -> array de multiplicadores de peso por fila de train (o None)
+#   comp.peso(cl, X, x, m) -> multiplicadores de peso de las filas de train del mes x, en la ventana que
+#                             predice m (o None)
 #   comp.hist -> meses de historia que necesita (3 = como la base)
 # ----------------------------------------------------------------------------------------------------------
 
@@ -108,7 +109,7 @@ def armar(meses_df, x, componentes):
     return pd.concat([X] + [e.reindex(X.index) for e in extras], axis=1) if extras else X
 
 
-def leer(componentes, train, meses, filtro_train=None):
+def leer(componentes, train, meses, filtro_train=None, objetivo=None):
     """Matrices de train (ventana `train`) y de los meses a predecir. filtro_train(ids) -> máscara booleana
     de filas de train a conservar (para la rotación de clientes)."""
     hist = max([3] + [getattr(c, 'hist', 3) for c in componentes])
@@ -122,7 +123,7 @@ def leer(componentes, train, meses, filtro_train=None):
         w = np.where(cl.to_numpy() == 'BAJA+2', mod.PESO_BAJA2, 1.0)
         for c in componentes:
             if getattr(c, 'peso', None):
-                f = c.peso(cl, X)
+                f = c.peso(cl, X, x, objetivo)
                 if f is not None:
                     w = w * f
         if filtro_train is not None:
@@ -147,7 +148,7 @@ def entrenar_mes(componentes, m, salida, semillas=None, importancia=False):
     if (salida / f'semillas_{m}.npy').exists():
         return
     t = time.perf_counter()
-    X, y, w, nombres, X_m = leer(componentes, ventana(m), [m])
+    X, y, w, nombres, X_m = leer(componentes, ventana(m), [m], objetivo=m)
     ds = lgb.Dataset(X, label=y, weight=w, feature_name=nombres, params=o4.DSP, free_raw_data=True).construct()
     del X
     ids, Xp = X_m[m]
@@ -167,6 +168,38 @@ def entrenar_mes(componentes, m, salida, semillas=None, importancia=False):
          .to_csv(salida / f'importancia_{m}.csv', header=['gain_pct']))
     print(f'  {salida.name} {m} (train {ventana(m)[0]}-{ventana(m)[-1]}): {time.perf_counter() - t:.0f} s, '
           f'{len(nombres)} variables, {len(y):,} filas', flush=True)
+
+
+def oof_ventana(componentes, m, carpeta, grupos=5, semillas=(100, 101, 102)):
+    """Predicción FUERA DE MUESTRA de cada fila de la ventana de train de m (rotación de clientes en `grupos`):
+    cada grupo de clientes se predice con un modelo entrenado con los otros grupos de la misma ventana.
+    Solo usa la clase de meses <= m-2 (la de la ventana). Guarda oof_<m>.parquet (cliente, foto_mes, prob)."""
+    ruta = carpeta / f'oof_{m}.parquet'
+    if ruta.exists():
+        return pd.read_parquet(ruta)
+    t = time.perf_counter()
+    train = ventana(m)
+    sin_peso = [x for x in componentes if not getattr(x, 'peso', None)]   # los pesos dependen del OOF
+    X, y, w, nombres, _ = leer(sin_peso, train, [], objetivo=m)
+    ms = leer_meses(train, 3)
+    ids = np.concatenate([mod.armar_variables(ms, x).index.to_numpy() for x in train])
+    fm = np.concatenate([np.full(len(ms[x]), x) for x in train])
+    del ms
+    assert len(ids) == len(y)
+    prob = np.zeros(len(y))
+    for g in range(grupos):
+        fuera = ids % grupos == g
+        ds = lgb.Dataset(X[~fuera], label=y[~fuera], weight=w[~fuera], feature_name=nombres, params=o4.DSP,
+                         free_raw_data=True).construct()
+        for s in semillas:
+            mo = lgb.train(mod.parametros_lgb(HP, s), ds, num_boost_round=ARBOLES)
+            prob[fuera] += mo.predict(X[fuera]) / len(semillas)
+        del ds
+    out = pd.DataFrame({'numero_de_cliente': ids, 'foto_mes': fm, 'prob': prob})
+    carpeta.mkdir(parents=True, exist_ok=True)
+    out.to_parquet(ruta, index=False)
+    print(f'  OOF ventana de {m} ({train[0]}-{train[-1]}): {time.perf_counter() - t:.0f} s', flush=True)
+    return out
 
 
 def pred(carpeta, m):

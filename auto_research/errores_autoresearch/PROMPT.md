@@ -120,8 +120,10 @@ CONT borde (subirlas dentro de su zona).
    **Patrón** = |AUC − 0,5| ≥ 0,06 con todos los meses de estudio juntos **y** |AUC − 0,5| ≥ 0,04 en la misma
    dirección en junio y en julio por separado.
 2. **Modelo chico con el puntaje como variable:** LightGBM chico con (puntaje de la base + variables) contra el
-   puntaje solo. Se entrena con la rotación más el otro mes de estudio y se mide en junio y en julio (nunca con el
-   mismo mes). **Hay información explotable** si sube el AUC de la comparación ≥ 0,01 en junio y en julio.
+   puntaje solo, en la **zona 1–15.000** (objetivo BAJA+2 contra el resto; aclaración escrita antes de correr: se
+   mide en la zona y no por comparación, porque en C2 el puntaje pone a las FP arriba por construcción y su AUC no
+   sirve de referencia). Se entrena con la rotación más el otro mes de estudio y se mide en junio y en julio (nunca
+   con el mismo mes). **Hay información explotable** si sube el AUC de la zona ≥ 0,01 en junio y en julio.
 3. **Simulación de ganancia** (solo estudio): se reordena la zona 1–15.000 de junio y de julio con el promedio de
    rangos de la base y del modelo chico, y se mide el Δ de ganancia meseta en cada mes. Positivo en los dos →
    el re-ordenador del borde (H1) sube de prioridad.
