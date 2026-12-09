@@ -1,0 +1,102 @@
+[
+ {
+  "intento": 69,
+  "hp": {
+   "num_leaves": 131,
+   "learning_rate": 0.013454108082580114,
+   "min_data_in_leaf": 81,
+   "feature_fraction": 0.3894558303997244,
+   "bagging_fraction": 0.9552786082580413
+  },
+  "extra": {
+   "lambda_l1": 0.033505922781697506,
+   "lambda_l2": 0.15925278601827972,
+   "min_gain_to_split": 0.3103834148782895,
+   "min_sum_hessian_in_leaf": 0.003361430462682489,
+   "max_delta_step": 0.0
+  },
+  "arboles": 440,
+  "meseta_1semilla": 258317739.0,
+  "meseta_5semillas": 257864793.0
+ },
+ {
+  "intento": 59,
+  "hp": {
+   "num_leaves": 105,
+   "learning_rate": 0.015127830138206512,
+   "min_data_in_leaf": 73,
+   "feature_fraction": 0.3115799697221924,
+   "bagging_fraction": 0.8977639465745919
+  },
+  "extra": {
+   "lambda_l1": 0.008629772074319272,
+   "lambda_l2": 0.31009018992107124,
+   "min_gain_to_split": 0.06224979851028229,
+   "min_sum_hessian_in_leaf": 0.001481530101683735,
+   "max_delta_step": 0.0
+  },
+  "arboles": 407,
+  "meseta_1semilla": 256871742.0,
+  "meseta_5semillas": 256012356.0
+ },
+ {
+  "intento": 99,
+  "hp": {
+   "num_leaves": 151,
+   "learning_rate": 0.012919404939297996,
+   "min_data_in_leaf": 69,
+   "feature_fraction": 0.5417238620616888,
+   "bagging_fraction": 0.9548694563325487
+  },
+  "extra": {
+   "lambda_l1": 0.0019523735123850676,
+   "lambda_l2": 2.03196559590547,
+   "min_gain_to_split": 0.11992007327524225,
+   "min_sum_hessian_in_leaf": 0.004145036915254796,
+   "max_delta_step": 0.0
+  },
+  "arboles": 497,
+  "meseta_1semilla": 256636047.0,
+  "meseta_5semillas": 255485349.0
+ },
+ {
+  "intento": 63,
+  "hp": {
+   "num_leaves": 133,
+   "learning_rate": 0.016062700570067794,
+   "min_data_in_leaf": 84,
+   "feature_fraction": 0.48336693194103525,
+   "bagging_fraction": 0.9556962392683117
+  },
+  "extra": {
+   "lambda_l1": 0.003466944798028766,
+   "lambda_l2": 0.21090967757632187,
+   "min_gain_to_split": 0.05110147806663483,
+   "min_sum_hessian_in_leaf": 0.0022779052121244757,
+   "max_delta_step": 0.0
+  },
+  "arboles": 408,
+  "meseta_1semilla": 256342631.0,
+  "meseta_5semillas": 255573827.0
+ },
+ {
+  "intento": 79,
+  "hp": {
+   "num_leaves": 135,
+   "learning_rate": 0.011119166009040683,
+   "min_data_in_leaf": 94,
+   "feature_fraction": 0.38177512240356626,
+   "bagging_fraction": 0.9083201272280552
+  },
+  "extra": {
+   "lambda_l1": 0.004078110400498221,
+   "lambda_l2": 0.516553034595466,
+   "min_gain_to_split": 0.10670689842886374,
+   "min_sum_hessian_in_leaf": 0.0014749146179779606,
+   "max_delta_step": 0.0
+  },
+  "arboles": 467,
+  "meseta_1semilla": 256217734.0,
+  "meseta_5semillas": 255103551.0
+ }
+]

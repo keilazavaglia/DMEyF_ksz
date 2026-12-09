@@ -602,6 +602,24 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   sube el 43 % y baja el 39 %. Los dólares vendidos son chicos al lado de la tarjeta. **No se confirma: descartada,
   sin prueba contra el 4m.** Archivo: `auto_research/errores_4m/conclusiones.md`.
 
+- **09/12, 11:15–15:30 — Cinco pedidos de KSZ (+ 6 y 7) contra el modelo 4m + R1** (hilo "Probar dólares,
+  hiperparámetros, recencia y RF"; plan y regla `55ae2fb`, `9ba8954`, `9f5746e`; juez jul/ago/sep, 10 semillas,
+  control diferencia 0; en serie). Δ meseta media: **dólar blue de fin de mes −10,5 M (descartado;** agosto −20,9,
+  el salto de las PASO hace que todos parezcan "caer" en dólares); recencia × 0,8 −0,7 y × 0,9 −0,3 (empate; con el
+  73, × 0,8 había dado −2,27, descartado, no empate); **canaritos (selección) −5,8 y −11,5 M (descartados)**, 41–69
+  variables quedan; RF por permutación −0,9 (empate, con 313–335 variables: palanca de tiempo, no de ganancia);
+  **dart −4,9 (descartado,** 6,5 veces más lento); Optuna de 10 dimensiones (5 del 4m + λ1, λ2, min_gain,
+  min_sum_hessian, max_delta_step, buscadas juntas por las interacciones) +0,7 (empate; cambió min_data 183 → ~80
+  por λ2 ~0,2 y min_gain ~0,3; max_delta_step apagado); + percentil del mes sin sacar el nominal −0,1 (empate);
+  + delta en log de los montos −0,1 (empate; su +7,0 M a 3.900 es ruido de un punto: a 4.100 da +2,2 / −1,1 / +7,7).
+  Ninguna DUDOSA. → **Nada se mantiene; el modelo 4m y el pipeline siguen igual.** Canaritos de clase (zLightGBM,
+  que frena el árbol al elegir un canarito) no se probó: es un LightGBM modificado que hay que compilar; posible en
+  la VM, decide KSZ. Revisión sin correr (pedido 4): ~20 pruebas subieron el AUC sin subir la ganancia, casi todas
+  de "más historia" (más meses, tendencias, ventana larga); el AUC mide todo el orden y la ganancia solo los
+  primeros ~4.100 (`revision_auc.md`). Montecarlo: hoy no se usa; propuesto un bootstrap de clientes sobre jul–sep
+  para medir el ruido del mes (no corrido). Regla nueva de KSZ: no instalar ni actualizar librerías sin permiso.
+  Archivos: `auto_research/cinco_pruebas/` (`decisiones.md`, `plan.md`, `resultado.json`, `revision_auc.md`).
+
 ---
 
 ## 5. Plantilla para nuevas entradas
