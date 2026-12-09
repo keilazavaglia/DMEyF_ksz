@@ -1,0 +1,30 @@
+{
+ "201906": {
+  "n_zona": 15000,
+  "baja2_zona": 473,
+  "auc_zona_puntaje": 0.7932907900154134,
+  "auc_zona_chico": 0.7870685059576313,
+  "auc_zona_mezcla": 0.7962884159277083,
+  "meseta_base": 257552274,
+  "meseta_mezcla": 255523293,
+  "meseta_solo_chico": 249020526,
+  "delta_auc": -0.006222284057782024,
+  "delta_meseta_mezcla": -2028981,
+  "delta_meseta_solo_chico": -8531748
+ },
+ "201907": {
+  "n_zona": 15000,
+  "baja2_zona": 529,
+  "auc_zona_puntaje": 0.8005998307807846,
+  "auc_zona_chico": 0.8134511641103732,
+  "auc_zona_mezcla": 0.8117343480390152,
+  "meseta_base": 312696659,
+  "meseta_mezcla": 315292035,
+  "meseta_solo_chico": 312935501,
+  "delta_auc": 0.012851333329588654,
+  "delta_meseta_mezcla": 2595376,
+  "delta_meseta_solo_chico": 238842
+ },
+ "informacion_explotable": false,
+ "mezcla_gana_los_dos": false
+}

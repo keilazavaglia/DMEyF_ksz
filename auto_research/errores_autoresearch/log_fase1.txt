@@ -1,0 +1,131 @@
+Grupos por mes:
+             TN  CONT_borde    FP  BAJA1_zona   TP  FN_cerca  FN_lejos  BAJA1_lejos
+201903  110400       10578  3170         621  458       173       143           79
+201904  110934       10624  3207         697  345       127       103           79
+201905  111584       10627  3318         519  372       164       122           57
+201906  113183       10637  3296         594  339       134       116           71
+201907  114657       10632  3313         526  386       143       127           69
+Puntaje mediano por grupo: {'BAJA1_lejos': 0.029, 'BAJA1_zona': 0.737, 'CONT_borde': 0.151, 'FN_cerca': 0.195, 'FN_lejos': 0.021, 'FP': 0.498, 'TN': 0.004, 'TP': 0.778}
+
+C1_TP_vs_FP: 0 variables pasan el criterio (de ellas 0 candidatas nuevas)
+                    variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+              mcuentas_saldo       0.452       0.468       0.424       0.462       0.472       0.432   False
+           ctrx_quarter_lag2       0.543       0.556       0.562       0.525       0.520       0.538   False
+              tenencia_neto3       0.459       0.500       0.481       0.490       0.479       0.485   False
+           mcuenta_corriente       0.459       0.471       0.440       0.477       0.459       0.452   False
+          meses_sin_consumo6       0.461       0.481       0.437       0.458       0.493       0.487   False
+         mcuentas_saldo_lag1       0.462       0.459       0.449       0.482       0.467       0.462   False
+      ccomisiones_otras_lag2       0.536       0.537       0.553       0.527       0.506       0.541   False
+           ctrx_quarter_lag1       0.536       0.544       0.554       0.522       0.515       0.531   False
+           meses_sin_sueldo6       0.465       0.505       0.489       0.506       0.491       0.487   False
+            Visa_mpagospesos       0.535       0.521       0.556       0.543       0.517       0.529   False
+       Visa_msaldopesos_lag2       0.535       0.506       0.575       0.527       0.518       0.537   False
+       Visa_msaldototal_lag2       0.535       0.507       0.576       0.527       0.517       0.536   False
+             meses_presente6       0.466       0.500       0.502       0.503       0.496       0.507   False
+  mtarjeta_visa_consumo_lag1       0.534       0.518       0.562       0.535       0.514       0.535   False
+mtarjeta_visa_consumo_delta1       0.534       0.523       0.561       0.535       0.511       0.532   False
+Candidatas nuevas:
+           variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+     tenencia_neto3       0.459       0.500       0.481       0.490       0.479       0.485   False
+ meses_sin_consumo6       0.461       0.481       0.437       0.458       0.493       0.487   False
+  meses_sin_sueldo6       0.465       0.505       0.489       0.506       0.491       0.487   False
+    meses_presente6       0.466       0.500       0.502       0.503       0.496       0.507   False
+         tenencia_n       0.531       0.525       0.550       0.528       0.510       0.537   False
+     racha_ca_vacia       0.525       0.524       0.505       0.530       0.514       0.559   False
+servicios_cerrados3       0.518       0.509       0.535       0.537       0.520       0.505   False
+         racha_rojo       0.515       0.527       0.531       0.509       0.501       0.542   False
+ tenencia_cerrados3       0.511       0.507       0.517       0.510       0.515       0.515   False
+   ctrx_quarter_cv6       0.509       0.518       0.519       0.511       0.525       0.506   False
+
+C2_FNcerca_vs_FP: 92 variables pasan el criterio (de ellas 3 candidatas nuevas)
+                        variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+                    ctrx_quarter       0.644       0.628       0.682       0.653       0.622       0.646    True
+                 mpasivos_margen       0.644       0.664       0.691       0.627       0.607       0.629    True
+            mpasivos_margen_lag1       0.640       0.642       0.688       0.627       0.598       0.635    True
+               ctrx_quarter_lag1       0.639       0.619       0.656       0.647       0.630       0.649    True
+           mtarjeta_visa_consumo       0.631       0.608       0.659       0.626       0.612       0.649    True
+     ctarjeta_visa_transacciones       0.626       0.601       0.651       0.622       0.616       0.644    True
+               ctrx_quarter_lag2       0.625       0.611       0.650       0.637       0.614       0.634    True
+                      tenencia_n       0.624       0.605       0.636       0.647       0.618       0.616    True
+               ccomisiones_otras       0.620       0.612       0.682       0.617       0.578       0.631    True
+             Visa_mconsumospesos       0.619       0.614       0.631       0.600       0.614       0.659    True
+              Visa_mconsumototal       0.619       0.614       0.631       0.600       0.614       0.659    True
+            mpasivos_margen_lag2       0.619       0.635       0.658       0.559       0.598       0.643    True
+                  Visa_cconsumos       0.616       0.607       0.642       0.593       0.618       0.646    True
+      mtarjeta_visa_consumo_lag1       0.616       0.587       0.649       0.616       0.600       0.635    True
+ctarjeta_visa_transacciones_lag1       0.614       0.586       0.641       0.618       0.605       0.636    True
+Candidatas nuevas:
+                 variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+               tenencia_n       0.624       0.605       0.636       0.647       0.618       0.616    True
+       meses_sin_consumo6       0.399       0.408       0.367       0.419       0.382       0.380    True
+          meses_ca_vacia6       0.439       0.444       0.422       0.455       0.405       0.432    True
+           racha_ca_vacia       0.446       0.466       0.423       0.455       0.424       0.443   False
+               racha_rojo       0.452       0.456       0.473       0.458       0.410       0.454   False
+mtarjeta_visa_consumo_cv6       0.546       0.504       0.549       0.533       0.544       0.565   False
+          meses_presente6       0.542       0.503       0.503       0.492       0.497       0.521   False
+              meses_rojo6       0.461       0.439       0.479       0.474       0.400       0.467   False
+         ctrx_quarter_cv6       0.462       0.469       0.446       0.446       0.456       0.483   False
+      servicios_cerrados3       0.533       0.536       0.539       0.503       0.536       0.546   False
+
+C3_FNcerca_vs_CONTborde: 0 variables pasan el criterio (de ellas 0 candidatas nuevas)
+                               variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+                 ccomisiones_otras_lag2       0.555       0.539       0.583       0.550       0.537       0.561   False
+                      ctrx_quarter_lag2       0.552       0.558       0.575       0.538       0.536       0.548   False
+                Visa_msaldopesos_delta2       0.551       0.554       0.551       0.540       0.544       0.561   False
+       ctarjeta_visa_transacciones_lag2       0.551       0.545       0.557       0.529       0.546       0.573   False
+mttarjeta_visa_debitos_automaticos_lag2       0.550       0.549       0.544       0.536       0.541       0.577   False
+                Visa_msaldototal_delta2       0.549       0.556       0.547       0.535       0.547       0.559   False
+ ctarjeta_visa_debitos_automaticos_lag2       0.549       0.550       0.539       0.531       0.547       0.573   False
+             mtarjeta_visa_consumo_lag2       0.548       0.540       0.559       0.528       0.535       0.575   False
+       ctarjeta_visa_transacciones_lag1       0.547       0.543       0.553       0.539       0.535       0.557   False
+                  Visa_msaldopesos_lag2       0.546       0.543       0.553       0.535       0.526       0.569   False
+                Visa_mpagominimo_delta2       0.546       0.546       0.564       0.528       0.517       0.572   False
+                 ccomisiones_otras_lag1       0.546       0.523       0.567       0.543       0.537       0.559   False
+                  Visa_msaldototal_lag2       0.545       0.537       0.556       0.534       0.525       0.570   False
+                  Visa_mpagominimo_lag2       0.545       0.539       0.561       0.534       0.523       0.565   False
+                Visa_mpagospesos_delta1       0.545       0.556       0.555       0.524       0.521       0.563   False
+Candidatas nuevas:
+                 variable  auc_juntos  auc_201903  auc_201904  auc_201905  auc_201906  auc_201907  patron
+               tenencia_n       0.545       0.536       0.543       0.551       0.559       0.534   False
+       meses_sin_consumo6       0.461       0.464       0.450       0.479       0.467       0.455   False
+       tenencia_cerrados3       0.536       0.533       0.556       0.512       0.547       0.542   False
+      servicios_cerrados3       0.531       0.535       0.553       0.509       0.525       0.540   False
+           tenencia_neto3       0.469       0.500       0.446       0.492       0.462       0.491   False
+         ctrx_quarter_cv6       0.526       0.538       0.522       0.514       0.518       0.560   False
+mtarjeta_visa_consumo_cv6       0.514       0.523       0.516       0.502       0.516       0.520   False
+        meses_sin_sueldo6       0.489       0.499       0.489       0.499       0.494       0.518   False
+       mcuentas_saldo_cv6       0.510       0.523       0.513       0.503       0.489       0.528   False
+       inversion_cerrada3       0.509       0.501       0.523       0.499       0.523       0.508   False
+chico 201906: {'n_zona': 15000, 'baja2_zona': 473, 'auc_zona_puntaje': 0.7933, 'auc_zona_chico': 0.7871, 'auc_zona_mezcla': 0.7963, 'meseta_base': 257552274, 'meseta_mezcla': 255523293, 'meseta_solo_chico': 249020526, 'delta_auc': -0.0062, 'delta_meseta_mezcla': -2028981, 'delta_meseta_solo_chico': -8531748}
+chico 201907: {'n_zona': 15000, 'baja2_zona': 529, 'auc_zona_puntaje': 0.8006, 'auc_zona_chico': 0.8135, 'auc_zona_mezcla': 0.8117, 'meseta_base': 312696659, 'meseta_mezcla': 315292035, 'meseta_solo_chico': 312935501, 'delta_auc': 0.0129, 'delta_meseta_mezcla': 2595376, 'delta_meseta_solo_chico': 238842}
+
+Modelo chico, información explotable: False | la mezcla gana los dos meses: False
+score_pct                       0.2067
+Visa_Finiciomora                0.0528
+mprestamos_personales_delta2    0.0187
+ctrx_quarter_cv6                0.0146
+mcaja_ahorro                    0.0133
+cdescubierto_preacordado        0.0126
+mcuenta_corriente               0.0123
+mcuentas_saldo_delta1           0.0110
+mcuentas_saldo                  0.0107
+mcuenta_corriente_delta2        0.0105
+mcuentas_saldo_delta2           0.0101
+Visa_Finiciomora_lag1           0.0092
+mcuenta_corriente_delta1        0.0086
+Visa_status                     0.0081
+Visa_mpagospesos_delta1         0.0074
+ctrx_quarter                    0.0074
+mpasivos_margen_delta2          0.0070
+mcaja_ahorro_cv6                0.0066
+mtarjeta_visa_consumo_cv6       0.0063
+mcaja_ahorro_dolares_delta2     0.0062
+
+Persistencia de la alarma:
+    mes                        grupo    n  pct_baja2  pct_continua
+201906 ya estaba en la lista en m-2 1983        8.3          77.7
+201906 no estaba (pero era cliente) 2051        8.3          82.6
+201906        no era cliente en m-2   66        4.5          93.9
+201907 ya estaba en la lista en m-2 2136        9.3          80.0
+201907 no estaba (pero era cliente) 1920        9.7          81.5
+201907        no era cliente en m-2   44        2.3          93.2
