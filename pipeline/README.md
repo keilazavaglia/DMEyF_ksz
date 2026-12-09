@@ -63,29 +63,79 @@ python main.py dag
 - **Prueba rápida** del circuito (2 semillas, 20 árboles; los resultados no sirven para decidir), en carpetas aparte:
   `PIPELINE_QUICK_TEST=1 PIPELINE_STORE_DIR=store_prueba PIPELINE_INPUT_DIR=input_prueba PIPELINE_OUTPUT_DIR=output_prueba`.
 
-## Comandos de operación: qué hacer si un mes falla
+## Machete: cómo correr el pipeline en la PC de KSZ
+
+### Cada vez que abro VS Code
+
+1. Abrir una terminal (menú *Terminal → New Terminal*).
+2. Ir a la carpeta del pipeline:
+   ```
+   cd C:\Users\keila\OneDrive\Desktop\py\pipeline
+   ```
+3. Correr el comando que haga falta, **siempre con `--config config/pc_ksz.json` antes de la palabra
+   `run` o `dashboard`** (si va después, da error):
+   ```
+   ..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json run         # procesar los meses nuevos de input/
+   ..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json dashboard   # abrir el tablero (http://localhost:8501)
+   ```
+
+**Nada se pierde** si apago la PC, cierro VS Code o me quedo sin internet: todo lo procesado está guardado en
+`C:/Users/keila/datos/pipeline/store`, y el pipeline no necesita internet. Si la PC se apagó **en medio** de un
+mes, se vuelve a correr el mismo comando (sin `--force`) y sigue desde donde quedó.
+
+### Si el tablero aparece vacío (todos los meses con ✗ o ○)
+
+Casi seguro se corrió algún comando **sin** `--config`. Sin esa opción, el pipeline usa `pipeline/store` (un
+almacén vacío dentro de OneDrive) en vez del real, y el tablero muestra ese almacén vacío. Los datos no se
+borraron (pasó el 09/12/2026). Para arreglarlo:
+
+1. Cerrar el tablero viejo, que sigue prendido en el puerto 8501 mirando el almacén vacío. Sin este paso, el
+   comando del tablero reabre el mismo tablero viejo:
+   ```
+   netstat -ano | findstr :8501          # el último número de la fila LISTENING es el proceso (PID)
+   Stop-Process -Id <PID>
+   ```
+2. Abrirlo de nuevo con `--config`:
+   ```
+   ..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json dashboard
+   ```
+
+### Volver a procesar un mes que ya está procesado
+
+```
+..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json run input/202007.csv --force
+```
+
+`--force` borra lo calculado para ese mes (variables, predicciones, métricas) y **en el mismo paso lo vuelve a
+procesar** con el archivo que esté en `input/`. Sirve para repetir un mes o reemplazarlo por un archivo corregido,
+no para dejarlo sin procesar. **Solo se puede con el último mes cargado:** si ya hay un mes posterior, frena con
+"La historia ya tiene meses posteriores" (no se reescribe el pasado).
+
+### Si un mes falla: reemplazar el archivo y volver a correr
 
 El pipeline marca un archivo como procesado recién en el último paso (`cerrar_mes`) y lo reconoce por su
-**contenido** (huella SHA-256), no por el nombre. Un archivo que falló nunca queda como procesado; uno corregido
-cuenta como nuevo aunque se llame igual. Qué hacer depende del paso en que falló (dashboard o log):
+**contenido** (huella SHA-256), no por el nombre. Un archivo que falló nunca queda como procesado, y uno corregido
+cuenta como nuevo aunque se llame igual. Entonces **sí: si un mes falla y se reemplaza el archivo, se procesa.**
+Lo único que cambia es si hace falta `--force`, según el paso en que falló (se ve en el tablero o en el log):
 
 | Dónde falló | Qué pasó | Qué hacer |
 |---|---|---|
-| `leer_archivo` (nombre, separador, columnas, faltan meses anteriores) | No se escribió nada | Sacar el archivo de `input/`, poner el corregido y correr `python main.py run` |
-| Después de `agregar_a_historia` (variables, entrenamiento, predicción) | El mes quedó en la historia (`store/historia/crudo/<mes>.parquet`) con el archivo viejo; sin `--force` frena a propósito ("El mes ya está en la historia, cargado desde otro archivo") | Poner el corregido y correr `python main.py run input/<mes>.csv --force`: borra variables, predicciones y métricas de ese mes y recalcula todo |
-| La corrida se cortó a mitad (se apagó la PC) | El mismo archivo quedó a medio procesar | Volver a correr el mismo archivo: `python main.py run` (sin `--force`); reutiliza lo cargado y sigue |
+| `leer_archivo` (nombre, separador, columnas, faltan meses anteriores) | No se escribió nada | Sacar el archivo de `input/`, poner el corregido y correr `run` **sin** `--force` |
+| Después de `agregar_a_historia` (variables, entrenamiento, predicción) | El mes quedó en la historia con el archivo viejo; sin `--force` frena a propósito ("El mes ya está en la historia, cargado desde otro archivo") | Poner el corregido y correr `run input/<mes>.csv --force`: borra lo de ese mes y recalcula todo |
+| La corrida se cortó a mitad (se apagó la PC) | El mismo archivo quedó a medio procesar | Volver a correr `run` **sin** `--force`: reutiliza lo cargado y sigue |
 
 ```
-python main.py run                              # todos los archivos nuevos de input/, en orden de mes
-python main.py run input/202007.csv             # un archivo puntual
-python main.py run input/202007.csv --force     # reemplazar un mes ya cargado con un archivo corregido
+..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json run                              # todos los archivos nuevos de input/, en orden de mes
+..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json run input/202007.csv             # un archivo puntual
+..\.venv\Scripts\python.exe main.py --config config/pc_ksz.json run input/202007.csv --force     # reemplazar o repetir el último mes cargado
 ```
 
-**Dos cuidados:**
-- `run` sin nombre **frena en el primer archivo que falla** y no sigue con los siguientes.
-- **No se reescribe el pasado:** si ya se procesó un mes posterior, no se puede reemplazar uno anterior (frena con
-  "La historia ya tiene meses posteriores"). Arreglar el mes que falló antes de cargar el siguiente.
-- Borrar de `input/` un archivo ya procesado bien es seguro: el pipeline trabaja con la copia en `store/`.
+**Cuidados:**
+- `run` sin nombre **frena en el primer archivo que falla** y no sigue con los siguientes. Arreglar el mes que
+  falló antes de cargar el siguiente.
+- Borrar de `input/` un archivo ya procesado bien es seguro: el pipeline trabaja con la copia en el almacén.
+- En otra máquina (o en la VM) los comandos son los mismos con `python main.py ...`, y sin `--config` si se
+  usan las carpetas por defecto.
 
 ## Configuración
 
