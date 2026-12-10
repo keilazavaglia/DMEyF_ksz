@@ -44,3 +44,6 @@ input_prueba/
 
 # PC de KSZ: las salidas no van al repositorio
 output/*
+
+# machete personal de KSZ (no se sube)
+MACHETE_KSZ.md

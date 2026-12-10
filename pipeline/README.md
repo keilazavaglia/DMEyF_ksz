@@ -1,4 +1,4 @@
-# Pipeline de churn — Competencia 2 (KSZ)
+# Pipeline de churn — Competencia 2
 
 Pipeline productivo que procesa, mes a mes, el archivo de clientes del banco y genera:
 
@@ -19,7 +19,7 @@ Corren **tres estrategias**:
 |---|---|---|
 | **S1 · Principal** | modelo 4m: variables r4m (602), peso 2 a BAJA+2, hiperparámetros del Optuna de 4 meses; se reentrena cada mes con los 4 meses M−5 a M−2; 10 semillas fijas (100–109) | es la **principal**: genera la lista |
 | **S2 · Congelada** | la misma receta de la S1, entrenada **una sola vez** con 201906–201909 y nunca reentrenada | si la S1 falla o no llega a entrenar a tiempo (respaldo); además mide cuánto aporta reentrenar |
-| **S3 · Sombra** | variables del baseline con cada monto dividido por la mediana del mes (sin efecto de la inflación), 760 variables, hiperparámetros propios de 4 meses; se reentrena cada mes; hasta 8 semillas con freno de reloj | se compara en el reporte; pasa a principal si le gana a la S1 por más de 5 M por mes durante 3 meses medidos |
+| **S3 · Sombra** | las 152 originales con lags y deltas de todas, y cada monto dividido por la mediana del mes (sin efecto de la inflación), 760 variables, hiperparámetros propios de 4 meses; se reentrena cada mes; hasta 8 semillas con freno de reloj | se compara en el reporte; pasa a principal si le gana a la S1 por más de 5 M por mes durante 3 meses medidos |
 
 Las tres contactan al **3,1 % de la cartera** con mayor score. Las **variables rotas** (un solo valor para todos los
 clientes en el mes) toman el valor del mes anterior, en las tres.
@@ -30,7 +30,7 @@ En el código, cada estrategia es una carpeta de `strategies/`: `s1_principal`, 
 
 ## Índice
 
-1. [Machete: los comandos en la PC de KSZ](#machete-los-comandos-en-la-pc-de-ksz)
+1. [Uso rápido](#uso-rápido)
 2. [Instalación](#instalación)
 3. [Uso (detalle)](#uso-detalle)
 4. [Estructura](#estructura)
@@ -46,87 +46,48 @@ En el código, cada estrategia es una carpeta de `strategies/`: `s1_principal`, 
 
 ---
 
-## Machete: los comandos en la PC de KSZ
+## Uso rápido
 
-Todo se corre en **PowerShell**, parado en la carpeta del pipeline, con el Python del entorno de `py` y **siempre con
-`--config config\pc_ksz.json`** (ahí están las rutas de esta PC: el almacén en `C:\Users\keila\datos\pipeline\store`,
-afuera de OneDrive, y el crudo de 2019). Sin `--config`, el pipeline usaría otro almacén.
+Los comandos se corren desde la carpeta del pipeline. Las rutas de cada máquina (almacén, archivo crudo de 2019,
+`input/` y `output/`) van en un JSON de configuración que se pasa con `--config` (ejemplo: `config/pc_ksz.json`).
+En Windows, el Python es `.venv\Scripts\python.exe`; en Linux o macOS, `.venv/bin/python`.
 
-```powershell
-cd C:\Users\keila\OneDrive\Desktop\py\pipeline
+**Una sola vez:**
+
+```bash
+python main.py --config <config>.json setup     # carga la historia 201901–201912 (≈ 1 min)
+python main.py --config <config>.json train     # variables 2019, modelo de la S2 y backtest 201911–12 (≈ 20 min)
 ```
 
-**Una sola vez** (ya hecho el 10/12/2026; no hace falta repetirlo):
+Si `train` se corta, relanzarlo sigue desde donde quedó.
 
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json setup
+**Cada mes:** copiar el archivo del mes a `input/` (el nombre dice el mes: `202007.csv`) y procesarlo:
+
+```bash
+python main.py --config <config>.json run        # procesa los archivos nuevos de input/ y abre el dashboard
 ```
 
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json train
+La lista queda en `output/churn_<yyyymm>.csv` y el reporte en el dashboard.
+
+**Otros comandos:**
+
+```bash
+python main.py --config <config>.json dashboard                      # abrir el dashboard sin procesar nada
+python main.py --config <config>.json run input/202007.csv --force   # reprocesar o reemplazar un mes
+python main.py --config <config>.json deshacer 202007 --confirmar    # sacar un mes y los posteriores
+python main.py --config <config>.json dag                            # ver los pasos de cada flujo
 ```
 
-- `setup`: carga la historia 201901–201912 desde `C:\Users\keila\datos\competencia_02_crudo.csv` (≈ 1 min).
-- `train`: arma las variables de 2019 (r4m y sombra), entrena la S2 congelada (201906–201909) y hace el backtest de
-  201911 y 201912 (≈ 30 min). Si se corta, relanzarlo sigue desde donde quedó.
-
-**Cada mes** (por ejemplo, 202007 en la clase):
-
-1. Copiar el archivo del mes a `input\` (el nombre tiene que decir el mes: `202007.csv`).
-2. Procesarlo (abre el dashboard en el navegador):
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json run
-```
-
-3. La lista queda en `output\churn_202007.csv`; el reporte, en el dashboard.
-
-**Abrir el dashboard sin procesar nada:**
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json dashboard
-```
-
-**Si algo salió mal:**
-
-- Procesar de nuevo un mes que ya se procesó (o reemplazarlo por otra versión del archivo), si no hay meses
-  posteriores:
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json run input\202007.csv --force
-```
-
-- Volver atrás: sacar de la historia un mes y todos los posteriores (sin `--confirmar` solo muestra qué borraría):
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json deshacer 202007
-```
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json deshacer 202007 --confirmar
-```
-
-- Procesar sin abrir el navegador: agregar `--sin-dashboard` al final de `run` o `train`.
-- Ver los pasos de cada flujo:
-
-```powershell
-..\.venv\Scripts\python.exe main.py --config config\pc_ksz.json dag
-```
-
-**Qué mirar si un mes falla:** el mensaje en la consola, la pestaña Ejecución del dashboard (qué paso falló y por
-qué) y el registro `C:\Users\keila\datos\pipeline\store\logs\pipeline.log`. Si el mes no se procesó por un problema
-del archivo (nombre, separador, faltan meses anteriores), se corrige el archivo y se vuelve a correr `run`.
-
-**No correr nada pesado en la PC mientras procesa un mes**: el reloj de 15 minutos es real y otra tarea lo alarga.
+`--sin-dashboard` procesa sin abrir el navegador. Si un mes falla: el mensaje en la consola, la pestaña Ejecución
+del dashboard y el registro `store/logs/pipeline.log`.
 
 ---
 
 ## Instalación
 
-En la PC de KSZ ya está todo instalado en `py\.venv` (Python 3.12, LightGBM, pandas, DuckDB, Streamlit). No
-instalar ni actualizar nada sin decidirlo antes.
+En Windows se usó un entorno con Python 3.12, LightGBM, pandas, DuckDB y Streamlit (`requirements.txt`).
 
-En otra máquina (Linux o macOS), con Python ≥ 3.10:
+En Linux o macOS, con Python ≥ 3.10:
 
 ```bash
 bash tools/setup.sh
@@ -134,7 +95,7 @@ bash tools/setup.sh
 
 Crea un entorno `.venv/` dentro de la carpeta (o instala con `pip install --user` si la máquina no deja crear
 entornos). Hilos y memoria se ajustan en `config/settings.py`, con un JSON (`--config archivo.json`) o con variables
-de entorno: `PIPELINE_THREADS=4`, `PIPELINE_DUCKDB_MEMORY_LIMIT=4GB`. En la PC de KSZ: todos los hilos y 6 GB para
+de entorno: `PIPELINE_THREADS=4`, `PIPELINE_DUCKDB_MEMORY_LIMIT=4GB`. En la PC donde se ensayó: todos los hilos y 6 GB para
 DuckDB.
 
 ## Uso (detalle)
@@ -180,7 +141,7 @@ pipeline/
 ├── requirements.txt
 │
 ├── config/           settings.py (estrategias, principal, respaldo, corte 3,1 %, semillas, reloj),
-│                     pc_ksz.json (rutas de la PC de KSZ), esquema_2019.json (columnas y los 73 montos)
+│                     pc_ksz.json (ejemplo de rutas de una PC), esquema_2019.json (columnas y los 73 montos)
 ├── ingestion/        leer input/<yyyymm>.csv, chequear el archivo, agregarlo a la historia, clases
 ├── quality/          columnas, faltantes, variables rotas, PSI → alertas
 ├── features/         build.py: reparación de rotas (valor del mes anterior) y las dos recetas (r4m y sombra),
@@ -200,7 +161,7 @@ pipeline/
 └── input/  output/   archivos del mes y listas entregadas
 ```
 
-El almacén (`store/`) está fuera de la carpeta, en `C:\Users\keila\datos\pipeline\store` (lo fija `pc_ksz.json`).
+El almacén (`store/`) puede estar fuera de la carpeta: lo fija el JSON de `--config` (`store_dir`).
 
 ---
 
@@ -241,10 +202,10 @@ La misma receta, hiperparámetros, peso y corte de la S1, entrenada **una sola v
 
 | | |
 |---|---|
-| Variables (sombra, 760) | las del baseline del auto-research, con cada monto dividido por la mediana de su variable en el mes (así los montos no crecen con la inflación); lags y deltas absolutos de todas |
+| Variables (sombra, 760) | las 152 originales, con cada monto dividido por la mediana de su variable en el mes (así los montos no crecen con la inflación); lags y deltas absolutos de todas |
 | Peso | 1 para todas las clases |
 | Hiperparámetros | 115 hojas, learning rate 0,0146, mínimo 85 por hoja, feature fraction 0,434, bagging fraction 0,715, 342 árboles |
-| De dónde salen | Optuna propio con 4 meses (entrena 201901–201904, valida 201906, intento 27); juzgado en jul–sep 2019 contra la sombra con los hiperparámetros del baseline: +6,4 M por mes |
+| De dónde salen | Optuna propio con 4 meses (entrena 201901–201904, valida 201906, intento 27); juzgado en jul–sep 2019 contra la misma receta con hiperparámetros sin optimizar: +6,4 M por mes |
 | Entrenamiento | cada mes, con los 4 meses M−5 a M−2 |
 | Semillas | hasta 8 (100–107), después de la salida, sin empezar una que termine después de 14,5 min desde el inicio del mes; si no entran todas, predice con las que tiene y avisa |
 
@@ -459,7 +420,7 @@ al arrancar la corrida del mes.
 
 - **S1 (principal):** 10 semillas fijas (100–109). Antes de empezar cada semilla calcula si termina antes del límite
   (15 min menos 2 de reserva para escribir la salida); si no entra, no la empieza, predice con las que tiene y avisa.
-  En la PC de KSZ una semilla tarda ≈ 26–36 s, así que entran las 10 con margen.
+  En la PC donde se ensayó una semilla tarda ≈ 26–36 s, así que entran las 10 con margen.
 - **S2:** no entrena en producción: predice con sus 10 semillas guardadas (≈ 20 s).
 - **S3:** hasta 8 semillas (100–107), **después** de entregar la salida. No empieza una semilla que terminaría después
   de los 14,5 min desde el inicio del mes; predice con las que tenga y avisa si no llegó a las 8.
@@ -471,8 +432,8 @@ Las semillas son siempre las mismas (100, 101, …): con los mismos datos, el pi
 
 ## Almacenamiento
 
-Todo se calcula una sola vez y se guarda; lo que ya está, se lee. En la PC de KSZ, en
-`C:\Users\keila\datos\pipeline\store` (fuera de OneDrive y fuera de git).
+Todo se calcula una sola vez y se guarda; lo que ya está, se lee. El almacén va donde diga `store_dir` en el JSON de
+configuración (fuera de git).
 
 ```
 store/
@@ -533,7 +494,7 @@ existen); Metodología describe nuestras estrategias y los meses del auto-resear
 
 ## Tiempos medidos
 
-En la PC de KSZ (Windows 11, 12 hilos), con los datos reales. Se completa con el ensayo 202001–202006.
+En una PC con Windows 11 y 12 hilos, con los datos reales (ensayo 202001–202006).
 
 | | Tiempo |
 |---|---|
