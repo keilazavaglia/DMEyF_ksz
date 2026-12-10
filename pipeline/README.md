@@ -535,7 +535,24 @@ existen); Metodología describe nuestras estrategias y los meses del auto-resear
 
 En la PC de KSZ (Windows 11, 12 hilos), con los datos reales. Se completa con el ensayo 202001–202006.
 
-TIEMPOS_PENDIENTES
+| | Tiempo |
+|---|---|
+| `setup` (historia 2019 + perfil) | 1,2 min |
+| `train` (variables 2019 r4m y sombra, S2 con 10 semillas, backtest 201911–12) | 20,8 min |
+
+**Cada mes (`run`), ensayo 202001–202006 del 10/12/2026:**
+
+| Mes | Salida entregada | Mes completo | S1: semillas (tiempo) | S3: semillas (tiempo) |
+|---|---|---|---|---|
+| 202001 | 6,7 min | 12,6 min | 10 (362 s) | 8 (337 s) |
+| 202002 | 6,5 min | 12,9 min | 10 (353 s) | 8 (361 s) |
+| 202003 | 6,7 min | 12,6 min | 10 (361 s) | 8 (336 s) |
+| 202004 | 6,5 min | 12,5 min | 10 (351 s) | 8 (339 s) |
+| 202005 | 6,6 min | 12,8 min | 10 (355 s) | 8 (349 s) |
+| 202006 | 6,5 min | 12,7 min | 10 (352 s) | 8 (347 s) |
+
+Ningún mes pasó de 15 minutos ni usó el respaldo. La ganancia real al 3,1 % de la S1 es idéntica a la de
+`pipeline_0` en todos los meses medidos (201911–202004).
 
 ---
 

@@ -657,6 +657,23 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   (`auto_research/n_fijo_4m/curvas_2019.csv`, jul–sep, mismo método que el 4.100): máximo en 3,12 %, plano
   (< 1 M de la suma) entre 2,98 y 3,31 %; el 3,4 % de Jaqui pierde 1,7 M. Plan B para la clase del 10/12:
   `pipeline_0`. La adaptación sigue en un hilo nuevo.
+- **10/12, 01:00–03:27 — Pipeline nuevo `py\pipeline` armado y ensayado en 202001–202006** (hilo "Pipeline nuevo").
+  Estructura de Jaqui (`pipeline_1`: chequeos, orquestador, tablero, deshacer, respaldo por tiempo) con lo nuestro:
+  variables r4m y sombra de `pipeline_0` (sin DuckDB), reparación de rotas R1, peso 2 a BAJA+2, semillas fijas.
+  Estrategias (decisión de KSZ): **S1 · Principal** (4m, reentrena con M−5..M−2, 10 semillas), **S2 · Congelada**
+  (misma receta, entrenada una vez con 201906–09; respaldo), **S3 · Sombra** (montos ÷ mediana del mes,
+  hiperparámetros de `sombra_optuna_4m`, hasta 8 semillas con freno a 14,5 min). Corte 3,1 % para las tres. Regla
+  de los 5 M de Jaqui activa (S3 retadora; se apaga con `challenger=''`). Sin control de salida ni alarma de corte;
+  rotura parcial y aviso del 50 % quedan para después (decisiones de KSZ). Código de Jaqui sin uso, borrado de esta
+  copia (sigue en `pipeline_1`). Tablero y README adaptados, con machete en PowerShell. Almacén
+  `C:\Users\keila\datos\pipeline\store`; se corre con `--config config\pc_ksz.json`. Ensayo sin supervisión con
+  `tools/ensayo_2020.py`: setup 1,2 min, train 20,8 min. **Control:** ganancia real al 3,1 % de la S1 idéntica a
+  `pipeline_0` en todos los meses medidos (201911 385,5; 201912 304,5; 202001 258,7; 202002 20,6; 202003 159,6;
+  202004 183,3 M) → el código nuevo reproduce la receta. S2 / S3 (M): 385,5 / 369,0; 300,1 / 297,9; 264,2 / 257,6;
+  17,3 / 20,6; 157,4 / 158,5; 169,0 / 171,2. Suma 201911–202004: S1 1.312,2; S2 1.293,5; S3 1.274,8. **Tiempos:**
+  salida a los 6,5–6,7 min y mes completo 12,6–12,9 min en los 6 meses (S1 10 semillas ≈ 355 s; S3 8 semillas
+  ≈ 345 s); ningún mes pasó de 15 min, sin respaldo usado. 202006: aviso grave de 47 variables rotas (reparadas).
+  → Listo para la clase con `py\pipeline`; `pipeline_0` queda de plan B. Commit de este registro.
 
 ---
 
