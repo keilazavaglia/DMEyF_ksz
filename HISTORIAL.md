@@ -643,6 +643,21 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   levantado desde `pipeline_0` muestra 202001–202007 procesados. → El nombre `pipeline` (en `py` y en `datos`) queda
   libre para el nuevo. Nada borrado.
 
+- **10/12 — Pipeline de Jaqui traído a la PC como `pipeline_1`; no entra en 15 min con nuestra PC** (mismo hilo).
+  Origen: repo `JaquelineGirabel/dmeyf2026_original`, rama `feature/pipeline_final`, carpeta `pipeline_c2` (sin
+  julio 2020: lo carga KSZ). Código en `py\pipeline_1` (arreglo nuestro para Windows en `config/logs.py`: sin
+  `resource`, memoria con psutil, salida UTF-8); almacén `C:\Users\keila\datos\pipeline_1\store` (base de Jaqui
+  + `setup` con nuestro crudo, porque su `.gitignore` deja afuera los parquet). Se corre con
+  `--config config/pc_ksz.json`. Medido en `train`: sus variables (dos recetas con percentiles del mes en DuckDB)
+  tardan ≈ 12–15 min por mes de 2019 con el límite de 6 GB (DuckDB escribe a disco, hasta 15 GB temporales) y
+  ≈ 5–10 min con 8 GB (`PIPELINE_DUCKDB_MEMORY_LIMIT=8GB`), ANTES de entrenar. En la Mac de Jaqui un mes de 2020
+  tardó 18–28 min. → Decisión de KSZ: no usarlo tal cual; armar `py\pipeline` = el de Jaqui con nuestra receta
+  4m (variables r4m y sombra del `pipeline_0`, 23 s por mes), nuestras estrategias (principal 4m, congelada como
+  respaldo, sombra) y corte por porcentaje de cartera. Corte calculado con las curvas 2019 del 4m
+  (`auto_research/n_fijo_4m/curvas_2019.csv`, jul–sep, mismo método que el 4.100): máximo en 3,12 %, plano
+  (< 1 M de la suma) entre 2,98 y 3,31 %; el 3,4 % de Jaqui pierde 1,7 M. Plan B para la clase del 10/12:
+  `pipeline_0`. La adaptación sigue en un hilo nuevo.
+
 ---
 
 ## 5. Plantilla para nuevas entradas
