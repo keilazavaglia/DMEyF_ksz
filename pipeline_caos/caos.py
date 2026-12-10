@@ -7,7 +7,7 @@
 Idea, con un ejemplo: el caso 34 toma el julio sano, cambia en mcaja_ahorro "1234.56" por "1234,56", lo deja en
 caos/input/202007.csv, restaura caos/trabajo al estado de junio y corre `main.py run` apuntando a la copia. Después
 lee la base de la copia (estado de la corrida, alertas) y compara la lista de 4.100 con la del control.
-El pipeline real (py/pipeline/store, input, output y el almacén de C:/Users/keila/datos/pipeline/store) solo se LEE.
+El pipeline real (py/pipeline_0/store, input, output y el almacén de C:/Users/keila/datos/pipeline_0/store) solo se LEE.
 """
 import gzip
 import json
@@ -25,11 +25,11 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 PIPE = AQUI.parent / 'pipeline'
 PY = AQUI.parent / '.venv' / 'Scripts' / 'python.exe'
-REAL = Path('C:/Users/keila/datos/pipeline/store')             # almacén real: solo lectura
-JULIO = Path('C:/Users/keila/datos/pipeline/entradas/202007.csv')
-JUNIO = Path('C:/Users/keila/datos/pipeline/entradas/202006.csv')
+REAL = Path('C:/Users/keila/datos/pipeline_0/store')             # almacén real: solo lectura
+JULIO = Path('C:/Users/keila/datos/pipeline_0/entradas/202007.csv')
+JUNIO = Path('C:/Users/keila/datos/pipeline_0/entradas/202006.csv')
 SALIDA_REAL = PIPE / 'output' / 'churn_202007.csv'              # lista real de julio (procesada por KSZ el 07/12)
-CAOS = Path('C:/Users/keila/datos/pipeline/caos')
+CAOS = Path('C:/Users/keila/datos/pipeline_0/caos')
 BASE, TRABAJO = CAOS / 'base', CAOS / 'trabajo'
 INPUT, OUTPUT = CAOS / 'input', CAOS / 'output'
 MANIFIESTO = CAOS / 'manifiesto_base.json'

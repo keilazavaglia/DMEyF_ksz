@@ -14,8 +14,8 @@ import pandas as pd
 AQUI = Path(__file__).resolve().parent
 CRUDO = 'C:/Users/keila/datos/competencia_02_crudo.csv'
 LISTAS = {'real (julio sano)': AQUI.parent / 'pipeline' / 'output' / 'churn_202007.csv',
-          '48: ctrx_quarter vacía (detecta y repara)': Path('C:/Users/keila/datos/pipeline/caos/listas/48.csv'),
-          '66b: ctrx_quarter vacía sin referencia (no detecta)': Path('C:/Users/keila/datos/pipeline/caos/listas/66b.csv')}
+          '48: ctrx_quarter vacía (detecta y repara)': Path('C:/Users/keila/datos/pipeline_0/caos/listas/48.csv'),
+          '66b: ctrx_quarter vacía sin referencia (no detecta)': Path('C:/Users/keila/datos/pipeline_0/caos/listas/66b.csv')}
 GANA, COSTO = 1_072_500, 27_500
 
 ids = duckdb.sql(f"""SELECT TRY_CAST(TRY_CAST(numero_de_cliente AS DOUBLE) AS BIGINT) AS id, CAST(foto_mes AS INTEGER) AS m

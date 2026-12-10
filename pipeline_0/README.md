@@ -23,7 +23,7 @@ cuando en 2019 variaba) y cada cliente recibe su valor del mes anterior. Un id m
 
 ## Instalación
 
-Python ≥ 3.10 (probado con 3.14 en Windows 11). Desde la carpeta `pipeline/`:
+Python ≥ 3.10 (probado con 3.14 en Windows 11). Desde la carpeta `pipeline_0/`:
 
 ```
 python -m venv .venv
@@ -65,12 +65,16 @@ python main.py dag
 
 ## Machete: cómo correr el pipeline en la PC de KSZ
 
+> **Desde el 10/12/2026 este es el `pipeline_0` (respaldo).** Se renombró de `py\pipeline` a `py\pipeline_0`, y su
+> almacén de `datos\pipeline` a `datos\pipeline_0`. El nombre `pipeline` queda para el pipeline nuevo. Los comandos
+> son los mismos; solo cambia la carpeta desde donde se corren.
+
 ### Cada vez que abro VS Code
 
 1. Abrir una terminal (menú *Terminal → New Terminal*).
 2. Ir a la carpeta del pipeline:
    ```
-   cd C:\Users\keila\OneDrive\Desktop\py\pipeline
+   cd C:\Users\keila\OneDrive\Desktop\py\pipeline_0
    ```
 3. Correr el comando que haga falta, **siempre con `--config config/pc_ksz.json` antes de la palabra
    `run` o `dashboard`** (si va después, da error):
@@ -80,12 +84,12 @@ python main.py dag
    ```
 
 **Nada se pierde** si apago la PC, cierro VS Code o me quedo sin internet: todo lo procesado está guardado en
-`C:/Users/keila/datos/pipeline/store`, y el pipeline no necesita internet. Si la PC se apagó **en medio** de un
+`C:/Users/keila/datos/pipeline_0/store`, y el pipeline no necesita internet. Si la PC se apagó **en medio** de un
 mes, se vuelve a correr el mismo comando (sin `--force`) y sigue desde donde quedó.
 
 ### Si el tablero aparece vacío (todos los meses con ✗ o ○)
 
-Casi seguro se corrió algún comando **sin** `--config`. Sin esa opción, el pipeline usa `pipeline/store` (un
+Casi seguro se corrió algún comando **sin** `--config`. Sin esa opción, el pipeline usa `pipeline_0/store` (un
 almacén vacío dentro de OneDrive) en vez del real, y el tablero muestra ese almacén vacío. Los datos no se
 borraron (pasó el 09/12/2026). Para arreglarlo:
 
@@ -139,8 +143,9 @@ Lo único que cambia es si hace falta `--force`, según el paso en que falló (s
 
 ## Configuración
 
-**En la PC de KSZ** se usa `--config config/pc_ksz.json`: deja el almacén, `input/` y `output/` en
-`C:/Users/keila/datos/pipeline/`, fuera de OneDrive (el almacén ocupa varios GB y OneDrive lo sincronizaría).
+**En la PC de KSZ** se usa `--config config/pc_ksz.json`: deja el almacén en
+`C:/Users/keila/datos/pipeline_0/store`, fuera de OneDrive (ocupa varios GB y OneDrive lo sincronizaría).
+`input/` y `output/` quedan dentro de esta carpeta (`py\pipeline_0`).
 
 Todo en `config/settings.py`; se pisa con `--config archivo.json` o con variables de entorno `PIPELINE_<CAMPO>`
 (por ejemplo `PIPELINE_THREADS=8`, `PIPELINE_N_SEND=3900`). Las rutas son relativas a esta carpeta.

@@ -50,7 +50,7 @@ HP = {k: HP4M[k] for k in ('num_leaves', 'learning_rate', 'min_data_in_leaf', 'f
 ARBOLES = int(HP4M['arboles'])                                                       # 275
 
 REFERENCIA_GUARDADA = Path('C:/Users/keila/datos/optuna_largo/2020/modelo_4m_v4')    # 202001-202004
-PIPELINE_S1 = Path('C:/Users/keila/datos/pipeline/store/scores/s1_principal')        # solo lectura, informativo
+PIPELINE_S1 = Path('C:/Users/keila/datos/pipeline_0/store/scores/s1_principal')        # solo lectura, informativo
 SALIDA = Path('C:/Users/keila/datos/percentil_2020')
 MESES = [202001, 202002, 202003, 202004, 202005, 202006, 202007]
 CONTROL = 202004

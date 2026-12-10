@@ -2,14 +2,14 @@
 
 Octubre 2019 es el mes reservado: esto NO decide nada, solo muestra cómo da. Usa el código del pipeline tal cual
 (mismas estrategias, semillas y corte 4.100) sobre una COPIA del almacén, para no tocar el de clase:
-    C:/Users/keila/datos/pipeline/store_oct2019_offrecord
+    C:/Users/keila/datos/pipeline_0/store_oct2019_offrecord
   S1: reentrena con m-5..m-2 = 201905-201908, 10 semillas
   S2: el modelo congelado (201906-201909), ya guardado
   S3: la sombra, con su propia ventana
 Predice 201910 como un backtest y lo mide con la clase completa (201910 ya tiene BAJA+2 con 201912).
 
 Uso (desde py/pipeline):
-    $env:PIPELINE_STORE_DIR = 'C:/Users/keila/datos/pipeline/store_oct2019_offrecord'
+    $env:PIPELINE_STORE_DIR = 'C:/Users/keila/datos/pipeline_0/store_oct2019_offrecord'
     ..\\.venv\\Scripts\\python.exe ..\\auto_research\\oct2019_offrecord\\correr.py
 """
 import json

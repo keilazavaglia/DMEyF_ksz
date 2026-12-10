@@ -632,6 +632,17 @@ Resumen: `auto_research/RESUMEN_FINAL.md`; detalle: `auto_research/conclusiones.
   empate de 2019: el percentil no entra; pipeline y `MODELO_VIGENTE` sin cambios. ~5,1 min por mes con percentil
   (4,5 sin). Archivos: `exploratorio_2020/percentil_2020/` (`plan.md`, `resultados.csv`, `log.txt`).
 
+- **10/12 — El pipeline actual pasa a llamarse `pipeline_0` (respaldo)** (hilo "Renombrar el pipeline actual a
+  pipeline viejo"). KSZ arranca un pipeline nuevo que se va a llamar `pipeline` y quiere conservar el actual por las
+  dudas. Código `py\pipeline` → `py\pipeline_0` (con `git mv`; `input\` y `output\` viajan adentro, sin cambiar de
+  nombre); almacén `C:\Users\keila\datos\pipeline` → `C:\Users\keila\datos\pipeline_0`; `config/pc_ksz.json` apunta
+  a `datos/pipeline_0/store` (la base no guarda rutas absolutas, se revisó). Machete del README actualizado (solo
+  cambia la carpeta: `cd py\pipeline_0`, mismo comando con `--config`). Se actualizaron las rutas en 5 scripts de
+  pruebas cerradas (`auto_research/oct2019_offrecord`, `auto_research/punto_ciego_r1`,
+  `exploratorio_2020/percentil_2020`, `pipeline_caos`); sus `.md` quedan como historia. Comprobado: el tablero
+  levantado desde `pipeline_0` muestra 202001–202007 procesados. → El nombre `pipeline` (en `py` y en `datos`) queda
+  libre para el nuevo. Nada borrado.
+
 ---
 
 ## 5. Plantilla para nuevas entradas

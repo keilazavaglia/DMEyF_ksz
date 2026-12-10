@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 
 AQUI = Path(__file__).parent
-CRUDO = Path('C:/Users/keila/datos/pipeline/store/historia/crudo')
-MODELOS = Path('C:/Users/keila/datos/pipeline/store/modelos/r4m/201906_201909_60cc27aea9')
+CRUDO = Path('C:/Users/keila/datos/pipeline_0/store/historia/crudo')
+MODELOS = Path('C:/Users/keila/datos/pipeline_0/store/modelos/r4m/201906_201909_60cc27aea9')
 MESES = [201901, 201902, 201903, 201904, 201905, 201906, 201907, 201908, 201909]
 NO_VARIABLES = {'numero_de_cliente', 'foto_mes', 'clase_ternaria'}
 MIN_CLIENTES = 1000   # el mismo umbral de ensayo_2020/rotas.py
