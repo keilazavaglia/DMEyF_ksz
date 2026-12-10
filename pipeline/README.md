@@ -9,9 +9,9 @@ Pipeline productivo que procesa, mes a mes, el archivo de clientes del banco y g
 
 Cada mes la lista tiene que estar lista en **15 minutos como máximo**, desde que se copia el archivo en `input/`.
 
-**De dónde sale.** La estructura (chequeos de calidad, orquestador, dashboard, deshacer, alertas, respaldo por tiempo)
-es la del pipeline de Jaqui (`py/pipeline_1`). Las variables, los modelos y las estrategias son los nuestros, elegidos
-en el auto-research con datos de 2019 (`py/pipeline_0`, `MODELO_VIGENTE.md`). Armado el 10/12/2026.
+La estructura del pipeline (chequeos de calidad, orquestador, dashboard, deshacer, alertas, respaldo por tiempo)
+parte del pipeline de Jaqueline Girabel. Las variables, los modelos y las estrategias se eligieron en experimentos
+previos con datos de 2019.
 
 Corren **tres estrategias**:
 
@@ -145,7 +145,7 @@ pipeline/
 ├── ingestion/        leer input/<yyyymm>.csv, chequear el archivo, agregarlo a la historia, clases
 ├── quality/          columnas, faltantes, variables rotas, PSI → alertas
 ├── features/         build.py: reparación de rotas (valor del mes anterior) y las dos recetas (r4m y sombra),
-│                     copia de las funciones del auto-research; steps.py: los pasos de variables
+│                     steps.py: los pasos de variables
 ├── modeling/         LightGBM (undersampling por árbol, peso de BAJA+2, semillas fijas, caché de modelos)
 ├── strategies/
 │   ├── core.py       lo común a toda estrategia (semillas, caché de modelos, freno de reloj)
@@ -167,7 +167,7 @@ El almacén (`store/`) puede estar fuera de la carpeta: lo fija el JSON de `--co
 
 ## Las estrategias
 
-Todo se eligió **antes** del pipeline, en el auto-research, solo con datos de 2019. El pipeline recibe las recetas y
+Todo se eligió **antes** del pipeline, en experimentos previos, solo con datos de 2019. El pipeline recibe las recetas y
 los hiperparámetros fijos (`strategies/<estrategia>/params.json`) y no busca nada: no hay Optuna dentro del pipeline.
 
 Lo común a las tres:
@@ -185,7 +185,7 @@ Lo común a las tres:
 | Variables (r4m, 602) | las 152 originales, lags 1 y 2 de todas, deltas 1 y 2 **relativos** de los 73 montos |
 | Peso | BAJA+2 cuenta doble al entrenar (peso 2); BAJA+1 y CONTINUA, 1 |
 | Hiperparámetros | 163 hojas, learning rate 0,0227, mínimo 183 por hoja, feature fraction 0,487, bagging fraction 0,907, 275 árboles |
-| De dónde salen | Optuna por ganancia, entrena 201901–201904, valida 201906 (intento 43); juzgado en jul, ago y sep 2019 contra el modelo anterior (73) |
+| De dónde salen | Optuna por ganancia, entrena 201901–201904, valida 201906; juzgado en jul, ago y sep 2019 contra el modelo anterior |
 | Entrenamiento | cada mes, con los 4 meses M−5 a M−2 |
 | Semillas | 10 fijas (100–109), mientras entren en el tiempo |
 | Corte | 3,1 % de la cartera: máximo de las curvas de ganancia jul–sep 2019 del 4m (plano entre 3,0 y 3,2 %) |
@@ -205,7 +205,7 @@ La misma receta, hiperparámetros, peso y corte de la S1, entrenada **una sola v
 | Variables (sombra, 760) | las 152 originales, con cada monto dividido por la mediana de su variable en el mes (así los montos no crecen con la inflación); lags y deltas absolutos de todas |
 | Peso | 1 para todas las clases |
 | Hiperparámetros | 115 hojas, learning rate 0,0146, mínimo 85 por hoja, feature fraction 0,434, bagging fraction 0,715, 342 árboles |
-| De dónde salen | Optuna propio con 4 meses (entrena 201901–201904, valida 201906, intento 27); juzgado en jul–sep 2019 contra la misma receta con hiperparámetros sin optimizar: +6,4 M por mes |
+| De dónde salen | Optuna propio con 4 meses (entrena 201901–201904, valida 201906); juzgado en jul–sep 2019 contra la misma receta con hiperparámetros sin optimizar: +6,4 M por mes |
 | Entrenamiento | cada mes, con los 4 meses M−5 a M−2 |
 | Semillas | hasta 8 (100–107), después de la salida, sin empezar una que termine después de 14,5 min desde el inicio del mes; si no entran todas, predice con las que tiene y avisa |
 
@@ -229,7 +229,7 @@ La clase de un cliente en el mes m depende de si aparece en m+1 y en m+2:
 Por eso, **cuando llega el mes M, recién ahí el mes M−2 tiene su clase completa**. Con la historia 2019 sola:
 201901–201910 tienen clase completa, 201911 solo BAJA+1, 201912 nada.
 
-### Antes del pipeline: elegir las recetas (auto-research, solo datos 2019)
+### Antes del pipeline: elegir las recetas (experimentos previos, solo datos 2019)
 
 | Para qué | Meses |
 |---|---|
@@ -287,8 +287,8 @@ flowchart LR
 ```
 
 - **Si** en los últimos 3 meses medidos la S3 le ganó a la S1 por más de 5 M por mes en promedio, la principal es la
-  S3; **si no**, la S1. Con menos de 3 meses medidos de las dos, la S1. (La regla viene del pipeline de Jaqui; se
-  apaga poniendo `challenger = ''` en `config/settings.py`.)
+  S3; **si no**, la S1. Con menos de 3 meses medidos de las dos, la S1. (Se apaga poniendo
+  `challenger = ''` en `config/settings.py`.)
 - **En cualquiera de los dos casos**, si la principal falla o no llega a entrenar ninguna semilla, la salida la
   genera la S2.
 - Las otras predicen después de la salida, para compararlas.
@@ -477,7 +477,7 @@ dashboard: Streamlit no vuelve a leer la configuración.
 | Calidad de datos | variables rotas y con PSI alto mes a mes; para el mes elegido, por cada chequeo: qué pasó y cómo se abordó, con la lista de variables (rotas, con más vacíos, con cambio fuerte, si son en pesos y si están entre las 20 más importantes) |
 | Estrategias | qué es cada estrategia (en viñetas, con sus semillas); el diagrama de cuándo genera la salida cada una, con los números de la regla al día; ganancia y AUC reales por mes; curva de ganancia de un mes con el porcentaje usado; coincidencia entre las listas |
 | Resultados | qué se entregó cada mes (estrategia de la salida, contactados) y su ganancia real cuando se conoce (M−2), con la de las otras estrategias para comparar, la mejor del mes, los BAJA+2 y la ganancia ideal; aparte, los meses de prueba 2019 |
-| Modelo | para auditar el modelo de cada estrategia: su receta, de dónde salieron los hiperparámetros (auto-research 2019) y sus valores; semillas y meses de entrenamiento de cada mes; variables más importantes |
+| Modelo | para auditar el modelo de cada estrategia: su receta, de dónde salieron los hiperparámetros (experimentos con datos 2019) y sus valores; semillas y meses de entrenamiento de cada mes; variables más importantes |
 | Metodología | el diagrama de los pasos de cada mes y qué hace cada uno (con su nombre en el código); qué mes se usa para qué; qué hace cada estrategia y cuándo es principal; qué decide cada chequeo |
 
 **Qué se sabe en el día** (sin clase): cuántos clientes se contactan, alertas, drift, coincidencia entre estrategias.
@@ -486,9 +486,6 @@ principal de los meses siguientes.
 
 ---
 
-**Cambios nuestros sobre el dashboard de Jaqui:** nombres de nuestras estrategias; la pestaña Modelo muestra la receta
-y el origen de los hiperparámetros en lugar de la búsqueda de Optuna, el rolling y el test 2019-10 (que acá no
-existen); Metodología describe nuestras estrategias y los meses del auto-research.
 
 ---
 
@@ -501,7 +498,7 @@ En una PC con Windows 11 y 12 hilos, con los datos reales (ensayo 202001–20200
 | `setup` (historia 2019 + perfil) | 1,2 min |
 | `train` (variables 2019 r4m y sombra, S2 con 10 semillas, backtest 201911–12) | 20,8 min |
 
-**Cada mes (`run`), ensayo 202001–202006 del 10/12/2026:**
+**Cada mes (`run`), ensayo 202001–202006:**
 
 | Mes | Salida entregada | Mes completo | S1: semillas (tiempo) | S3: semillas (tiempo) |
 |---|---|---|---|---|
@@ -512,8 +509,7 @@ En una PC con Windows 11 y 12 hilos, con los datos reales (ensayo 202001–20200
 | 202005 | 6,6 min | 12,8 min | 10 (355 s) | 8 (349 s) |
 | 202006 | 6,5 min | 12,7 min | 10 (352 s) | 8 (347 s) |
 
-Ningún mes pasó de 15 minutos ni usó el respaldo. La ganancia real al 3,1 % de la S1 es idéntica a la de
-`pipeline_0` en todos los meses medidos (201911–202004).
+Ningún mes pasó de 15 minutos ni usó el respaldo.
 
 ---
 
