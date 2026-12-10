@@ -9,9 +9,7 @@ Pipeline productivo que procesa, mes a mes, el archivo de clientes del banco y g
 
 Cada mes la lista tiene que estar lista en **15 minutos como máximo**, desde que se copia el archivo en `input/`.
 
-La estructura del pipeline (chequeos de calidad, orquestador, dashboard, deshacer, alertas, respaldo por tiempo)
-parte del pipeline de Jaqueline Girabel. Las variables, los modelos y las estrategias se eligieron en experimentos
-previos con datos de 2019.
+Las variables, los modelos y las estrategias se eligieron en experimentos previos con datos de 2019.
 
 Corren **tres estrategias**:
 
