@@ -9,9 +9,8 @@ Pipeline productivo que procesa, mes a mes, el archivo de clientes del banco y g
 
 Cada mes la lista tiene que estar lista en **15 minutos como máximo**, desde que se copia el archivo en `input/`.
 
-**Origen.** La base del pipeline parte de la rama `feature/pipeline_final` de Jaqueline Girabel (carpeta
-`pipeline_c2` de [dmeyf2026_original](https://github.com/JaquelineGirabel/dmeyf2026_original/tree/feature/pipeline_final/pipeline_c2)).
-Sobre ella se adaptaron las variables, los modelos y las estrategias, elegidos en experimentos previos con datos de 2019.
+**Origen.** El pipeline parte de la rama `feature/pipeline_final` de Jaqueline Girabel
+([dmeyf2026_original](https://github.com/JaquelineGirabel/dmeyf2026_original/tree/feature/pipeline_final/pipeline_c2)) y se adaptó en esta rama.
 
 Corren **tres estrategias**:
 
