@@ -1,0 +1,697 @@
+{
+  "source": "competencia_02_crudo.csv",
+  "columns": [
+    {
+      "name": "numero_de_cliente",
+      "type": "BIGINT"
+    },
+    {
+      "name": "foto_mes",
+      "type": "INTEGER"
+    },
+    {
+      "name": "active_quarter",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cliente_vip",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "internet",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cliente_edad",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cliente_antiguedad",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mrentabilidad",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mrentabilidad_annual",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcomisiones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mactivos_margen",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mpasivos_margen",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cproductos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tcuentas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccuenta_corriente",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcuenta_corriente_adicional",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcuenta_corriente",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccaja_ahorro",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcaja_ahorro",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcaja_ahorro_adicional",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcaja_ahorro_dolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cdescubierto_preacordado",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcuentas_saldo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_debito",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_debito_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mautoservicio",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_visa",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_visa_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtarjeta_visa_consumo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_master",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_master_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtarjeta_master_consumo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cprestamos_personales",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mprestamos_personales",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cprestamos_prendarios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mprestamos_prendarios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cprestamos_hipotecarios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mprestamos_hipotecarios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cplazo_fijo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mplazo_fijo_dolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mplazo_fijo_pesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cinversion1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "minversion1_pesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "minversion1_dolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cinversion2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "minversion2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cseguro_vida",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cseguro_auto",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cseguro_vivienda",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cseguro_accidentes_personales",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccaja_seguridad",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cpayroll_trx",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mpayroll",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mpayroll2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cpayroll2_trx",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccuenta_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcuenta_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_visa_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mttarjeta_visa_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_master_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mttarjeta_master_debitos_automaticos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cpagodeservicios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mpagodeservicios",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cpagomiscuentas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mpagomiscuentas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajeros_propios_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcajeros_propios_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_visa_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtarjeta_visa_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctarjeta_master_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtarjeta_master_descuentos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccomisiones_mantenimiento",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcomisiones_mantenimiento",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccomisiones_otras",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcomisiones_otras",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cforex",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cforex_buy",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mforex_buy",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cforex_sell",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mforex_sell",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctransferencias_recibidas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtransferencias_recibidas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctransferencias_emitidas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mtransferencias_emitidas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cextraccion_autoservicio",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mextraccion_autoservicio",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccheques_depositados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcheques_depositados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccheques_emitidos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcheques_emitidos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccheques_depositados_rechazados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcheques_depositados_rechazados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccheques_emitidos_rechazados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "mcheques_emitidos_rechazados",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tcallcenter",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccallcenter_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "thomebanking",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "chomebanking_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajas_transacciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajas_consultas",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajas_depositos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajas_extracciones",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ccajas_otras",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "catm_trx",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "matm",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "catm_trx_other",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "matm_other",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "ctrx_quarter",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "tmobile_app",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "cmobile_app_trx",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_delinquency",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_status",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mfinanciacion_limite",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_Fvencimiento",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_Finiciomora",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_msaldototal",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_msaldopesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_msaldodolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mconsumospesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mconsumosdolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mlimitecompra",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_madelantopesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_madelantodolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_fultimo_cierre",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mpagado",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mpagospesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mpagosdolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_fechaalta",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mconsumototal",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_cconsumos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_cadelantosefectivo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Master_mpagominimo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_delinquency",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_status",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mfinanciacion_limite",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_Fvencimiento",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_Finiciomora",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_msaldototal",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_msaldopesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_msaldodolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mconsumospesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mconsumosdolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mlimitecompra",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_madelantopesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_madelantodolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_fultimo_cierre",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mpagado",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mpagospesos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mpagosdolares",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_fechaalta",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mconsumototal",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_cconsumos",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_cadelantosefectivo",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Visa_mpagominimo",
+      "type": "DOUBLE"
+    }
+  ],
+  "money": [
+    "mrentabilidad",
+    "mrentabilidad_annual",
+    "mcomisiones",
+    "mactivos_margen",
+    "mpasivos_margen",
+    "mcuenta_corriente_adicional",
+    "mcuenta_corriente",
+    "mcaja_ahorro",
+    "mcaja_ahorro_adicional",
+    "mcaja_ahorro_dolares",
+    "mcuentas_saldo",
+    "mautoservicio",
+    "mtarjeta_visa_consumo",
+    "mtarjeta_master_consumo",
+    "mprestamos_personales",
+    "mprestamos_prendarios",
+    "mprestamos_hipotecarios",
+    "mplazo_fijo_dolares",
+    "mplazo_fijo_pesos",
+    "minversion1_pesos",
+    "minversion1_dolares",
+    "minversion2",
+    "mpayroll",
+    "mpayroll2",
+    "mcuenta_debitos_automaticos",
+    "mttarjeta_visa_debitos_automaticos",
+    "mttarjeta_master_debitos_automaticos",
+    "mpagodeservicios",
+    "mpagomiscuentas",
+    "mcajeros_propios_descuentos",
+    "mtarjeta_visa_descuentos",
+    "mtarjeta_master_descuentos",
+    "mcomisiones_mantenimiento",
+    "mcomisiones_otras",
+    "mforex_buy",
+    "mforex_sell",
+    "mtransferencias_recibidas",
+    "mtransferencias_emitidas",
+    "mextraccion_autoservicio",
+    "mcheques_depositados",
+    "mcheques_emitidos",
+    "mcheques_depositados_rechazados",
+    "mcheques_emitidos_rechazados",
+    "matm",
+    "matm_other",
+    "Master_mfinanciacion_limite",
+    "Master_msaldototal",
+    "Master_msaldopesos",
+    "Master_msaldodolares",
+    "Master_mconsumospesos",
+    "Master_mconsumosdolares",
+    "Master_mlimitecompra",
+    "Master_madelantopesos",
+    "Master_madelantodolares",
+    "Master_mpagado",
+    "Master_mpagospesos",
+    "Master_mpagosdolares",
+    "Master_mconsumototal",
+    "Master_mpagominimo",
+    "Visa_mfinanciacion_limite",
+    "Visa_msaldototal",
+    "Visa_msaldopesos",
+    "Visa_msaldodolares",
+    "Visa_mconsumospesos",
+    "Visa_mconsumosdolares",
+    "Visa_mlimitecompra",
+    "Visa_madelantopesos",
+    "Visa_madelantodolares",
+    "Visa_mpagado",
+    "Visa_mpagospesos",
+    "Visa_mpagosdolares",
+    "Visa_mconsumototal",
+    "Visa_mpagominimo"
+  ],
+  "note": "Generado por tools/esquema_2019.py. Variables como DOUBLE; montos = lista fija de 2019."
+}

@@ -1,0 +1,16 @@
+{
+  "strategy": "s3_sombra",
+  "origen": "auto_research/sombra_optuna_4m/hiperparametros.json (intento 27; Optuna con 4 meses, entrena 201901–201904, valida 201906, receta sombra + R1). Juez jul–sep 2019 contra la sombra con hiperparámetros del baseline: +6,4 M por mes (mantenido). Decisión de KSZ del 09/12/2026.",
+  "hyperparameters": {
+    "num_leaves": 115,
+    "learning_rate": 0.014567090216620285,
+    "min_data_in_leaf": 85,
+    "feature_fraction": 0.433511911463806,
+    "bagging_fraction": 0.7150860191078725
+  },
+  "num_rounds": 342,
+  "weight_baja2": 1.0,
+  "r": 0.1,
+  "seconds_per_seed": 43.0,
+  "seconds_note": "estimado para la PC de KSZ en corrida real (31 s aislado el 10/12/2026, × 1,37 como S1)"
+}
